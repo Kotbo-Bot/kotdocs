@@ -77,7 +77,9 @@ A sub-score with nothing to measure stays neutral.
 
 The **Bump reminder** module has neither a page nor a setting: you read it here. Kotbo recognises the public replies of the known bump bots - **Disboard**, **Discadia**, **DiscordServers.com** and **Disforge** - and works out on its own when the server may bump again.
 
-The banner on the Overview tab then reads *Next bump on … in N min*, or *Ready to bump on …* as soon as the window opens. At the same moment, Kotbo posts a **Bump reminder** embed in the **channel where the last bump happened**, recalling who did it, without pinging anyone.
+The banner on the Overview tab then reads *Next bump on … in N min*, or *Ready to bump on …* as soon as the window opens. At the same moment, Kotbo posts a **Bump reminder** embed in the **channel where the last bump happened**, mentioning the member who did it.
+
+That member can turn the notification off for themselves with `/bump-ping disable`, and back on with `/bump-ping enable`. Their name still shows in the reminder, without a ping. A line under each reminder says so.
 
 :::note[Nothing to configure, but it needs a first bump]
 The reminder only appears after a successful bump the bot has seen: that is what sets the service, the channel and the due time. A `/bump` refused for cooldown does not count - the bump bot answers ephemerally then, which Kotbo never sees.

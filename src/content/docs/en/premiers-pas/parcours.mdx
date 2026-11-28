@@ -12,7 +12,7 @@ While the server has taken nothing on, there is nothing to steer: no sidebar, no
 :::
 
 :::caution[The journey is only partly translated]
-The track selection screen follows the dashboard language, but the phases and several screen titles stay in French whatever your language. Those are quoted verbatim below.
+Most screens follow the dashboard language, but a few titles, such as the purpose screen, stay in French whatever your language.
 :::
 
 ---
@@ -25,47 +25,70 @@ The usual server switcher, on the other hand, only shows servers that are alread
 
 ---
 
+## The first screen
+
+The journey opens on a single screen, already prefilled with what Kotbo guesses. Check three settings:
+
+* **Your server**: **A brand-new server** or **An established server**.
+* **Bot language**: it also names the channels Kotbo will create.
+* **Statistics time zone**.
+
+Then pick how you want to proceed:
+
+* **Express setup**: **Set up my server** lays down the structure, balanced moderation and the welcome, with no other question. You see the structure before it is created, then reach activation. Three screens in all; everything else is set up later from the dashboard.
+* **Let me choose**: unfolds the list of topics, detailed below.
+
+**Set up later**, on every screen but the last, takes you out of the journey: what you validated is saved, and you finish from the dashboard.
+
+---
+
 ## The five phases
 
-The journey describes about thirty screens, but you never go through all of them: each one belongs to a track, and unticking a track removes its screens from the journey, progress bar included.
+The journey describes about twenty screens, but you never go through all of them: each one belongs to a track, and unticking a track removes its screens from the journey, progress bar included. A new server goes through about seven.
 
 | Phase | What happens |
 | --- | --- |
-| **Découverte** | Welcome, server type, recovery from the bots already present, choice of tracks. |
-| **Votre serveur** | The server's language, then its purpose. |
-| **Construction** | Support, mapping an inhabited server, the structure, moderation, logging, the team. |
-| **Personnalisation** | Welcome, rules, progression, the economy and its shop, quests and drops. |
-| **Lancement** | AI control, the recap, activation. |
+| **Discovery** | The first screen, recovery from the bots already present, choice of tracks. |
+| **Your server** | Its purpose. |
+| **Building** | Support, the channels of an inhabited server, the structure, moderation, logging, the team. |
+| **Customization** | Welcome, rules, progression, the economy and its shop, quests and drops. |
+| **Launch** | AI control, then activation. |
 
 ---
 
 ## Choosing what you build
 
-The **What would you like to set up today?** screen presents eleven tracks, grouped in three intentions:
+With **Let me choose**, the **What would you like to set up today?** list presents eleven tracks, grouped in three intentions:
 
 * **Foundations** - what keeps the server standing: structure, moderation, logging.
 * **Server life** - what makes people stay: welcome, rules, support, progression, economy, activity.
 * **Control** - what keeps you in charge: your team, AI control.
 
-Every track states what it actually changes on Discord and how long it takes. The total is shown at the bottom (*≈ N min of setup*), along with **Select all** and **Essentials only**.
+Every track states what it actually changes on Discord, its number of screens and how long it takes; an "i" shows what the module does and how it looks on Discord. The total is shown at the bottom (*≈ N min of setup*), along with **Essentials only** to go back to the starting selection.
 
 :::note[Unticking disables nothing]
 An unticked track turns no module off: the question simply is not asked. The module keeps its default state, and its page stays there for later. Whatever you leave aside is listed again on the [Getting set up](/en/dashboard/general/prise-en-main/) page.
 :::
 
-Some tracks are ticked by default based on what Kotbo observes: rules only on a brand-new server, the team only where staff roles already exist. Economy and activity are always offered unticked.
+The essentials are ticked by default: structure, moderation and welcome, plus rules on a brand-new server. The other tracks are offered unticked.
 
 ---
 
 ## New server, inhabited server
 
-The **Votre serveur** screen asks whether the server is new or existing. But the bot decides on what it sees: as soon as there is something to match up, the **mapping** screens join the programme, whatever your answer was.
+The bot decides on what it sees: as soon as the server holds channels to match up, the **Your channels** screen joins the programme, whatever your answer on the first screen.
 
-These screens ask, section by section, which existing channel corresponds to what: the entrance, the team, support, welcome, counters, discussions, fun, voice. Without them, the setup would have to deduce everything from name matching, and would duplicate whatever it missed. Each screen removes itself when the chosen purpose does not keep its sections.
+Every section fits on that one screen: the entrance, the team, support, welcome, counters, discussions, fun, voice. Everything is prefilled (*Detected on your server. Confirm or correct it.*): open a section only to make a change, or click **Accept all**.
+
+* Each line offers an existing channel or role, or to create one. An "i" explains what the line does and shows its Discord preview.
+* The cross sets a channel or role aside: Kotbo leaves it alone, and the modules that depend on it stay off, to turn on later from the dashboard.
+* Several sections can share the same category.
+
+The counter at the bottom sums up the result: linked, to create and set aside. Without this screen, the setup would have to deduce everything from name matching, and would duplicate whatever it missed.
 
 ### Recovering from other bots
 
-On an existing server, two screens come before Kotbo lays anything down: **What's already here** detects the other bots present, and **What we recover** lists what can be taken over from their configuration.
+On an established server, two screens come right after the first one, before the choice of tracks: **What's already here** detects the other bots present, and **What we recover** lists what can be taken over from their configuration.
 
 That is the right moment - before the setup - and also the only one where anybody thinks of it. The **Reprise** page stays reachable at `/migration` for a second pass, for instance after a new bot arrives; it simply no longer has a menu entry.
 
@@ -73,7 +96,7 @@ That is the right moment - before the setup - and also the only one where anybod
 
 ## What the journey writes
 
-Every step writes as you validate it. A journey abandoned at the fourth screen therefore leaves a genuinely structured server, not a lost form, and coming back later resumes at the next step.
+Every step writes as you validate it, in the background: you move on to the next screen without waiting. If a setting could not be saved, the journey says so and asks you to try again. A journey abandoned at the fourth screen therefore leaves a genuinely structured server, not a lost form, and coming back later resumes at the next step.
 
 :::caution["Back" undoes nothing]
 Going back replays a step without cancelling what it wrote. That is the price of a server built before your eyes.
@@ -83,12 +106,14 @@ Going back replays a step without cancelling what it wrote. That is the price of
 
 ## Activation
 
-The **récapitulatif** shows what was built. The next screen, *Ton serveur est prêt.*, offers the full plan trial, or **Continuer en gratuit**: the journey closes without payment, and the Free plan modules are already running. Payment goes through Stripe, and through Stripe only - no banking data passes through Kotbo.
+The last screen, *Your server is ready.*, brings the summary and activation together. It shows what was built (channels, categories, roles, modules, settings) and, under **You left aside**, the tracks you skipped, with an **Add** button to go back to them.
+
+It then offers the full plan trial, or **Continue with the Free plan**: the journey closes without payment, and the free modules are already running. Payment goes through Stripe, and through Stripe only - no banking data passes through Kotbo.
 
 The free trial is decided server-side; see [Plans & billing](/en/dashboard/configuration/facturation/) for the details of each plan.
 
 Some servers have nothing to pay to finish: an instance without billing, a plan granted by hand, a subscription already running or a partnership code. They go through the journey like the others, but are not asked twice for what they already have.
 
-Under the payment button, the **Vous avez un code ? Partenaire, essai offert…** link unfolds a **Code partenaire ou d'activation** field - the activation screen is in French in both languages. A valid code opens access right away, without going through Stripe; a rejected one says so and leaves the field in place.
+The **Got a code? Referral, partner…** link unfolds a **Referral or activation code** field. A valid code opens access right away, without going through Stripe; a rejected one says so and leaves the field in place.
 
 Once the journey is closed, it does not reopen: replaying the structure setup on a built server would duplicate channels. The rest is settled from the [Getting set up](/en/dashboard/general/prise-en-main/) page.

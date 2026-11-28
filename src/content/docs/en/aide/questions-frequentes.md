@@ -5,7 +5,7 @@ description: Solve the common problems people hit when using the Kotbo dashboard
 
 ## Why is a page missing from the sidebar?
 
-The page depends on your access level, on a disabled module, or on the server's plan. Ask an administrator to check **Settings → Modules**, the **Role access** matrix in the [Management center](/en/dashboard/configuration/centre-gestion/), and the current plan on the [Billing](/en/dashboard/configuration/facturation/) page.
+The page depends on your access level or on the server's plan. A greyed-out page belongs to a disabled module: it stays in the menu, but opens on the **Module disabled** notice. Ask an administrator to check **Settings → Modules**, the **Role access** matrix in the [Management center](/en/dashboard/configuration/centre-gestion/), and the current plan on the [Billing](/en/dashboard/configuration/facturation/) page.
 
 ## The bot is there but responds to nothing
 
@@ -49,4 +49,10 @@ Open your profile in the top right, then click **Tutorial**.
 
 ## How do I report a problem?
 
-Open your profile and choose **Feedback / Suggestion**. On a page marked **Beta**, the reporting link is also available in the banner at the top of the page.
+Open your profile at the top right, then choose **Feedback / Suggestion**. The same window opens from the <kbd>Ctrl</kbd> + <kbd>K</kbd> palette (**Report a problem or suggest an idea**), or, on a page marked **Beta**, from its options menu: **Report an issue**.
+
+In the **Send** tab, pick the **Feedback type** (**My feedback**, **A bug**, **An idea** or **Other**), write your **Message** (2,000 characters at most), then **Submit**. If you close the window by mistake, your message stays there until it is sent.
+
+## Where can I follow my feedback?
+
+In the same window, the **My feedback** tab lists what you sent, with its status: **New**, **Acknowledged**, **Planned**, **Done** or **Declined**. Open an item to read the **Kotbo team**'s replies and answer with **Reply**.
