@@ -137,6 +137,7 @@ export default defineConfig({
             page('Recrutement', 'Recruitment', 'dashboard/staff/recrutement'),
             page('Tickets', 'Tickets', 'dashboard/communaute/tickets'),
             page('Tutorat', 'Tutoring', 'dashboard/staff/tutorat'),
+            page('Suivi confidentiel', 'Confidential follow-up', 'dashboard/staff/suivi-confidentiel'),
             page('Planning', 'Schedule', 'dashboard/staff/planning'),
             page('Listes de suivi', 'Doing lists', 'dashboard/staff/listes-suivi'),
             page('Sondages', 'Polls', 'dashboard/staff/sondages'),

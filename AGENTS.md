@@ -36,7 +36,7 @@ The dashboard source used as the product reference is located at `../Kotbo/apps/
 - Any page added, renamed, or removed must be applied to both locales in the same change, along with its `translations` entry in the `sidebar` of `astro.config.mjs`.
 - Absolute links inside English pages must be prefixed with `/en/`; relative links work unchanged in both locales.
 - Most Discord slash commands are registered with French names and option names and are not localized, so command syntax stays verbatim in the English pages.
-- A few commands are localized by Discord and do change name per client language: `/partenariat` (`/partnership`), `/giveaway` (subcommands and options), `/aide` (`/help`), `/langue` (`/language`), the `Sanctionner` context menu, and the `membre` option of `/rpg`. Check `../Kotbo/apps/bot/messages/{fr,en}.json` for the `*_name` keys before quoting a command in the English pages.
+- A few commands are localized by Discord and do change name per client language: `/partenariat` (`/partnership`), `/giveaway` (subcommands and options), `/aide` (`/help`), `/langue` (`/language`), `/confidentiel` (`/confidential`, subcommands and options), the `Sanctionner` context menu, and the `membre` option of `/rpg`. Check `../Kotbo/apps/bot/messages/{fr,en}.json` for the `*_name` keys before quoting a command in the English pages.
 - When translating dashboard labels, use the wording from `../Kotbo/apps/dashboard/messages/en.json` rather than inventing a translation.
 - Never expose tokens, IDs, private server data, member data, or production configuration.
 
