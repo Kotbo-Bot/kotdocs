@@ -19,6 +19,7 @@ export const PLUS_PAGES = new Set([
   'dashboard/communaute/site',
   'dashboard/staff/hierarchie',
   'dashboard/staff/tutorat',
+  'dashboard/staff/suivi-confidentiel',
   'dashboard/staff/planning',
   'dashboard/staff/listes-suivi',
   'dashboard/staff/sondages',
