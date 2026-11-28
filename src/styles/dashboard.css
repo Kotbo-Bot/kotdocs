@@ -1,0 +1,114 @@
+/* Coquille du dashboard (Sidebar.svelte, Navbar.svelte, .section-card) posée sur Starlight. */
+:root {
+  --sl-nav-height: 3.5rem;
+}
+:root:root {
+  --sl-color-bg-nav: var(--surface-container-lowest);
+  --sl-color-bg-sidebar: var(--surface-container-lowest);
+}
+.sidebar-pane { border-inline-end: 1px solid var(--outline-variant); }
+
+/* Barre latérale : rangées arrondies, espaces repliables et fil qui relie leurs pages. */
+.sidebar-content { font-size: 0.8125rem; }
+.sidebar-content li { margin: 0; border: 0; padding: 0; }
+.sidebar-content ul.top-level > li + li { margin-top: 1px; }
+.sidebar-content ul ul li { margin-inline-start: 0; }
+.sidebar-content details > ul {
+  position: relative;
+  margin: 1px 0 0.5rem 1.1rem;
+  padding-inline-start: 0.5rem;
+}
+.sidebar-content details > ul::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.25rem;
+  inset-inline-start: 0;
+  width: 1px;
+  background: var(--outline-variant);
+}
+/* Les titres de premier niveau font office de libellés, comme « Épinglés ». */
+.sidebar-content ul.top-level > li > details > summary .group-label span {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+.sidebar-content summary {
+  padding: 0.375rem 0.625rem;
+  border-radius: 0.75rem;
+  color: var(--on-surface-variant);
+}
+.sidebar-content summary:hover { background: var(--surface-container); color: var(--on-surface); }
+.sidebar-content summary .group-label span { font-size: 0.8125rem; font-weight: 400; color: inherit; }
+.sidebar-content summary .caret { width: 0.75rem; height: 0.75rem; }
+.sidebar-content a {
+  position: relative;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.75rem;
+  color: var(--on-surface-variant);
+  font-size: 0.8125rem;
+}
+.sidebar-content a:hover { background: var(--surface-container); color: var(--on-surface); }
+.sidebar-content a[aria-current='page'] {
+  font-weight: 500;
+  background-color: color-mix(in srgb, var(--primary-color) 10%, transparent) !important;
+  color: var(--primary-color) !important;
+}
+/* La pastille ronde de la page courante, posée sur le fil. */
+.sidebar-content details > ul a[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(-0.5rem - 5px);
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  margin-top: -5.5px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  box-shadow: 0 0 0 2px var(--surface-container-lowest);
+}
+@media (max-width: 50rem) {
+  .sidebar-content a, .sidebar-content summary { min-height: 2.75rem; align-items: center; }
+  .sidebar-content a { display: flex; }
+}
+
+/* Contenu : fond sable ou nuit, chaque bloc dans une carte de section. */
+.main-pane .content-panel {
+  margin: 1rem 1rem 0;
+  padding: 1.5rem;
+  border: 1px solid;
+  border-color: var(--glass-quiet-edge);
+  outline: 1px solid var(--glass-quiet-outer);
+  border-radius: 1.25rem;
+  background: var(--surface-container-lowest);
+  box-shadow: var(--glass-quiet-shadow);
+}
+.main-pane .content-panel:last-of-type { margin-bottom: 2rem; }
+/* L'accueil (hero) apporte ses propres cartes. */
+[data-has-hero] .main-pane .content-panel {
+  margin: 0;
+  padding-block: 1.5rem;
+  border: 0;
+  outline: 0;
+  background: none;
+  box-shadow: none;
+}
+.pagination-links a {
+  border-color: var(--outline-variant);
+  border-radius: 1.25rem;
+  box-shadow: var(--glass-quiet-shadow);
+}
+.pagination-links a:hover { border-color: var(--primary-color); }
+starlight-toc a { border-radius: 9999px; }
+
+/* Sur ordinateur, la barre latérale monte jusqu'en haut et porte la marque ;
+   la barre du haut commence à sa droite, comme dans le dashboard. */
+@media (min-width: 50rem) {
+  [data-has-sidebar] header.header { padding-inline-start: 0; }
+  [data-has-sidebar] .header .brand {
+    align-self: stretch;
+    width: var(--sl-sidebar-width);
+    padding-inline: 1rem;
+    border-inline-end: 1px solid var(--outline-variant);
+    background: var(--surface-container-lowest);
+  }
+}
