@@ -1,32 +1,47 @@
 ---
 // Recherche Ctrl+K, calquée sur la palette du dashboard (CommandPalette.svelte).
-// L'index reste celui de Pagefind, construit par Starlight.
-import { icon, topic, topicOf, topics } from '../topics';
+// Les titres viennent du menu ; le texte des pages vient de l'index Pagefind de Starlight.
+import { icon, topics } from '../topics';
 
-const en = Astro.locals.starlightRoute.locale === 'en';
+const route = Astro.locals.starlightRoute;
+const en = route.locale === 'en';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const t = (fr: string, english: string) => (en ? english : fr);
 
-const suggestions = [
-  [t('Connexion et serveur', 'Sign in and server'), 'premiers-pas/connexion'],
-  ['Anti-raid', 'dashboard/moderation/anti-raid'],
-  ['Tickets', 'dashboard/communaute/tickets'],
-  [t('Bienvenue et départs', 'Welcome and goodbye'), 'dashboard/communaute/accueil-depart'],
-  [t('Niveaux', 'Levels'), 'dashboard/xp/leveling'],
-  [t('Commandes utiles', 'Everyday commands'), 'aide/commandes-utiles'],
-].map(([label, slug]) => ({ label, href: `${base}${en ? '/en' : ''}/${slug}/`, topic: topicOf(slug) }));
+// Les pages du menu, avec leur groupe : les mêmes entrées que la barre latérale.
+type Entry = (typeof route.sidebar)[number];
+const flatten = (entries: Entry[], group = ''): { label: string; href: string; group: string }[] =>
+  entries.flatMap((entry) =>
+    entry.type === 'group' ? flatten(entry.entries, entry.label) : [{ label: entry.label, href: entry.href, group }],
+  );
+const pages = flatten(route.sidebar);
+
+// Même page dans l'autre langue (voir LanguageSelect.astro).
+const rootPath = (Astro.url.pathname.slice(base.length) || '/').replace(/^\/en(?=\/|$)/, '') || '/';
+const otherLocale = `${base}${en ? rootPath : `/en${rootPath}`}`;
 
 const strings = {
+  page: t('Page', 'Page'),
+  pages: t('Pages', 'Pages'),
+  text: t('Dans le texte', 'In the text'),
+  recent: t('Récents', 'Recent'),
+  start: t('Premiers pas', 'First steps'),
+  actions: t('Actions', 'Actions'),
   none: t('Aucun résultat pour « {q} ».', 'No result for “{q}”.'),
-  count: t('{n} résultat(s)', '{n} result(s)'),
-  failed: t('La recherche est indisponible. Rechargez la page.', 'Search is unavailable. Reload the page.'),
-  dev: t('La recherche fonctionne sur le site construit (bun run build puis bun run preview).', 'Search works on the built site (bun run build, then bun run preview).'),
-  results: t('Résultats', 'Results'),
+  failed: t('La recherche dans le texte est indisponible. Rechargez la page.', 'Text search is unavailable. Reload the page.'),
+  light: t('Passer en thème clair', 'Switch to light theme'),
+  dark: t('Passer en thème sombre', 'Switch to dark theme'),
+  appearance: t('Apparence', 'Appearance'),
+  language: t('Read in English', 'Lire en français'),
+  languageSub: t('Langue', 'Language'),
+  dashboard: t('Ouvrir le dashboard', 'Open the dashboard'),
 };
 const label = t('Rechercher', 'Search');
+const placeholder = t('Rechercher partout…', 'Search everywhere…');
+const actionIcons = ['Sun', 'Moon', 'Globe', 'ExternalLink', 'Clock'];
 ---
 
-<kotbo-search data-base={base} data-dev={String(import.meta.env.DEV)} data-strings={JSON.stringify(strings)}>
+<kotbo-search data-base={base} data-dev={String(import.meta.env.DEV)} data-other={otherLocale} data-pages={JSON.stringify(pages)} data-strings={JSON.stringify(strings)}>
   <button type="button" class="ks-trigger" data-search-open aria-label={label} aria-keyshortcuts="Control+K">
     <Fragment set:html={icon('Search')} />
     <span>{label}</span>
@@ -39,59 +54,134 @@ const label = t('Rechercher', 'Search');
         <label class="ks-field">
           <Fragment set:html={icon('Search')} />
           <input
-            type="search" role="combobox" aria-expanded="true" aria-controls="ks-list" aria-autocomplete="list"
-            autocomplete="off" spellcheck="false" aria-label={label}
-            placeholder={t('Rechercher une page, une commande, un réglage…', 'Search a page, a command, a setting…')}
+            type="text" role="combobox" aria-expanded="true" aria-controls="ks-list" aria-autocomplete="list"
+            autocomplete="off" spellcheck="false" aria-label={placeholder} placeholder={placeholder}
           />
         </label>
         <button type="button" class="kbd-key ks-close" data-search-close aria-label={t('Fermer', 'Close')}>Esc</button>
       </div>
-      <p class="ks-status" role="status"></p>
       <div class="ks-body">
-        <p class="ks-group">{t('Suggestions', 'Suggestions')}</p>
-        <ul id="ks-list" role="listbox" aria-label={label}>
-          {suggestions.map((item, i) => (
-            <li role="presentation">
-              <a role="option" id={`ks-s${i}`} href={item.href} style={`--topic:${item.topic.color}`} data-suggestion>
-                <span class="ks-disc" set:html={item.topic.icon} />
-                <span class="ks-text"><span class="ks-title">{item.label}</span></span>
-                <kbd class="kbd-key ks-enter" aria-hidden="true">↵</kbd>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <p class="ks-status" role="status"></p>
+        <div id="ks-list" role="listbox" aria-label={label}></div>
       </div>
       <div class="ks-foot" aria-hidden="true">
-        <span><kbd class="kbd-key">↑↓</kbd> {t('Naviguer', 'Navigate')}</span>
-        <span><kbd class="kbd-key">↵</kbd> {t('Ouvrir', 'Open')}</span>
+        <span><kbd class="kbd-key">↑↓</kbd> {t('naviguer', 'navigate')}</span>
+        <span><kbd class="kbd-key">↵</kbd> {t('ouvrir', 'open')}</span>
         <span><kbd class="kbd-key">Esc</kbd> {t('Fermer', 'Close')}</span>
       </div>
     </div>
   </dialog>
 
-  {topics.map((entry) => (
-    <template data-topic={entry.id} data-match={entry.match} data-color={topic(entry.id).color} set:html={entry.icon} />
-  ))}
+  {topics.map((entry) => <template data-topic={entry.id} data-match={entry.match} set:html={entry.icon} />)}
+  {actionIcons.map((name) => <template data-icon={name} set:html={icon(name)} />)}
 </kotbo-search>
 
 <script>
+  import { fuzzyScore, normalize, score } from '../paletteSearch.mjs';
+
   interface Hit { url: string; excerpt: string; meta: { title?: string } }
+  interface Row { label: string; sublabel?: string; excerpt?: string; href?: string; icon: string; run?: () => void }
+  type Groups = [string, Row[]][];
+
+  const RECENT = 'kotbo-docs-recent';
+  const stored = (): string[] => {
+    try {
+      const value = JSON.parse(localStorage.getItem(RECENT) ?? '[]');
+      return Array.isArray(value) ? value : [];
+    } catch {
+      return [];
+    }
+  };
 
   class KotboSearch extends HTMLElement {
     connectedCallback() {
       const dialog = this.querySelector('dialog')!;
       const input = this.querySelector('input')!;
       const list = this.querySelector<HTMLElement>('#ks-list')!;
-      const group = this.querySelector<HTMLElement>('.ks-group')!;
       const status = this.querySelector<HTMLElement>('.ks-status')!;
-      const strings = JSON.parse(this.dataset.strings!);
+      const strings: Record<string, string> = JSON.parse(this.dataset.strings!);
       const base = this.dataset.base!;
-      const suggestions = [...list.children];
-      const suggestionsTitle = group.textContent!;
+      const topics = [...this.querySelectorAll<HTMLTemplateElement>('template[data-topic]')];
+      const topicOf = (url: string) => topics.find((tpl) => new RegExp(tpl.dataset.match!).test(url))!.dataset.topic!;
+      const pages: Row[] = JSON.parse(this.dataset.pages!).map((page: { label: string; href: string; group: string }) => ({
+        label: page.label,
+        href: page.href,
+        sublabel: `${strings.page} · ${page.group}`,
+        icon: topicOf(page.href),
+      }));
       let selected = 0;
       let pagefind: Promise<any> | undefined;
 
-      const options = () => [...list.querySelectorAll<HTMLAnchorElement>('[role="option"]')];
+      try {
+        if (pages.some((page) => page.href === location.pathname)) {
+          localStorage.setItem(RECENT, JSON.stringify([location.pathname, ...stored().filter((href) => href !== location.pathname)].slice(0, 6)));
+        }
+      } catch {
+        // Stockage refusé : pas de pages récentes, le reste marche.
+      }
+
+      const actions = (): Row[] => {
+        const dark = document.documentElement.dataset.theme === 'dark';
+        return [
+          {
+            label: dark ? strings.light : strings.dark,
+            sublabel: strings.appearance,
+            icon: dark ? 'Sun' : 'Moon',
+            run: () => {
+              const next = dark ? 'light' : 'dark';
+              const picker = document.querySelector<HTMLSelectElement>('starlight-theme-select select');
+              if (picker) {
+                picker.value = next;
+                picker.dispatchEvent(new Event('change', { bubbles: true }));
+              } else document.documentElement.dataset.theme = next;
+              // Head.astro relit le choix partagé avec la landing à chaque page : on l'aligne.
+              try {
+                localStorage.setItem('kotbo-theme', next);
+              } catch {}
+            },
+          },
+          { label: strings.language, sublabel: strings.languageSub, icon: 'Globe', href: this.dataset.other },
+          { label: strings.dashboard, sublabel: 'dash.kotbo.fr', icon: 'ExternalLink', href: 'https://dash.kotbo.fr' },
+        ];
+      };
+
+      const suggested = (): Groups => {
+        const recent = stored()
+          .filter((href) => href !== location.pathname)
+          .flatMap((href) => pages.find((page) => page.href === href) ?? [])
+          .slice(0, 5)
+          .map((page) => ({ ...page, icon: 'Clock' }));
+        return [recent.length ? [strings.recent, recent] : [strings.start, pages.slice(0, 5)], [strings.actions, actions()]];
+      };
+
+      const options = () => [...list.querySelectorAll<HTMLElement>('[role="option"]')];
+
+      const element = (row: Row, index: number) => {
+        const node = document.createElement(row.href ? 'a' : 'button');
+        if (node instanceof HTMLAnchorElement) node.href = row.href!;
+        else node.type = 'button';
+        node.className = 'ks-row';
+        node.id = `ks-${index}`;
+        node.setAttribute('role', 'option');
+        const disc = Object.assign(document.createElement('span'), { className: 'ks-disc' });
+        disc.setAttribute('aria-hidden', 'true');
+        disc.append(this.querySelector<HTMLTemplateElement>(`template[data-icon="${row.icon}"], template[data-topic="${row.icon}"]`)!.content.cloneNode(true));
+        const text = Object.assign(document.createElement('span'), { className: 'ks-text' });
+        const sub = Object.assign(document.createElement('span'), { className: 'ks-sub' });
+        // L'extrait vient de Pagefind : texte échappé, seules les balises <mark> sont ajoutées.
+        if (row.excerpt) sub.innerHTML = row.excerpt;
+        else sub.textContent = row.sublabel ?? '';
+        text.append(Object.assign(document.createElement('span'), { className: 'ks-title', textContent: row.label }), sub);
+        const enter = Object.assign(document.createElement('kbd'), { className: 'kbd-key ks-enter', textContent: '↵' });
+        enter.setAttribute('aria-hidden', 'true');
+        node.append(disc, text, enter);
+        node.addEventListener('click', () => {
+          row.run?.();
+          dialog.close();
+        });
+        return node;
+      };
+
       const select = (index: number, scroll = true) => {
         const all = options();
         selected = all.length ? (index + all.length) % all.length : 0;
@@ -100,75 +190,82 @@ const label = t('Rechercher', 'Search');
         if (scroll) all[selected]?.scrollIntoView({ block: 'nearest' });
       };
 
+      const show = (groups: Groups, message = '', keep = 0) => {
+        let index = 0;
+        list.replaceChildren(
+          ...groups.map(([title, items], g) => {
+            const box = Object.assign(document.createElement('div'), { className: 'ks-section' });
+            box.setAttribute('role', 'group');
+            box.setAttribute('aria-labelledby', `ks-g${g}`);
+            const heading = Object.assign(document.createElement('p'), { className: 'ks-group', id: `ks-g${g}`, textContent: title });
+            box.append(heading, ...items.map((row) => element(row, index++)));
+            return box;
+          }),
+        );
+        status.textContent = message;
+        select(keep, keep > 0);
+      };
+
       const load = () =>
         (pagefind ??= import(/* @vite-ignore */ `${base}/pagefind/pagefind.js`).then(async (api) => {
           await api.options({ baseUrl: `${base}/` });
           return api;
         }));
 
-      const row = (hit: Hit, index: number) => {
-        const templates = [...this.querySelectorAll<HTMLTemplateElement>('template[data-topic]')];
-        const found = templates.find((tpl) => new RegExp(tpl.dataset.match!).test(hit.url))!;
-        const item = document.createElement('li');
-        item.setAttribute('role', 'presentation');
-        const link = Object.assign(document.createElement('a'), { href: hit.url, id: `ks-r${index}` });
-        link.setAttribute('role', 'option');
-        link.style.setProperty('--topic', found.dataset.color!);
-        const disc = Object.assign(document.createElement('span'), { className: 'ks-disc' });
-        disc.append(found.content.cloneNode(true));
-        const text = Object.assign(document.createElement('span'), { className: 'ks-text' });
-        const title = Object.assign(document.createElement('span'), { className: 'ks-title', textContent: hit.meta.title ?? hit.url });
-        // L'extrait vient de Pagefind : texte échappé, seules les balises <mark> sont ajoutées.
-        const excerpt = Object.assign(document.createElement('span'), { className: 'ks-excerpt', innerHTML: hit.excerpt });
-        text.append(title, excerpt);
-        const enter = Object.assign(document.createElement('kbd'), { className: 'kbd-key ks-enter', textContent: '↵' });
-        enter.setAttribute('aria-hidden', 'true');
-        link.append(disc, text, enter);
-        item.append(link);
-        return item;
-      };
-
-      const show = (title: string, rows: Element[], message = '') => {
-        group.textContent = title;
-        group.hidden = !rows.length;
-        list.replaceChildren(...rows);
-        status.textContent = message;
-        select(0);
-      };
-
+      /** Les titres répondent tout de suite ; le texte des pages (Pagefind) complète ensuite. */
       const search = async () => {
         const query = input.value.trim();
-        if (!query) return show(suggestionsTitle, suggestions);
-        if (this.dataset.dev === 'true') return show('', [], strings.dev);
+        const q = normalize(query);
+        if (!q) return show(suggested());
+        const rank = (rate: typeof score) =>
+          [...pages, ...actions()]
+            .map((row) => ({ row, value: rate(row, q) }))
+            .filter((entry) => entry.value > 0)
+            .sort((a, b) => b.value - a.value)
+            .slice(0, 8)
+            .map((entry) => entry.row);
+        let titles = rank(score);
+        if (!titles.length) titles = rank(fuzzyScore);
+        const named: Groups = titles.length ? [[strings.pages, titles]] : [];
+        // Rien dans les titres : on garde la personne dans le flux le temps de fouiller le texte.
+        const nothing = () => show(suggested().slice(0, 1), strings.none.replace('{q}', query));
+        if (titles.length) show(named);
+        else nothing();
+        // En développement, Pagefind n'existe pas : seuls les titres sont cherchés.
+        if (this.dataset.dev === 'true') return;
         try {
           const found = await (await load()).debouncedSearch(query, {}, 150);
           // null : une frappe plus récente a pris le relais.
           if (!found) return;
-          const hits: Hit[] = await Promise.all(found.results.slice(0, 8).map((result: any) => result.data()));
+          const hits: Hit[] = await Promise.all(found.results.slice(0, 6).map((result: any) => result.data()));
           if (input.value.trim() !== query) return;
-          if (!hits.length) return show('', [], strings.none.replace('{q}', query));
-          show(`${strings.results} · ${strings.count.replace('{n}', String(found.results.length))}`, hits.map(row));
+          const known = new Set(titles.map((row) => row.href));
+          const text = hits
+            .filter((hit) => !known.has(hit.url))
+            .map((hit) => ({ label: hit.meta.title ?? hit.url, excerpt: hit.excerpt, href: hit.url, icon: topicOf(hit.url) }));
+          if (text.length) show([...named, [strings.text, text]], '', selected);
         } catch {
           pagefind = undefined;
-          show('', [], strings.failed);
+          status.textContent = strings.failed;
         }
       };
 
       const open = () => {
         if (dialog.open) return;
+        input.value = '';
         dialog.showModal();
+        show(suggested());
         document.documentElement.style.overflow = 'hidden';
-        input.select();
-        select(selected, false);
+        input.focus();
         if (this.dataset.dev !== 'true') load().catch(() => (pagefind = undefined));
       };
 
       this.querySelector('[data-search-open]')!.addEventListener('click', open);
       this.querySelector('[data-search-close]')!.addEventListener('click', () => dialog.close());
       dialog.addEventListener('close', () => (document.documentElement.style.overflow = ''));
-      // Un clic sur le voile (le dialog lui-même) ou sur un résultat referme la palette.
+      // Un clic sur le voile (le dialog lui-même) referme la palette.
       dialog.addEventListener('click', (event) => {
-        if (event.target === dialog || (event.target as Element).closest('a')) dialog.close();
+        if (event.target === dialog) dialog.close();
       });
       input.addEventListener('input', search);
       input.addEventListener('keydown', (event) => {
@@ -178,14 +275,10 @@ const label = t('Rechercher', 'Search');
         } else if (event.key === 'Enter') {
           event.preventDefault();
           options()[selected]?.click();
-        } else if (event.key === 'Escape') {
-          // Sans ça, le champ « search » avale le premier Échap pour se vider.
-          event.preventDefault();
-          dialog.close();
         }
       });
       list.addEventListener('mousemove', (event) => {
-        const option = (event.target as Element).closest<HTMLAnchorElement>('[role="option"]');
+        const option = (event.target as Element).closest<HTMLElement>('[role="option"]');
         if (option) select(options().indexOf(option), false);
       });
       window.addEventListener('keydown', (event) => {
@@ -218,34 +311,54 @@ const label = t('Rechercher', 'Search');
     .ks-trigger span, .ks-trigger kbd { display: none; }
   }
 
+  /* Mêmes mesures que CommandPalette.svelte, .tafac-panel, .pick-row et .icon-disc du dashboard. */
   .ks-dialog {
-    width: min(100% - 1.5rem, 38rem); max-width: none; max-height: min(80dvh, 40rem); margin: 12vh auto auto; padding: 0;
-    border: 1px solid var(--glass-quiet-edge); outline: 1px solid var(--glass-quiet-outer); border-radius: 1.25rem;
+    width: min(100% - 2rem, 36rem); max-width: none; max-height: calc(85dvh - 1rem); margin: 15vh auto auto; padding: 0;
+    border: 1px solid; border-color: var(--glass-quiet-edge); outline: 1px solid var(--glass-quiet-outer); border-radius: 1.25rem;
     background: var(--color-surface-container-lowest); color: var(--color-on-surface);
     box-shadow: var(--glass-quiet-shadow), 0 24px 60px -12px rgba(0, 0, 0, .45); overflow: hidden;
   }
+  @supports (corner-shape: superellipse(1.3)) {
+    .ks-dialog { border-radius: calc(1.25rem / 0.853); corner-shape: superellipse(1.3); }
+  }
+  .ks-dialog[open] { display: flex; flex-direction: column; }
   .ks-dialog::backdrop { background: rgba(0, 0, 0, .4); }
-  .ks-panel { display: flex; flex-direction: column; max-height: inherit; }
+  .ks-panel { display: flex; flex-direction: column; min-height: 0; }
   .ks-panel * { margin: 0; }
   .ks-top { display: flex; align-items: center; gap: .5rem; padding: .75rem; }
-  .ks-field { display: flex; flex: 1; align-items: center; gap: .6rem; padding-inline-start: 1rem; border-radius: 9999px; background: var(--color-surface-container); }
-  .ks-field:focus-within { box-shadow: 0 0 0 2px var(--color-primary); }
-  .ks-field input { flex: 1; min-width: 0; min-height: 2.75rem; border: 0; border-radius: 0 9999px 9999px 0; background: none; color: inherit; font: inherit; font-size: 1rem; }
+  .ks-field { display: flex; flex: 1; min-width: 0; align-items: center; gap: .625rem; padding-inline-start: 1rem; border-radius: 9999px; background: var(--color-surface-container); color: var(--color-on-surface-variant); }
+  .ks-field:focus-within { box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 60%, transparent); }
+  .ks-field svg { width: 1rem; height: 1rem; flex-shrink: 0; }
+  .ks-field input { flex: 1; min-width: 0; min-height: 2.75rem; padding-inline-end: 1rem; border: 0; border-radius: 0 9999px 9999px 0; background: none; color: var(--color-on-surface); font: inherit; font-size: .875rem; }
   .ks-field input:focus-visible { outline: none; }
   .ks-close { cursor: pointer; }
-  .ks-status:not(:empty) { padding: .25rem 1rem 1rem; color: var(--color-on-surface-variant); font-size: var(--sl-text-sm); }
-  .ks-body { flex: 1; overflow-y: auto; padding: 0 .375rem .375rem; }
-  .ks-group { padding: .35rem .65rem; color: var(--color-on-surface-variant); font-size: var(--sl-text-xs); font-weight: 600; }
-  .ks-body ul { list-style: none; padding: 0; }
-  .ks-body a { display: flex; align-items: center; gap: .75rem; padding: .55rem .65rem; border-radius: .875rem; color: inherit; text-decoration: none; }
-  .ks-body a[aria-selected="true"] { background: var(--color-primary-container); color: var(--color-on-primary-container); }
-  .ks-disc { display: grid; place-items: center; flex-shrink: 0; width: 2.125rem; height: 2.125rem; border-radius: 9999px; background: color-mix(in srgb, var(--topic) 18%, var(--color-surface-container-lowest)); color: var(--topic); }
+  .ks-body { flex: 1; min-height: 0; max-height: 55vh; overflow-y: auto; padding-bottom: .375rem; }
+  .ks-status:not(:empty) { padding: .5rem 1rem .25rem; color: var(--color-on-surface-variant); font-size: .875rem; }
+  .ks-section { padding: 0 .375rem .25rem; }
+  .ks-group { padding: .375rem .625rem; color: var(--color-on-surface-variant); font-size: .75rem; font-weight: 600; }
+  .ks-row {
+    display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 2.875rem; padding: .4375rem .625rem;
+    border: 0; border-radius: .875rem; background: none; font: inherit; text-align: start; text-decoration: none; cursor: pointer;
+  }
+  .ks-row[aria-selected="true"] { background: var(--color-surface-container); }
+  .ks-disc {
+    display: grid; place-items: center; flex-shrink: 0; width: 2.125rem; height: 2.125rem; border-radius: 9999px;
+    background: var(--color-surface-container); color: var(--color-on-surface);
+    box-shadow: inset 0 1px .5px color-mix(in srgb, white 20%, transparent), 0 0 0 1px var(--glass-quiet-outer);
+  }
+  .ks-disc svg { width: .9375rem; height: .9375rem; }
   .ks-text { display: flex; flex: 1; flex-direction: column; min-width: 0; }
-  .ks-title { font-size: var(--sl-text-sm); font-weight: 600; }
-  .ks-excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: var(--sl-text-xs); line-height: 1.45; opacity: .85; }
-  .ks-excerpt mark { background: none; color: var(--sl-color-text-accent); font-weight: 700; }
+  .ks-title, .ks-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ks-title { color: var(--color-on-surface); font-size: .875rem; font-weight: 600; line-height: 1.25; }
+  .ks-sub { color: var(--color-on-surface-variant); font-size: .75rem; line-height: 1.3; }
+  .ks-sub mark { background: none; color: var(--sl-color-text-accent); font-weight: 700; }
   .ks-enter { visibility: hidden; }
-  a[aria-selected="true"] .ks-enter { visibility: visible; }
-  .ks-foot { display: flex; gap: 1rem; padding: .65rem 1rem; border-top: 1px solid var(--color-outline-variant); background: var(--color-surface-container-low); color: var(--color-on-surface-variant); font-size: var(--sl-text-2xs); }
-  @media (max-width: 50rem) { .ks-foot, .ks-enter { display: none; } }
+  [aria-selected="true"] > .ks-enter { visibility: visible; }
+  .ks-foot { display: flex; gap: 1rem; padding: .625rem 1rem; border-top: 1px solid var(--color-outline-variant); background: var(--color-surface-container-low); color: var(--color-on-surface-variant); font-size: .6875rem; }
+  .ks-foot span { display: flex; align-items: center; gap: .375rem; }
+  @media (max-width: 50rem) {
+    .ks-dialog { width: calc(100% - 1.5rem); max-height: min(72dvh, 36rem); margin-top: 4.5rem; }
+    .ks-field input { font-size: 1rem; }
+    .ks-foot, .ks-enter { display: none; }
+  }
 </style>
