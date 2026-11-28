@@ -16,6 +16,7 @@ The dashboard source used as the product reference is located at `../Kotbo/apps/
   - `css.rooting.css` : Feuille de style principale important les autres fichiers.
   - `variables.css` : branche les variables Starlight sur les jetons `@kotbo/ui` (thèmes Sand / Night, police SN Pro). Aucune couleur en dur : passer par ces jetons.
   - `layout.css` / `typography.css` : Surcharges globales.
+  - `dashboard.css` : la coquille du dashboard (barre latérale, barre du haut, cartes de section).
   - `components.css` : Styles des guides. La page d'accueil est `src/components/Hero.astro` (liens et libellés FR/EN à y tenir à jour).
   - `discord-input.css` : Style du simulateur de commande Discord.
 - `src/assets/screenshots/`: captures d'écran anonymisées issues du vrai dashboard.

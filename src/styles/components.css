@@ -207,7 +207,14 @@
   border: 0;
   background: transparent;
   padding: 0;
-  font-size: 0.8rem;
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  font-size: 0;
+  vertical-align: middle;
+  background: url('../assets/ktb_crown.png') center / contain no-repeat;
 }
 .sl-badge.plan-badge--freemium {
   opacity: 0.5;

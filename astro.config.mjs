@@ -6,8 +6,9 @@ import { planOf } from './src/plans.mjs';
 // Une entrée de la barre latérale : libellé français, libellé anglais, page.
 // Une couronne marque les pages de l'offre Plus (pleine) ou bridées en gratuit (pâle).
 const PLAN_BADGES = {
-  plus: { text: '👑', variant: 'caution', class: 'plan-badge plan-badge--plus' },
-  freemium: { text: '👑', variant: 'default', class: 'plan-badge plan-badge--freemium' },
+  // La couronne est dessinée en CSS : le texte reste là pour les lecteurs d’écran.
+  plus: { text: { 'fr-FR': 'Offre Plus', en: 'Plus plan' }, variant: 'caution', class: 'plan-badge plan-badge--plus' },
+  freemium: { text: { 'fr-FR': 'Limité en gratuit', en: 'Limited on free' }, variant: 'default', class: 'plan-badge plan-badge--freemium' },
 };
 const page = (label, en, slug) => {
   const plan = planOf(slug);

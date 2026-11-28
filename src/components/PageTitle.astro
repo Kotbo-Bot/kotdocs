@@ -2,6 +2,7 @@
 // Titre de Starlight, suivi d'un bandeau quand la page relève de l'offre Plus.
 import Default from '@astrojs/starlight/components/PageTitle.astro';
 import { planOf } from '../plans.mjs';
+import crown from '../assets/ktb_crown.png';
 
 const route = Astro.locals.starlightRoute;
 const plan = planOf(route.id);
@@ -23,7 +24,7 @@ const link = isEnglish ? 'See the plans' : 'Voir les offres';
 <Default />
 {plan && (
   <aside class={`plan-banner plan-banner--${plan}`}>
-    <span class="plan-banner__crown" aria-hidden="true">👑</span>
+    <img class="plan-banner__crown" src={crown.src} alt="" width="20" height="20" />
     <p>
       <strong>{text[plan].title}.</strong> {text[plan].body} <a href={billing}>{link}</a>
     </p>
@@ -48,6 +49,6 @@ const link = isEnglish ? 'See the plans' : 'Voir les offres';
     background: var(--sl-color-gray-6);
   }
   .plan-banner p { margin: 0; }
-  .plan-banner__crown { font-size: 1.1rem; line-height: 1.4; }
+  .plan-banner__crown { flex-shrink: 0; margin: 0; }
   .plan-banner--freemium .plan-banner__crown { opacity: 0.55; filter: grayscale(0.6); }
 </style>
