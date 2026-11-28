@@ -1,4 +1,4 @@
-// Les thèmes de la doc : une couleur et une icône chacun, partagées par l'accueil et la recherche.
+// Les thèmes de la doc : une couleur et une icône chacun, pour la recherche.
 import { createElement, type ComponentType } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
@@ -26,6 +26,6 @@ export const topics = [
   { id: 'settings', color: 'var(--series-7)', icon: icon('Gears'), match: '.' },
 ] as const;
 
+export const topicOf = (path: string) => topics.find((entry) => new RegExp(entry.match).test(path))!;
 export type TopicId = (typeof topics)[number]['id'];
 export const topic = (id: TopicId) => topics.find((entry) => entry.id === id)!;
-export const topicOf = (path: string) => topics.find((entry) => new RegExp(entry.match).test(path))!;

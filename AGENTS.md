@@ -11,7 +11,7 @@ The dashboard source used as the product reference is located at `../Kotbo/apps/
 ## Project structure
 
 - `src/content/docs/`: pages de documentation écrites en Markdown ou MDX.
-- `src/components/`: composants Astro réutilisables pour les pages de documentation (ex: `DashboardScreenshot.astro`, `DiscordCommand.astro`). `Search.astro` est la palette Ctrl+K, `src/topics.ts` donne la couleur et l'icône de chaque thème. `LanguageSelect.astro` surcharge le sélecteur de langue de Starlight (bouton FR/EN + menu déroulant).
+- `src/components/`: composants Astro réutilisables pour les pages de documentation (ex: `DashboardScreenshot.astro`, `DiscordCommand.astro`). `Search.astro` est la palette Ctrl+K, `src/topics.ts` donne la couleur et l'icône de chaque thème dans la recherche. `LanguageSelect.astro` surcharge le sélecteur de langue de Starlight (bouton FR/EN + menu déroulant).
 - `src/styles/`: feuilles de style modulaires :
   - `css.rooting.css` : Feuille de style principale important les autres fichiers.
   - `variables.css` : branche les variables Starlight sur les jetons `@kotbo/ui` (thèmes Sand / Night, police SN Pro). Aucune couleur en dur : passer par ces jetons.
