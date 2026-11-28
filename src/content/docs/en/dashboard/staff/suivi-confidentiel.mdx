@@ -1,0 +1,226 @@
+---
+title: Confidential follow-up
+description: An isolated follow-up unit to support members in difficulty, with profiles, cases, anonymous reports from Discord and a logged emergency access.
+---
+
+import DiscordCommand from '../../../../../components/DiscordCommand.astro';
+
+<p class="doc-lead"><strong>Confidential follow-up</strong> brings a small team, the <strong>follow-up unit</strong>, together around sensitive situations: support, mediation, reports. Its profiles and cases are visible to the unit only. Other staff members, administrators included, have no access.</p>
+
+:::note[Where to find it]
+Section **Team → Confidential follow-up**: [Open confidential follow-up ↗](https://dash.kotbo.fr/wellbeing).
+The module is in beta. Only the server owner can configure or deactivate it.
+:::
+
+---
+
+## Who can do what
+
+The unit's rights do not follow dashboard permissions, even for an administrator: only the members and roles named in **Settings** count. The **Who can do what** table in that tab sums them up.
+
+| Who | Read cases | Write | Configure |
+| --- | --- | --- | --- |
+| **Unit** | Yes | Yes | No |
+| **Management** | **Under emergency access** only | No | No |
+| **Server owner** | **Under emergency access** only | No | Yes |
+| **Backup** | Yes | Yes | No |
+| Other staff members | No | No | No |
+
+Nobody reads a case about themselves. If the person concerned is in the unit, the case is hidden from them and they cannot be its case owner.
+
+:::caution[Signing in again]
+Cases only open with a dashboard sign-in less than 12 hours old. After that, click **Sign in again**.
+:::
+
+---
+
+## Set up the unit
+
+On first opening, the server owner lands on the **Settings** tab and the **Set up the follow-up unit** guide: four steps, then a summary.
+
+<div class="step-list">
+  <div class="step-item"><div><h3>Unit members</h3><p>Add <strong>Unit members</strong> one by one, or <strong>Unit member roles</strong>. Naming people individually is safer: a role given by anyone other than the owner is removed automatically, and the unit is alerted.</p></div></div>
+  <div class="step-item"><div><h3>Management emergency access</h3><p>Pick the <strong>Management members</strong> or their roles, then tick <strong>Require a reason for management emergency access</strong> and <strong>Require a second approval for emergency access</strong> if needed.</p></div></div>
+  <div class="step-item"><div><h3>Alerts</h3><p>An <strong>Alert channel</strong> and <strong>Members notified by direct message</strong>, then the <strong>Events that trigger an alert</strong>. Alerts never contain case content.</p></div></div>
+  <div class="step-item"><div><h3>Reports and reminders</h3><p>Tick <strong>Receive reports from Discord</strong> so members can write to the unit, and set the reminder delay for an inactive critical case.</p></div></div>
+  <div class="step-item"><div><h3>Summary</h3><p>Check everything, then click <strong>Activate the unit</strong>. The unit needs at least one member or role.</p></div></div>
+</div>
+
+**Skip the guide** goes straight to the full settings. Afterwards, changes are saved from the bar at the bottom of the screen.
+
+### Configuration safety
+
+At the top of the settings, **Configuration safety** counts the points covered: members named individually, second approval, reason required, alert recipients, backup, access review, reports and distress signals reaching someone. **Fix** opens the matching section.
+
+### Access review
+
+Every 30 days, the owner privately receives the list of people who can read cases. They confirm it with **Still correct** under **Access review**, or remove anyone who no longer needs access. Until then, the **Access review due** callout is shown.
+
+### Other settings
+
+| Section | Settings |
+| --- | --- |
+| **Unit members** | **Backup for absent leads**: they receive reminders for cases whose case owner is on approved leave. |
+| **Reports and reminders** | **Remind about an inactive critical case after (days)**, 0 to never remind. |
+| **Care** | **Crisis protocol**; **Check-in after closing (days)**; **Profile retention (months)**, from 1 to 36; **Share referents with the network**. |
+| **Detection and signals** | **Spot distress words** and **Notify the moderator and referent on a sanction**. |
+
+:::caution[Signals that leave the unit]
+The **Detection and signals** options let others learn that someone is followed, or have a message reviewed by the unit. Only turn them on if your community is informed.
+:::
+
+---
+
+## Profiles
+
+The **Profiles** tab is where the unit lands. One page per person: their notes at the top, their cases below. A note commits to nothing; open a case when a situation calls for action.
+
+* **New profile** opens the page of any server member. Their profile starts with the first note.
+* **Start from a template** reuses a note opening prepared in **Customization**.
+* **Contains sensitive information (health, private life)**: the note is kept for 3 months at most and stays hidden until clicked.
+* Each note shows its deletion date. **Extend** keeps it longer, with a reason.
+
+Only write what the follow-up needs: the person can ask to read what concerns them. When they leave the server, their notes are deleted 3 months later at the latest.
+
+:::danger[Deleting a note]
+**Delete** removes the note for good, with no bin. The log only keeps the fact that it existed.
+:::
+
+---
+
+## Cases
+
+### Open a case
+
+<div class="step-list">
+  <div class="step-item"><div><h3>Click New case</h3><p>The <strong>New confidential case</strong> window opens.</p></div></div>
+  <div class="step-item"><div><h3>Choose the person</h3><p><strong>Server member</strong>: the case will also show on the member's profile. For someone who is not on the server, type their name in <strong>Person concerned</strong>.</p></div></div>
+  <div class="step-item"><div><h3>File it</h3><p><strong>Category</strong> (<strong>Support</strong>, <strong>Mediation</strong>, <strong>Report</strong>, <strong>Follow-up</strong>), <strong>Severity</strong> (<strong>Low</strong> to <strong>Critical</strong>) and <strong>Case title</strong>.</p></div></div>
+  <div class="step-item"><div><h3>Write the summary</h3><p>The <strong>Confidential summary</strong> starts from an outline specific to the category. Replace its headings with the actual situation: the case is not created while they are left as is.</p></div></div>
+  <div class="step-item"><div><h3>Assign a case owner</h3><p>A <strong>Case owner</strong> is suggested: the least busy unit member. Set a <strong>Follow-up date</strong> if needed (shortcuts <strong>+7 d</strong>…), then <strong>Create</strong>.</p></div></div>
+</div>
+
+A case can also come from a Discord report, a distress signal or a ticket (see below).
+
+### List and columns
+
+Four counters open the **Cases** tab: **Active cases**, **High or critical severity**, **Follow-ups due** and **Closed cases**. The **To triage**, **Active**, **My cases**, **Closed**, **All** and **Bin** filters combine with search, tags and sorting (**Recent activity**, **Severity**, **Follow-up date**).
+
+**Case view** offers two layouts:
+
+* **List**: one case at a time, with the list on the left.
+* **Columns**: a board by status (**Open**, **Monitoring**, **Closed**). Drag a card from one column to another. **Add a column** creates a working step (*To contact*, *In mediation*…): the case keeps its status there.
+
+Keyboard shortcuts: <kbd>j</kbd> and <kbd>k</kbd> to switch case, <kbd>n</kbd> for a note, <kbd>d</kbd> for discreet mode.
+
+### Inside a case
+
+At the top: **Status**, **Severity**, **Case owner** (**I'll take it** to take it on), **Follow-up date** and **Tags**. Three tabs follow:
+
+* **Follow-up**: the history and notes. **Notes only** hides views and changes. A note's author can **Correct** it; the original version stays readable. When adding a note, you can notify unit colleagues.
+* **Action plan**: the tasks to carry out, with their due date. **Action plan template** adds several at once.
+* **Google Drive documents**: links to your files. Only the link is kept; limit the file's sharing to the unit in Google Drive.
+
+**Send help resources** sends them by direct message to the person. The case actions menu holds **Open member file**, **Export for printing** (copy watermarked with your name, the export is logged) and **Move to bin**.
+
+:::tip[Crisis protocol]
+With **Crisis protocol** on, a case that becomes **Critical** gets the emergency steps in its action plan and a follow-up date 48 hours later.
+:::
+
+The **History verified** badge confirms no entry was changed or removed. If **History tampered with** shows up, tell the server owner.
+
+### Discreet mode
+
+**Discreet mode** is on by default: summary, notes and documents stay hidden until **Show content**. Handy during a screen share. After a period of inactivity, or when you switch tabs in discreet mode, the open case is hidden: **Show again** reopens it.
+
+### Close, erase, restore
+
+**Close case** asks for a **Closing reason**: **Resolved**, **Referred to outside help**, **No follow-up** or **Duplicate of another case**. A case closed as resolved can trigger a check-in after the configured delay.
+
+* A closed case is erased one year after its last change. The unit is warned a week before; **Keep another year** pushes the date back.
+* A case moved to the bin stays 30 days under the **Bin** filter, where **Restore** brings it back.
+
+:::danger[Permanent erasure]
+From the bin, **Request erasure** must be approved by another unit member. The case, its notes, action plan and documents are then erased for good.
+:::
+
+---
+
+## Reports from Discord
+
+Once **Receive reports from Discord** is ticked, members write to the unit without opening a ticket. The commands reply privately.
+
+<DiscordCommand
+  command="/confidential report anonymous:True"
+  botResponse="The “Anonymous message to the unit” window opens: What is going on?"
+/>
+
+* `/confidential report` sends a message to the unit. With `anonymous`, the name is not shared.
+* `/confidential resources` shows the unit's help resources.
+* `/confidential track code:` shows where a report stands, using the tracking code received when sending it.
+* `/confidential reply code: message:` writes to the unit about that report.
+
+The command name follows each member's Discord language: `/confidentiel signaler`, `ressources`, `suivi` and `repondre` in French.
+
+Each report creates a case marked **Report**, kept under the **To triage** filter until someone takes it on. In the case, **Messages with the reporter** lets you answer them: they read the message with their code, and the unit does not know who they are.
+
+### Permanent message
+
+In the **Resources** tab, **Permanent message** posts a message with three buttons in a channel: **Write to the unit**, **Write anonymously** and **Help resources**. Members do not have to type a command in front of others. Pick the **Channel** and a **Message** (**Listening**, **Short**, **For staff**, **Anonymous report** or **Free text**), then **Publish**.
+
+:::caution[Report recipients]
+If no channel or member follows the **Report received from Discord** alert, nobody is told when a report arrives. Set it under **Alerts**.
+:::
+
+---
+
+## Help resources
+
+The **Resources** tab lists the numbers and links the unit sends in one click. **Add a resource**: **Name**, **Phone**, **Link (https)** and **Details**, then **Save resources**.
+
+**Audience language** targets a language: a member sees the resources in their Discord language and those **For everyone**.
+
+---
+
+## Distress signals and tickets
+
+* **Signals to review**: with **Spot distress words**, the bot spots worrying phrases. The member privately receives the help resources; the unit sees a link to the message, never its text. **View message**, then **Open a case** or **Dismiss**. Nothing is created without you.
+* **Transfer to the follow-up unit**: on a ticket, this button, shown to the unit only, creates a case with the ticket's reason and description, then closes the ticket if it is still open. See [Tickets](/en/dashboard/communaute/tickets/).
+
+---
+
+## Emergency access
+
+Management does not see cases. For an internal investigation, a management member clicks **Enable emergency access**:
+
+<div class="step-list">
+  <div class="step-item"><div><h3>Give a reason</h3><p><strong>Reason for access</strong>, required if the owner asked for it.</p></div></div>
+  <div class="step-item"><div><h3>Narrow it if you can</h3><p><strong>Limit to one member</strong> only shows that person's cases.</p></div></div>
+  <div class="step-item"><div><h3>Confirm</h3><p><strong>Confirm access</strong> opens the cases for 2 hours, read-only. With second approval on, the request waits until another person from management or the unit clicks <strong>Approve</strong>.</p></div></div>
+</div>
+
+Every view is logged. **End now** stops the access early; the unit and the owner can **Revoke** it.
+
+The **Emergency access** tab holds the **Emergency access log** (**Pending**, **Approved**, **Rejected**, **Ended**). **Export log (CSV)** provides the last twelve months of access, decisions and settings for an audit, with no case content.
+
+---
+
+## Summary and customization
+
+* **Summary**: numbers only, no titles or people. Cases opened and closed over six months, breakdown by category, step and tag, median time to take on a report, and **Referent workload**: beyond eight active cases, a member is flagged **Overloaded** and no longer suggested as case owner.
+* **Customization**: **Categories and templates**, **Tags**, **Crisis protocol**, **Action plan templates** and **Note templates**. A case already filed keeps its category, even once removed. Then **Save**.
+
+:::note[With a server network]
+With **Share referents with the network**, a case can be entrusted to a **Network referent**: a unit member from another server, who reads and annotates it without changing its status or action plan. **Copy from a unit in the network** copies its customization settings, never its cases. See [Staff server](/en/dashboard/cross-serveur/serveurs-staff/).
+:::
+
+---
+
+## Elsewhere in the dashboard
+
+* **Home**: **My follow-ups** lists your cases and tasks coming due, with no titles or content.
+* **Member file**: the **Confidential follow-up** tab, visible to the unit only, shows the **Confidential profile** and its cases. **Open in the unit** leads to the full page.
+
+:::caution[Deactivating the unit]
+Unticking **Enable the isolated confidential space**, or turning the module off from [Modules](/en/dashboard/configuration/modules/), only takes effect 24 hours later. The unit is told, and the owner can cancel until then with **Cancel deactivation**.
+:::

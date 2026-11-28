@@ -40,12 +40,20 @@ Un bouton **Page publique**, visible depuis tous les onglets, ouvre le tableau p
 
 Un interrupteur par jeu - **Dés**, **Roulette**, **Pierre-feuille-ciseaux**, **Devine le nombre** - et un pour tous. Un jeu fermé est refusé à tout le monde, administrateurs compris, et `/games` ne présente que les jeux ouverts. Le même réglage apparaît dans la page [Commandes](/dashboard/configuration/commandes/).
 
-### Paramètres
+### Monnaie et récompenses
 
 * **Nom de la monnaie**, **Emoji de la monnaie** et **Image de la monnaie** (PNG, JPG ou SVG ; l'image s'affiche en priorité sur le dashboard).
-* **Gain quotidien minimum** et **Maximum**, **Cooldown du Daily (heures)**.
-* **Cooldown Aventure (minutes)**.
-* **Énergie maximale** et **Récupération Énergie / heure**.
+* **Délai entre deux aventures (minutes)**.
+* **Énergie maximale** et **Énergie regagnée par heure**.
+
+### Gains quotidiens et travail
+
+Cette carte règle ce que rapportent les boutons **Daily** et **Travailler** du hub `/rpg`, ainsi que les commandes `/daily` et `/work`. Chaque fourchette se règle au curseur ou au clavier, et des **Délais suggérés** remplissent le délai d'un clic.
+
+* **Récompense quotidienne** : **Gain quotidien minimum** et **Gain quotidien maximum**, puis **Délai entre deux gains quotidiens (heures)**, de 1 à 168. Le gain est tiré au hasard dans la fourchette, puis majoré par la série de jours consécutifs.
+* **Travail** : **Salaire minimum** et **Salaire maximum**, **Bonus par niveau RPG** (ajouté au salaire pour chaque niveau du membre, 0 pour un salaire identique à tous les niveaux), **XP gagnée à chaque travail** et **Délai entre deux sessions de travail (minutes)**, jusqu'à 1 440.
+
+Sous la carte, un aperçu montre ce que gagne un membre de niveau 10 avec vos réglages. Par défaut, le travail rapporte 50 à 99 pièces, plus 10 par niveau, et 15 XP, toutes les heures.
 
 ### Limites anti-abus
 
@@ -152,6 +160,17 @@ Une offre soumise à validation, ou une prestation, apparaît dans **À valider*
 * **Salon des commandes à valider** : Kotbo y prévient le staff à chaque commande en attente.
 * **Journal des ventes** : une ligne par vente livrée.
 * **Jours de grâce des abonnements** : le délai pour recharger son solde avant le retrait du rôle (0 = retrait immédiat).
+
+### Boutique web publique
+
+La carte **Boutique web personnalisable (/boutique)** publie les offres sur une page web ouverte à tous, aux couleurs du serveur. Cochez **Activer la boutique web publique** : l'adresse de la page s'affiche, avec un bouton **Ouvrir**.
+
+* **Titre de la boutique** et **Description** : l'en-tête de la page.
+* **Couleur d'accentuation (DA)** : la couleur des étiquettes et des prix.
+* **URL bannière (optionnel)** : une image en haut de la page.
+* **CSS personnalisé (optionnel)** : des règles de style appliquées à `.shop-public-root`, pour coller à votre charte.
+
+Chaque champ s'enregistre dès que vous le quittez. La page montre les offres, leur prix, leur stock (**Épuisé** quand il n'en reste plus) et la durée des abonnements. Elle sert de vitrine : l'achat se fait sur Discord, avec `/boutique`.
 
 ---
 

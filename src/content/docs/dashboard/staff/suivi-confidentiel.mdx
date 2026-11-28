@@ -1,0 +1,224 @@
+---
+title: Suivi confidentiel
+description: Une cellule de suivi cloisonnée pour accompagner les membres en difficulté, avec fiches, dossiers, signalements anonymes depuis Discord et accès d'urgence journalisé.
+---
+
+import DiscordCommand from '../../../../components/DiscordCommand.astro';
+
+<p class="doc-lead">Le <strong>Suivi confidentiel</strong> réunit une petite équipe, la <strong>cellule de suivi</strong>, autour des situations délicates : soutien, médiation, signalements. Ses fiches et ses dossiers ne sont visibles que d'elle. Les autres membres du staff, administrateurs compris, n'y ont pas accès.</p>
+
+:::note[Où la trouver]
+Section **Équipe → Suivi confidentiel** : [Ouvrir le suivi confidentiel ↗](https://dash.kotbo.fr/wellbeing).
+Le module est en bêta. Seul le propriétaire du serveur peut le configurer ou le désactiver.
+:::
+
+---
+
+## Qui peut quoi
+
+Les droits de la cellule ne suivent pas ceux du dashboard, même pour un administrateur : seuls comptent les membres et rôles désignés dans les **Réglages**. Le tableau **Qui peut quoi** de cet onglet les résume.
+
+| Qui | Lire les dossiers | Écrire | Configurer |
+| --- | --- | --- | --- |
+| **Cellule** | Oui | Oui | Non |
+| **Direction** | **Sous accès d'urgence** uniquement | Non | Non |
+| **Propriétaire du serveur** | **Sous accès d'urgence** uniquement | Non | Oui |
+| **Suppléant** | Oui | Oui | Non |
+| Autres membres du staff | Non | Non | Non |
+
+Personne ne lit un dossier qui le concerne. Si la personne suivie fait partie de la cellule, le dossier lui est masqué et elle ne peut pas en être référente.
+
+:::caution[Reconnexion]
+Les dossiers ne s'ouvrent qu'avec une connexion au dashboard de moins de 12 heures. Au-delà, cliquez sur **Se reconnecter**.
+:::
+
+---
+
+## Mettre en place la cellule
+
+À la première ouverture, le propriétaire du serveur arrive sur l'onglet **Réglages** et le parcours **Mettre en place la cellule de suivi** : quatre étapes, puis un récapitulatif.
+
+<div class="step-list">
+  <div class="step-item"><div><h3>Composition de la cellule</h3><p>Ajoutez les <strong>Membres de la cellule</strong> un par un, ou des <strong>Rôles membres de la cellule</strong>. Désigner les personnes par leur nom est plus sûr : un rôle donné par quelqu'un d'autre que le propriétaire est retiré automatiquement, et la cellule est prévenue.</p></div></div>
+  <div class="step-item"><div><h3>Accès d'urgence de la direction</h3><p>Choisissez les <strong>Membres de la direction</strong> ou leurs rôles, puis cochez si besoin <strong>Exiger un motif pour l'accès d'urgence de la direction</strong> et <strong>Exiger une seconde validation pour l'accès d'urgence</strong>.</p></div></div>
+  <div class="step-item"><div><h3>Alertes</h3><p>Un <strong>Salon d'alerte</strong> et des <strong>Membres prévenus en message privé</strong>, puis les <strong>Événements qui déclenchent une alerte</strong>. Les alertes ne contiennent jamais le contenu des dossiers.</p></div></div>
+  <div class="step-item"><div><h3>Signalements et relances</h3><p>Cochez <strong>Recevoir des signalements depuis Discord</strong> pour que les membres puissent écrire à la cellule, et réglez le délai de relance d'un dossier critique inactif.</p></div></div>
+  <div class="step-item"><div><h3>Récapitulatif</h3><p>Vérifiez puis cliquez sur <strong>Activer la cellule</strong>. Il faut au moins un membre ou un rôle dans la cellule.</p></div></div>
+</div>
+
+**Passer le parcours** mène directement aux réglages complets. Ensuite, les modifications s'enregistrent depuis la barre en bas de l'écran.
+
+### Sécurité de la configuration
+
+En tête des réglages, **Sécurité de la configuration** compte les points réglés : membres désignés par leur nom, seconde validation, motif exigé, destinataires des alertes, suppléant, revue des accès, signalements et signaux de détresse reçus par quelqu'un. **Corriger** ouvre la section concernée.
+
+### Revue des accès
+
+Tous les 30 jours, le propriétaire reçoit en privé la liste des personnes qui peuvent lire les dossiers. Il la confirme avec **Toujours d'accord** dans **Revue des accès**, ou retire qui n'en a plus besoin. Tant qu'elle n'est pas faite, l'encadré **Revue des accès à faire** s'affiche.
+
+### Les autres réglages
+
+| Section | Réglages |
+| --- | --- |
+| **Composition de la cellule** | **Suppléant des référents absents** : il reçoit les relances des dossiers dont le référent est en absence validée. |
+| **Signalements et relances** | **Relancer un dossier critique inactif après (jours)**, 0 pour ne jamais relancer. |
+| **Accompagnement** | **Protocole de crise** ; **Prise de nouvelles après clôture (jours)** ; **Conservation des fiches (mois)**, de 1 à 36 ; **Partager les référents avec le réseau**. |
+| **Repérage et signaux** | **Repérer les mots de détresse** et **Prévenir le modérateur et le référent lors d'une sanction**. |
+
+:::caution[Signaux qui sortent de la cellule]
+Les options de **Repérage et signaux** font savoir qu'une personne est suivie, ou font examiner un message par la cellule. Activez-les seulement si votre communauté en est informée.
+:::
+
+---
+
+## Les fiches
+
+L'onglet **Fiches** est celui où arrive la cellule. Une page par personne : ses notes en haut, ses dossiers en dessous. Une note n'engage à rien ; on ouvre un dossier quand une situation demande d'agir.
+
+* **Nouvelle fiche** ouvre la page de n'importe quel membre du serveur. Sa fiche naît avec la première note.
+* **Partir d'une trame** reprend un début de note préparé dans **Personnalisation**.
+* **Contient des informations sensibles (santé, vie privée)** : la note est gardée 3 mois au plus et reste masquée jusqu'à un clic.
+* Chaque note porte sa date d'effacement. **Prolonger** la garde plus longtemps, avec un motif.
+
+N'écrivez que ce qui sert au suivi : la personne peut demander à lire ce qui la concerne. Quand elle quitte le serveur, ses notes sont effacées au plus tard 3 mois après.
+
+:::danger[Effacer une note]
+**Effacer** supprime la note pour de bon, sans corbeille. Le journal garde seulement qu'elle a existé.
+:::
+
+---
+
+## Les dossiers
+
+### Ouvrir un dossier
+
+<div class="step-list">
+  <div class="step-item"><div><h3>Cliquez sur Nouveau dossier</h3><p>La fenêtre <strong>Nouveau dossier confidentiel</strong> s'ouvre.</p></div></div>
+  <div class="step-item"><div><h3>Choisissez la personne</h3><p><strong>Membre du serveur</strong> : le dossier apparaîtra aussi dans sa fiche membre. Pour quelqu'un qui n'est pas sur le serveur, écrivez son nom dans <strong>Personne concernée</strong>.</p></div></div>
+  <div class="step-item"><div><h3>Classez-le</h3><p><strong>Catégorie</strong> (<strong>Soutien</strong>, <strong>Médiation</strong>, <strong>Signalement</strong>, <strong>Suivi</strong>), <strong>Gravité</strong> (<strong>Faible</strong> à <strong>Critique</strong>) et <strong>Titre du dossier</strong>.</p></div></div>
+  <div class="step-item"><div><h3>Rédigez le résumé</h3><p>Le <strong>Résumé confidentiel</strong> part d'une trame propre à la catégorie. Remplacez ses intitulés par la situation réelle : le dossier ne se crée pas tant qu'ils restent tels quels.</p></div></div>
+  <div class="step-item"><div><h3>Désignez un référent</h3><p>Le <strong>Référent</strong> est proposé d'office : le membre de la cellule le moins chargé. Fixez si besoin une <strong>Échéance de suivi</strong> (raccourcis <strong>+7 j</strong>…), puis <strong>Créer</strong>.</p></div></div>
+</div>
+
+Un dossier peut aussi naître d'un signalement Discord, d'un signal de détresse ou d'un ticket (voir plus bas).
+
+### La liste et les colonnes
+
+Quatre compteurs ouvrent l'onglet **Dossiers** : **Dossiers actifs**, **Gravité élevée ou critique**, **Échéances atteintes** et **Dossiers fermés**. Les filtres **À trier**, **Actifs**, **Mes dossiers**, **Fermés**, **Tous** et **Corbeille** se combinent avec la recherche, les étiquettes et le tri (**Activité récente**, **Gravité**, **Échéance**).
+
+**Affichage des dossiers** propose deux vues :
+
+* **Liste** : un dossier à la fois, avec la liste à gauche.
+* **Colonnes** : un tableau par statut (**Ouvert**, **En suivi**, **Fermé**). Glissez une carte d'une colonne à l'autre. **Ajouter une colonne** crée une étape de travail (*À contacter*, *En médiation*…) : le dossier y garde son statut.
+
+Raccourcis clavier : <kbd>j</kbd> et <kbd>k</kbd> pour changer de dossier, <kbd>n</kbd> pour une note, <kbd>d</kbd> pour le mode discret.
+
+### Le contenu d'un dossier
+
+En tête, le **Statut**, la **Gravité**, le **Référent** (**Je m'en charge** pour le prendre), l'**Échéance de suivi** et les **Étiquettes**. Trois onglets suivent :
+
+* **Suivi** : l'historique et les notes. **Notes seulement** masque les consultations et changements. L'auteur d'une note peut la **Corriger** ; la version d'origine reste lisible. En ajoutant une note, vous pouvez prévenir des collègues de la cellule.
+* **Plan d'action** : les tâches à mener, avec leur échéance. **Plan d'action type** en ajoute plusieurs d'un coup.
+* **Documents Google Drive** : des liens vers vos fichiers. Seul le lien est gardé ; limitez le partage du fichier à la cellule dans Google Drive.
+
+**Envoyer les ressources d'aide** les adresse en message privé à la personne. Le menu d'actions du dossier regroupe **Ouvrir la fiche membre**, **Exporter pour impression** (version filigranée à votre nom, l'export est tracé) et **Mettre à la corbeille**.
+
+:::tip[Protocole de crise]
+Avec le **Protocole de crise** activé, un dossier qui passe en gravité **Critique** reçoit les étapes d'urgence dans son plan d'action et une échéance de suivi à 48 heures.
+:::
+
+L'indicateur **Historique vérifié** confirme qu'aucune entrée n'a été modifiée ni retirée. Si **Historique altéré** s'affiche, prévenez le propriétaire du serveur.
+
+### Mode discret
+
+Le **Mode discret** est activé par défaut : résumé, notes et documents restent masqués jusqu'à **Afficher le contenu**. Pratique pendant un partage d'écran. Après une période d'inactivité, ou quand vous changez d'onglet en mode discret, le dossier ouvert se masque : **Afficher à nouveau** le rouvre.
+
+### Fermer, effacer, restaurer
+
+**Fermer le dossier** demande un **Motif de clôture** : **Situation résolue**, **Orientée vers une aide extérieure**, **Sans suite** ou **Doublon d'un autre dossier**. Un dossier fermé comme résolu peut déclencher une prise de nouvelles après le délai réglé.
+
+* Un dossier fermé est effacé un an après sa dernière modification. La cellule est prévenue une semaine avant ; **Conserver un an de plus** repousse l'échéance.
+* Un dossier mis à la corbeille reste 30 jours dans le filtre **Corbeille**, où **Restaurer** le récupère.
+
+:::danger[Effacement définitif]
+Depuis la corbeille, **Demander l'effacement** doit être validé par une autre personne de la cellule. Le dossier, ses notes, son plan d'action et ses documents sont alors effacés sans retour possible.
+:::
+
+---
+
+## Signalements depuis Discord
+
+Une fois **Recevoir des signalements depuis Discord** coché, les membres écrivent à la cellule sans ouvrir de ticket. Les commandes s'affichent en privé.
+
+<DiscordCommand
+  command="/confidentiel signaler anonyme:True"
+  botResponse="La fenêtre « Message anonyme à la cellule » s'ouvre : Que se passe-t-il ?"
+/>
+
+* `/confidentiel signaler` envoie un message à la cellule. Avec `anonyme`, le nom n'est pas transmis.
+* `/confidentiel ressources` affiche les ressources d'aide de la cellule.
+* `/confidentiel suivi code:` montre où en est un signalement, grâce au code de suivi reçu à l'envoi.
+* `/confidentiel repondre code: message:` écrit à la cellule au sujet de ce signalement.
+
+Chaque signalement crée un dossier marqué **Signalement**, rangé dans le filtre **À trier** tant que personne ne l'a pris en charge. Dans le dossier, **Échanges avec le signaleur** permet de lui répondre : il lit le message avec son code, et la cellule ne sait pas qui il est.
+
+### Message permanent
+
+Dans l'onglet **Ressources**, **Message permanent** publie dans un salon un message avec trois boutons : **Écrire à la cellule**, **Écrire anonymement** et **Ressources d'aide**. Les membres n'ont pas à taper de commande devant les autres. Choisissez le **Salon** et un **Message** (**À l'écoute**, **Court**, **Pour le staff**, **Signalement anonyme** ou **Texte libre**), puis **Publier**.
+
+:::caution[Destinataires des signalements]
+Si aucun salon ni membre ne suit l'alerte **Signalement reçu depuis Discord**, personne n'est prévenu à l'arrivée d'un signalement. Réglez-le dans **Alertes**.
+:::
+
+---
+
+## Ressources d'aide
+
+L'onglet **Ressources** liste les numéros et liens que la cellule envoie en un clic. **Ajouter une ressource** : **Nom**, **Téléphone**, **Lien (https)** et **Précision**, puis **Enregistrer les ressources**.
+
+**Langue du public visé** cible une langue : un membre voit les ressources de sa langue Discord et celles **Pour tout le monde**.
+
+---
+
+## Signaux de détresse et tickets
+
+* **Signaux à examiner** : avec **Repérer les mots de détresse**, le bot repère des formulations inquiétantes. Le membre reçoit les ressources d'aide en privé ; la cellule voit un lien vers le message, jamais son texte. **Voir le message**, puis **Ouvrir un dossier** ou **Écarter**. Rien n'est créé sans vous.
+* **Transférer à la cellule de suivi** : sur un ticket, ce bouton réservé à la cellule crée un dossier avec le motif et la description du ticket, puis ferme le ticket s'il est encore ouvert. Voir [Tickets](/dashboard/communaute/tickets/).
+
+---
+
+## Accès d'urgence
+
+La direction ne voit pas les dossiers. En cas d'enquête interne, un membre de la direction clique sur **Activer l'accès d'urgence** :
+
+<div class="step-list">
+  <div class="step-item"><div><h3>Donnez un motif</h3><p><strong>Motif de l'accès</strong>, obligatoire si le propriétaire l'a exigé.</p></div></div>
+  <div class="step-item"><div><h3>Limitez si possible</h3><p><strong>Limiter à un membre</strong> ne montre que les dossiers de cette personne.</p></div></div>
+  <div class="step-item"><div><h3>Confirmez</h3><p><strong>Confirmer l'accès</strong> ouvre les dossiers pendant 2 heures, en lecture seule. Avec la seconde validation, la demande attend qu'une autre personne de la direction ou de la cellule clique sur <strong>Valider</strong>.</p></div></div>
+</div>
+
+Chaque consultation est journalisée. **Terminer maintenant** coupe l'accès avant l'heure ; la cellule et le propriétaire peuvent le **Révoquer**.
+
+L'onglet **Accès d'urgence** tient le **Journal des accès d'urgence** (**En attente**, **Validé**, **Refusé**, **Arrêté**). **Exporter le journal (CSV)** fournit les douze derniers mois d'accès, de décisions et de réglages pour un audit, sans aucun contenu de dossier.
+
+---
+
+## Bilan et personnalisation
+
+* **Bilan** : des chiffres seulement, sans titre ni personne. Dossiers ouverts et fermés sur six mois, répartition par catégorie, étape et étiquette, délai médian de prise en charge d'un signalement, et **Charge des référents** : au-delà de huit dossiers actifs, un membre est signalé **Surchargé** et n'est plus proposé comme référent.
+* **Personnalisation** : **Catégories et trames**, **Étiquettes**, **Protocole de crise**, **Plans d'action types** et **Trames de notes**. Un dossier déjà classé garde sa catégorie, même retirée. Puis **Enregistrer**.
+
+:::note[Avec un réseau de serveurs]
+Avec **Partager les référents avec le réseau**, un dossier peut être confié à un **Référent du réseau** : un membre de la cellule d'un autre serveur, qui le lit et l'annote sans en changer le statut ni le plan d'action. **Reprendre d'une cellule du réseau** copie ses réglages de personnalisation, jamais ses dossiers. Voir [Serveur du staff](/dashboard/cross-serveur/serveurs-staff/).
+:::
+
+---
+
+## Ailleurs dans le dashboard
+
+* **Accueil** : **Mes échéances de suivi** liste vos dossiers et tâches à échéance, sans titre ni contenu.
+* **Fiche membre** : l'onglet **Suivi confidentiel**, visible de la cellule seule, montre la **Fiche confidentielle** et ses dossiers. **Ouvrir dans la cellule** mène à la page complète.
+
+:::caution[Désactiver la cellule]
+Décocher **Activer l'espace confidentiel cloisonné**, ou éteindre le module depuis [Modules](/dashboard/configuration/modules/), ne prend effet que 24 heures après. La cellule est prévenue, et le propriétaire peut annuler d'ici là avec **Annuler la désactivation**.
+:::

@@ -40,12 +40,20 @@ A **Public page** button, visible from every tab, opens the public clan RPG boar
 
 One switch per game - **Dice**, **Roulette**, **Rock paper scissors**, **Guess the number** - and one for all. A closed game is refused to everyone, administrators included, and `/games` only lists open games. The same setting shows up on the [Commands](/en/dashboard/configuration/commandes/) page.
 
-### Settings
+### Currency and rewards
 
 * **Currency name**, **Currency emoji** and **Currency image** (PNG, JPG or SVG; the image takes priority on the dashboard).
-* **Minimum** and **Maximum daily reward**, **Delay between two daily rewards (hours)**.
 * **Delay between two adventures (minutes)**.
 * **Maximum energy** and **Energy regained per hour**.
+
+### Daily rewards and work
+
+This card sets what the **Daily** and **Work** buttons of the `/rpg` hub pay out, along with the `/daily` and `/work` commands. Each range is set with a slider or the keyboard, and **Suggested delays** fill in the delay in one click.
+
+* **Daily reward**: **Minimum daily reward** and **Maximum daily reward**, then **Delay between two daily rewards (hours)**, from 1 to 168. The reward is drawn at random within the range, then increased by the streak of consecutive days.
+* **Work**: **Minimum salary** and **Maximum salary**, **Bonus per RPG level** (added to the salary for each level of the member, 0 for the same salary at every level), **XP earned per shift** and **Delay between two work shifts (minutes)**, up to 1,440.
+
+Below the card, a preview shows what a level 10 member earns with your settings. By default, work pays 50 to 99 coins, plus 10 per level, and 15 XP, every hour.
 
 ### Anti-abuse limits
 
@@ -152,6 +160,17 @@ An offer that needs review, or a service, shows up under **To review**: the amou
 * **Orders to review channel**: Kotbo notifies the staff there for each pending order.
 * **Sales log**: one line per delivered sale.
 * **Subscription grace days**: time to top up before the role is removed (0 = removed right away).
+
+### Public web shop
+
+The **Boutique web personnalisable (/boutique)** card publishes the offers on a web page open to everyone, in the server's colours. This card is only shown in French for now. Tick **Activer la boutique web publique** (enable the public web shop): the page address shows up, with an **Ouvrir** (open) button.
+
+* **Titre de la boutique** (shop title) and **Description**: the page header.
+* **Couleur d'accentuation (DA)** (accent colour): the colour of tags and prices.
+* **URL bannière (optionnel)** (banner URL): an image at the top of the page.
+* **CSS personnalisé (optionnel)** (custom CSS): style rules applied to `.shop-public-root`, to match your branding.
+
+Each field is saved as soon as you leave it. The page shows the offers, their price, their stock (**Épuisé**, sold out, when none are left) and the length of subscriptions. It is a showcase: purchases happen on Discord, with `/boutique`.
 
 ---
 

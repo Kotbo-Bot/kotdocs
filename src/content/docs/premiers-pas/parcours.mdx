@@ -21,47 +21,70 @@ Le sélecteur de serveurs habituel, lui, ne montre que les serveurs déjà équi
 
 ---
 
+## Le premier écran
+
+Le parcours s'ouvre sur un seul écran, déjà pré-rempli par ce que Kotbo devine. Vérifiez trois points :
+
+* **Ton serveur** : **Un serveur tout neuf** ou **Un serveur déjà en place**.
+* **Langue du bot** : elle nomme aussi les salons que Kotbo va créer.
+* **Fuseau horaire des statistiques**.
+
+Puis choisissez votre façon de faire :
+
+* **Installation express** : **Monter mon serveur** pose la structure, une modération équilibrée et l'accueil, sans autre question. Vous voyez la structure avant qu'elle soit posée, puis vous arrivez à la mise en service. Trois écrans en tout sur un serveur neuf ; le reste se règle ensuite depuis le tableau de bord.
+* **Je choisis** : déplie la liste des sujets, détaillée plus bas.
+
+**Configurer plus tard**, présent sur chaque écran sauf le dernier, vous fait sortir du parcours : ce qui est validé est enregistré, et vous finirez depuis le tableau de bord.
+
+---
+
 ## Les cinq phases
 
-Le parcours décrit une trentaine d'écrans, mais on ne les traverse jamais tous : chacun est rattaché à une piste, et une piste décochée retire ses écrans du parcours, barre de progression comprise.
+Le parcours décrit une vingtaine d'écrans, mais on ne les traverse jamais tous : chacun est rattaché à une piste, et une piste décochée retire ses écrans du parcours, barre de progression comprise. Un serveur neuf en traverse sept environ.
 
 | Phase | Ce qu'on y fait |
 | --- | --- |
-| **Découverte** | Bienvenue, type de serveur, reprise des bots en place, choix des pistes. |
-| **Ton serveur** | La langue du serveur, puis sa vocation. |
-| **Construction** | Le support, le mappage d'un serveur habité, la structure, la modération, la journalisation, l'équipe. |
+| **Découverte** | Le premier écran, la reprise des bots en place, le choix des pistes. |
+| **Ton serveur** | Sa vocation. |
+| **Construction** | Le support, les salons d'un serveur habité, la structure, la modération, la journalisation, l'équipe. |
 | **Personnalisation** | L'accueil, le règlement, la progression, l'économie et sa boutique, les quêtes et les drops. |
-| **Lancement** | Le pilotage par IA, le récapitulatif, la mise en service. |
+| **Lancement** | Le pilotage par IA, puis la mise en service. |
 
 ---
 
 ## Choisir ce que l'on monte
 
-L'écran **Que veux-tu monter aujourd'hui ?** présente onze pistes, groupées en trois intentions :
+Avec **Je choisis**, la liste **Que veux-tu monter aujourd'hui ?** présente onze pistes, groupées en trois intentions :
 
 * **Les fondations** - ce qui tient le serveur debout : la structure, la modération, la journalisation.
 * **La vie du serveur** - ce qui donne envie d'y rester : l'accueil, le règlement, le support, la progression, l'économie, l'animation.
 * **Le pilotage** - ce qui vous garde la main dessus : votre équipe, le pilotage par IA.
 
-Chaque piste annonce ce qu'elle change réellement sur Discord et sa durée indicative. Le total est affiché en bas (*≈ N min de configuration*), avec **Tout cocher** et **L'essentiel**.
+Chaque piste annonce ce qu'elle change réellement sur Discord, son nombre d'écrans et sa durée indicative ; un « i » montre ce que fait le module et son rendu sur Discord. Le total est affiché en bas (*≈ N min de configuration*), avec **L'essentiel** pour revenir à la sélection de départ.
 
 :::note[Décocher ne désactive rien]
 Une piste décochée ne coupe aucun module : on ne pose simplement pas la question. Le module garde son état par défaut, et sa page reste là pour plus tard. Ce que vous laissez de côté vous est rappelé sur la page [Prise en main](/dashboard/general/prise-en-main/).
 :::
 
-Certaines pistes sont cochées d'office selon ce que Kotbo observe : le règlement seulement sur un serveur neuf, l'équipe seulement là où des rôles de staff existent déjà. L'économie et l'animation sont toujours proposées décochées.
+L'essentiel est coché d'office : la structure, la modération et l'accueil, plus le règlement sur un serveur neuf. Les autres pistes sont proposées décochées.
 
 ---
 
 ## Serveur neuf, serveur habité
 
-L'écran **Ton serveur** demande si le serveur est neuf ou existant. Mais c'est le bot qui tranche sur ce qu'il voit : dès qu'il y a quelque chose à rapprocher, les écrans de **mappage** entrent au programme, quelle que soit votre réponse.
+C'est le bot qui tranche sur ce qu'il voit : dès que le serveur porte des salons à rapprocher, l'écran **Tes salons** entre au programme, quelle que soit votre réponse au premier écran.
 
-Ces écrans demandent, section par section, quel salon existant correspond à quoi : l'entrée, l'équipe, le support, l'accueil, les compteurs, les discussions, le fun, les vocaux. Sans eux, la pose devrait tout déduire d'un rapprochement de noms, et doublerait ce qu'elle raterait. Chaque écran se retire de lui-même quand la vocation choisie n'en retient pas les sections.
+Toutes les sections y tiennent sur un seul écran : l'entrée, l'équipe, le support, l'accueil, les compteurs, les discussions, le fun, les vocaux. Tout est pré-rempli (*Détecté sur ton serveur. Confirme ou corrige.*) : ouvrez une section seulement pour corriger, ou cliquez sur **Tout accepter**.
+
+* Chaque ligne propose un salon ou un rôle existant, ou **Créer « … »**. Un « i » explique ce que fait la ligne et montre son aperçu sur Discord.
+* La croix écarte un salon ou un rôle : Kotbo n'y touche pas, et les modules qui en dépendent resteront éteints, à allumer plus tard depuis le tableau de bord.
+* Plusieurs sections peuvent partager la même catégorie.
+
+Le compteur en bas résume le résultat : *N relié(s) · N à créer · N de côté*. Sans cet écran, la pose devrait tout déduire d'un rapprochement de noms, et doublerait ce qu'elle raterait.
 
 ### La reprise des autres bots
 
-Sur un serveur existant, deux écrans s'imposent avant que Kotbo ne pose quoi que ce soit : **Ce qui est déjà là** détecte les autres bots présents, et **Ce qu'on récupère** liste ce qui peut être repris de leur configuration.
+Sur un serveur déjà en place, deux écrans s'imposent juste après le premier, avant le choix des pistes : **Ce qui est déjà là** détecte les autres bots présents, et **Ce qu'on récupère** liste ce qui peut être repris de leur configuration.
 
 C'est le bon moment - avant la pose - et c'est aussi le seul où l'on y pense. La page **Reprise** reste accessible à l'adresse `/migration` pour un second passage, par exemple après l'arrivée d'un nouveau bot ; elle n'a simplement plus d'entrée dans le menu.
 
@@ -69,7 +92,7 @@ C'est le bon moment - avant la pose - et c'est aussi le seul où l'on y pense. L
 
 ## Ce que le parcours écrit
 
-Chaque étape écrit en la validant. Un parcours abandonné au quatrième écran laisse donc un serveur réellement structuré, pas un formulaire perdu, et revenir plus tard reprend à l'étape suivante.
+Chaque étape écrit en la validant, en arrière-plan : vous passez à l'écran suivant sans attendre. Si un réglage n'a pas pu être enregistré, le parcours le signale et vous demande de réessayer. Un parcours abandonné au quatrième écran laisse donc un serveur réellement structuré, pas un formulaire perdu, et revenir plus tard reprend à l'étape suivante.
 
 :::caution[« Retour » ne défait rien]
 Revenir en arrière relit une étape sans annuler ce qu'elle a écrit. C'est le prix d'un serveur qui se construit sous vos yeux.
@@ -79,12 +102,14 @@ Revenir en arrière relit une étape sans annuler ce qu'elle a écrit. C'est le 
 
 ## La mise en service
 
-Le **récapitulatif** montre ce qui a été construit. L'écran suivant, *Ton serveur est prêt.*, propose l'essai de l'offre complète, ou **Continuer en gratuit** : le parcours se clôt sans paiement, et les modules de l'offre Gratuit tournent déjà. Le paiement passe par Stripe, et par lui seul - aucune donnée bancaire ne transite par Kotbo.
+Le dernier écran, *Ton serveur est prêt.*, réunit le bilan et la mise en service. Il montre ce qui a été construit (salons, catégories, rôles, modules, réglages) et, sous **Tu as laissé de côté**, les pistes non montées, avec un bouton **Ajouter** pour y revenir.
+
+Il propose ensuite l'essai de l'offre complète, ou **Continuer avec le plan Gratuit** : le parcours se clôt sans paiement, et les modules gratuits tournent déjà. Le paiement passe par Stripe, et par lui seul - aucune donnée bancaire ne transite par Kotbo.
 
 L'essai gratuit est décidé côté serveur ; voir [Offres & facturation](/dashboard/configuration/facturation/) pour le détail des offres.
 
 Certains serveurs n'ont rien à payer pour finir : instance sans facturation, offre posée à la main, abonnement déjà en cours ou code de partenariat. Ils traversent le parcours comme les autres, mais on ne leur réclame pas une seconde fois ce qu'ils ont déjà.
 
-Sous le bouton de paiement, le lien **Vous avez un code ? Partenaire, essai offert…** déplie un champ **Code partenaire ou d'activation**. Un code valide ouvre l'accès immédiatement, sans passer par Stripe ; un code refusé le dit et laisse le champ en place.
+Le lien **Tu as un code ? Parrainage, partenaire…** déplie un champ **Code de parrainage ou d'activation**. Un code valide ouvre l'accès immédiatement, sans passer par Stripe ; un code refusé le dit et laisse le champ en place.
 
 Une fois le parcours clos, il ne se rouvre pas : rejouer la pose de structure sur un serveur monté doublerait des salons. La suite se règle depuis la page [Prise en main](/dashboard/general/prise-en-main/).

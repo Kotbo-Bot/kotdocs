@@ -77,7 +77,9 @@ Une sous-note sans rien à mesurer reste neutre.
 
 Le module **Rappel de bump** n'a ni page ni réglage : il se lit ici. Kotbo reconnaît les réponses publiques des bots de bump connus - **Disboard**, **Discadia**, **DiscordServers.com** et **Disforge** - et en déduit tout seul quand le serveur pourra bumper à nouveau.
 
-Le bandeau de l'onglet Aperçu affiche alors *Prochain bump sur … dans N min*, ou *Disponible maintenant sur …* dès que la fenêtre est ouverte. Au même moment, Kotbo poste un embed **Rappel de bump** dans le **salon où le dernier bump a eu lieu**, en rappelant qui l'avait fait, sans mentionner personne.
+Le bandeau de l'onglet Aperçu affiche alors *Prochain bump sur … dans N min*, ou *Disponible maintenant sur …* dès que la fenêtre est ouverte. Au même moment, Kotbo poste un embed **Rappel de bump** dans le **salon où le dernier bump a eu lieu**, en mentionnant le membre qui l'avait fait.
+
+Ce membre peut couper la notification pour lui seul avec `/bump-ping desactiver`, et la remettre avec `/bump-ping activer`. Son nom reste affiché dans le rappel, sans ping. Une ligne sous chaque rappel le rappelle.
 
 :::note[Rien à configurer, mais il faut un premier bump]
 Le rappel n'apparaît qu'après un bump réussi observé par le bot : c'est lui qui désigne le service, le salon et l'échéance. Un `/bump` refusé pour cause de délai ne compte pas - le bot de bump répond alors en éphémère, que Kotbo ne voit jamais.

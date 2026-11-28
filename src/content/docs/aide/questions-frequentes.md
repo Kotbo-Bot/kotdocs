@@ -5,7 +5,7 @@ description: Résoudre les problèmes courants lors de l’utilisation du dashbo
 
 ## Pourquoi une page n’apparaît-elle pas dans la barre latérale ?
 
-La page dépend de votre niveau d’accès, d’un module désactivé, ou de l’offre du serveur. Demandez à un administrateur de vérifier **Réglages → Modules**, la matrice **Accès par rôle** du [Centre de gestion](/dashboard/configuration/centre-gestion/), et l’offre en cours sur la page [Facturation](/dashboard/configuration/facturation/).
+La page dépend de votre niveau d’accès ou de l’offre du serveur. Une page grisée appartient à un module désactivé : elle reste au menu, mais s'ouvre sur l'encadré **Module désactivé**. Demandez à un administrateur de vérifier **Réglages → Modules**, la matrice **Accès par rôle** du [Centre de gestion](/dashboard/configuration/centre-gestion/), et l’offre en cours sur la page [Facturation](/dashboard/configuration/facturation/).
 
 ## Le bot est là mais ne répond à rien
 
@@ -49,4 +49,10 @@ Ouvrez votre profil en haut à droite, puis cliquez sur **Tutoriel**.
 
 ## Comment signaler un problème ?
 
-Ouvrez votre profil puis choisissez **Retour / Suggestion**. Sur une page marquée **Bêta**, le lien de signalement est aussi disponible dans la bannière en haut de page.
+Ouvrez votre profil en haut à droite, puis choisissez **Retour / suggestion**. La même fenêtre s'ouvre depuis la palette <kbd>Ctrl</kbd> + <kbd>K</kbd> (**Signaler un problème ou proposer une idée**), ou, sur une page marquée **Bêta**, depuis son menu d'options : **Signaler un problème**.
+
+Dans l'onglet **Envoyer**, choisissez le **Type de retour** (**Mon avis**, **Un bug**, **Une idée** ou **Autre**), écrivez votre **Message** (2 000 caractères au plus), puis **Transmettre**. Si vous fermez la fenêtre par erreur, votre message reste en place jusqu'à l'envoi.
+
+## Où suivre mes retours ?
+
+Dans la même fenêtre, l'onglet **Mes retours** liste ce que vous avez envoyé, avec son statut : **Nouveau**, **Pris en compte**, **Prévu**, **Fait** ou **Refusé**. Ouvrez un retour pour lire les réponses de l'**Équipe Kotbo** et lui répondre avec **Répondre**.
