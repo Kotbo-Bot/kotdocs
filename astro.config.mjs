@@ -116,6 +116,7 @@ export default defineConfig({
           ]),
           group('Communauté', 'Community', [
             page('Giveaways', 'Giveaways', 'dashboard/communaute/giveaways'),
+            page('Anniversaires', 'Birthdays', 'dashboard/communaute/anniversaires'),
             page('Suggestions', 'Suggestions', 'dashboard/communaute/suggestions'),
             page('Rôles par réaction', 'Reaction roles', 'dashboard/communaute/reaction-roles'),
             page('Messages à la une', 'Highlighted messages', 'dashboard/communaute/starlight'),

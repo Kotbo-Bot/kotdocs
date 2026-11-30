@@ -1,0 +1,105 @@
+---
+title: Birthdays
+description: Celebrate members' birthdays on the day, with an announcement, a role, a gift and a monthly calendar.
+---
+
+import DiscordCommand from '../../../../../components/DiscordCommand.astro';
+
+<p class="doc-lead">The <strong>Birthdays</strong> module wishes members a happy birthday on the day: an announcement in a channel, a role for 24 hours and, if you like, coins and XP as a gift. Each member saves their own date.</p>
+
+:::note[Where to find it]
+Section **Community → Birthdays**: [Open birthdays ↗](https://dash.kotbo.fr/birthdays).
+The module is in beta and starts off: enable it first in [Modules](/en/dashboard/configuration/modules/). Changing its settings requires the right to configure the module or to manage the server settings.
+:::
+
+The page has four tabs: **Overview**, **Announcement**, **Role and gift** and **Sign-up and calendar**. A changed tab is marked **Modified**; changes are saved from the bar at the bottom of the screen.
+
+---
+
+## Set up the module
+
+<div class="step-list">
+  <div class="step-item"><div><h3>Choose the announcement channel</h3><p><strong>Announcement</strong> tab, <strong>Announcement channel</strong>. Without a channel, dates are saved but nothing is announced.</p></div></div>
+  <div class="step-item"><div><h3>Give a role</h3><p><strong>Role and gift</strong> tab, <strong>Birthday role</strong>. <strong>Create it for me</strong> creates a role the bot can give and saves it right away.</p></div></div>
+  <div class="step-item"><div><h3>Post the sign-up message</h3><p><strong>Sign-up and calendar</strong> tab: members save their date in one click, without needing to know the command.</p></div></div>
+  <div class="step-item"><div><h3>Save</h3><p>With the bar at the bottom of the screen.</p></div></div>
+</div>
+
+---
+
+## Overview
+
+Three counters: **Registered members**, **Share of server members** and **Visible in the calendar**. Below, the **In the next 30 days** list shows upcoming birthdays (**Today**, **In N d**), and a chart shows **Sign-ups over the last six months**.
+
+Callouts flag what is blocking, with a button to fix it: **No announcement channel**, **Nobody has signed up yet** or **The bot cannot give this role**.
+
+**Module status**, next to the content, sums up the saved settings: channel, role, gift.
+
+---
+
+## The announcement
+
+### Channel and time
+
+* **Announcement channel**: where the bot wishes happy birthday.
+* **Announcement time**: on the hour, in the server's time zone. The role and the gift are given at the same moment.
+
+### Messages
+
+* **Announcement message**: left empty, the bot uses *Happy birthday {user}!* in the server's language. 1,000 characters at most.
+* **Alternative messages**: up to 10 variants. The bot picks at random between them and the main message, so the same sentence doesn't keep coming back.
+* **Group message**: sent when several members are celebrated on the same day, instead of one message each.
+
+Available variables: `{user}` (member mention), `{nom}` (member nickname), `{serveur}` (server name), and `{users}` in the group message.
+
+### Look
+
+* **Announcement as an embed**: the message goes in a coloured frame, with its **Embed colour**. The mentions stay above it so members get notified.
+* **Image or GIF**: an address starting with `https://`, shown under the message.
+* **Wish button**: members click **Wish a happy birthday** under the announcement, and the celebrated person sees how many wished them well.
+
+The **Preview** shows the announcement as it will appear in the channel; **Show the group message** switches to the multi-member version. **Send a test** posts the announcement to the chosen channel, celebrating you, with this page's settings even if not saved.
+
+---
+
+## Role and gift
+
+* **Birthday role**: worn for 24 hours on the day. The bot refuses a role placed above its own, managed by an integration or granting the Administrator permission.
+* **Coins given** and **XP given**: paid at announcement time, if the [economy](/en/dashboard/economie/economie/) and [levels](/en/dashboard/xp/leveling/) are enabled. 0 for nothing.
+
+:::caution[Discord permission]
+To give the role, Kotbo needs the **Manage Roles** permission, and its own role must sit above the birthday role.
+:::
+
+---
+
+## Sign-up and calendar
+
+Each member enters their own date: nobody else can do it for them. Only the day and month are kept, and the date is erased if the member removes it or leaves the server. A February 29 birthday is celebrated on March 1 in non-leap years.
+
+### Sign-up message
+
+Choose a **Channel**, optionally a **Message text**, then **Post the message**. Members click **Save my birthday** and fill in the **My birthday** form: day, month, and whether they want to appear in the server calendar.
+
+### Monthly calendar
+
+With a **Calendar channel**, the bot posts an image of the month there within five minutes, with each member's profile picture on their birthday. It redraws it every day, and when a member changes their date or consent. Only members who agree appear on it.
+
+### Staff reminder
+
+With a **Reminder channel**, the bot lists there, the day before at announcement time, the members celebrated the next day, without notifying them.
+
+---
+
+## On Discord
+
+Members manage their date with `/birthday`. Replies are only visible to them. The command follows each member's Discord language: `/anniversaire definir`, `voir` and `retirer` in French.
+
+<DiscordCommand
+  command="/birthday set day:14 month:7 visible:True"
+  botResponse="Got it: your birthday will be celebrated on July 14. Only the day and month are kept."
+/>
+
+* `/birthday set`: saves or changes the date. The `visible` option shows the day and month in the server calendar; left empty, the current choice stays.
+* `/birthday show`: shows the saved date.
+* `/birthday remove`: erases the date from this server.

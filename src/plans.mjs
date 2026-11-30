@@ -17,6 +17,7 @@ export const PLUS_PAGES = new Set([
   'dashboard/communaute/campagnes',
   'dashboard/communaute/declencheurs',
   'dashboard/communaute/site',
+  'dashboard/communaute/anniversaires',
   'dashboard/staff/hierarchie',
   'dashboard/staff/tutorat',
   'dashboard/staff/suivi-confidentiel',

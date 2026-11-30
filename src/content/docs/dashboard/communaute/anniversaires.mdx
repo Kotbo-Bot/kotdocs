@@ -1,0 +1,105 @@
+---
+title: Anniversaires
+description: Fêtez les anniversaires des membres le jour J, avec une annonce, un rôle, un cadeau et un calendrier du mois.
+---
+
+import DiscordCommand from '../../../../components/DiscordCommand.astro';
+
+<p class="doc-lead">Le module <strong>Anniversaires</strong> souhaite l'anniversaire des membres le jour venu : une annonce dans un salon, un rôle pendant 24 heures et, si vous le voulez, des pièces et de l'XP en cadeau. Chaque membre enregistre lui-même sa date.</p>
+
+:::note[Où la trouver]
+Section **Communauté → Anniversaires** : [Ouvrir les anniversaires ↗](https://dash.kotbo.fr/birthdays).
+Le module est en bêta et démarre éteint : activez-le d'abord dans [Modules](/dashboard/configuration/modules/). Modifier ses réglages demande le droit de configurer le module ou de gérer les réglages du serveur.
+:::
+
+La page compte quatre onglets : **Vue d'ensemble**, **Annonce**, **Rôle et cadeau** et **Inscription et calendrier**. Un onglet modifié porte la mention **Modifié** ; les changements s'enregistrent depuis la barre en bas de l'écran.
+
+---
+
+## Mettre en place le module
+
+<div class="step-list">
+  <div class="step-item"><div><h3>Choisissez le salon d'annonce</h3><p>Onglet <strong>Annonce</strong>, <strong>Salon d'annonce</strong>. Sans salon, les dates sont enregistrées mais rien n'est annoncé.</p></div></div>
+  <div class="step-item"><div><h3>Donnez un rôle</h3><p>Onglet <strong>Rôle et cadeau</strong>, <strong>Rôle d'anniversaire</strong>. <strong>Le créer pour moi</strong> crée un rôle que le bot peut donner et l'enregistre aussitôt.</p></div></div>
+  <div class="step-item"><div><h3>Publiez le message d'inscription</h3><p>Onglet <strong>Inscription et calendrier</strong> : les membres enregistrent leur date d'un clic, sans connaître la commande.</p></div></div>
+  <div class="step-item"><div><h3>Enregistrez</h3><p>Avec la barre en bas de l'écran.</p></div></div>
+</div>
+
+---
+
+## Vue d'ensemble
+
+Trois compteurs : **Membres inscrits**, **Part des membres du serveur** et **Visibles dans le calendrier**. Dessous, la liste **Dans les 30 prochains jours** montre les anniversaires à venir (**Aujourd'hui**, **Dans N j**), et un graphique les **Inscriptions des six derniers mois**.
+
+Des encadrés signalent ce qui bloque, avec un bouton pour le corriger : **Aucun salon d'annonce**, **Personne n'est encore inscrit** ou **Le bot ne peut pas donner ce rôle**.
+
+L'**État du module** résume, à côté du contenu, les réglages enregistrés : salon, rôle, cadeau.
+
+---
+
+## L'annonce
+
+### Salon et heure
+
+* **Salon d'annonce** : là où le bot souhaite les anniversaires.
+* **Heure de l'annonce** : à l'heure pile, dans le fuseau du serveur. Le rôle et le cadeau sont donnés au même moment.
+
+### Messages
+
+* **Message d'annonce** : vide, le bot utilise *Joyeux anniversaire {user} !* dans la langue du serveur. 1 000 caractères au plus.
+* **Messages de rechange** : jusqu'à 10 variantes. Le bot tire au sort entre elles et le message principal, pour ne pas répéter la même phrase.
+* **Message groupé** : envoyé quand plusieurs membres sont fêtés le même jour, au lieu d'un message chacun.
+
+Variables disponibles : `{user}` (mention du membre), `{nom}` (pseudo du membre), `{serveur}` (nom du serveur), et `{users}` dans le message groupé.
+
+### Mise en forme
+
+* **Annonce en embed** : le message passe dans un cadre coloré, avec sa **Couleur de l'embed**. Les mentions restent au-dessus pour notifier les membres.
+* **Image ou GIF** : une adresse qui commence par `https://`, affichée sous le message.
+* **Bouton de vœux** : les membres cliquent sur **Souhaiter un bon anniversaire** sous l'annonce, et la personne fêtée voit combien l'ont souhaité.
+
+L'**Aperçu** montre l'annonce telle qu'elle tombera dans le salon ; **Voir le message groupé** bascule sur la version à plusieurs. **Envoyer un essai** poste l'annonce dans le salon choisi en vous fêtant, avec les réglages de la page même non enregistrés.
+
+---
+
+## Rôle et cadeau
+
+* **Rôle d'anniversaire** : porté pendant 24 heures le jour J. Le bot refuse un rôle placé au-dessus du sien, géré par une intégration ou qui donne la permission Administrateur.
+* **Pièces offertes** et **XP offerte** : versées à l'heure de l'annonce, si l'[économie](/dashboard/economie/economie/) et les [niveaux](/dashboard/xp/leveling/) sont activés. 0 pour rien.
+
+:::caution[Permission Discord]
+Pour donner le rôle, Kotbo a besoin de la permission **Gérer les rôles**, et son propre rôle doit être placé au-dessus du rôle d'anniversaire.
+:::
+
+---
+
+## Inscription et calendrier
+
+Chaque membre saisit sa propre date : personne d'autre ne peut le faire à sa place. Seuls le jour et le mois sont conservés, et la date est effacée si le membre la retire ou quitte le serveur. Un anniversaire du 29 février est fêté le 1er mars les années non bissextiles.
+
+### Message d'inscription
+
+Choisissez un **Salon**, éventuellement un **Texte du message**, puis **Publier le message**. Les membres cliquent sur **Enregistrer mon anniversaire** et remplissent le formulaire **Mon anniversaire** : jour, mois, et s'ils veulent apparaître dans le calendrier du serveur.
+
+### Calendrier du mois
+
+Avec un **Salon du calendrier**, le bot y poste dans les cinq minutes une image du mois, avec la photo de chaque membre au jour de son anniversaire. Il la redessine chaque jour, et quand un membre change sa date ou son accord. Seuls les membres qui l'acceptent y figurent.
+
+### Rappel du staff
+
+Avec un **Salon du rappel**, le bot y liste la veille, à l'heure de l'annonce, les membres fêtés le lendemain, sans les notifier.
+
+---
+
+## Côté Discord
+
+Les membres gèrent leur date avec `/anniversaire`. Les réponses ne sont visibles que d'eux.
+
+<DiscordCommand
+  command="/anniversaire definir jour:14 mois:7 visible:True"
+  botResponse="C'est noté : ton anniversaire sera fêté le 14 juillet. Seuls le jour et le mois sont conservés."
+/>
+
+* `/anniversaire definir` : enregistre ou change la date. L'option `visible` montre le jour et le mois dans le calendrier du serveur ; vide, le choix actuel reste.
+* `/anniversaire voir` : affiche la date enregistrée.
+* `/anniversaire retirer` : efface la date de ce serveur.
