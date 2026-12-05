@@ -26,6 +26,25 @@ L'API AegisAI est actuellement en phase **Bêta gratuite** : aucune carte bancai
 
 ---
 
+## Les modèles AegisAI by Kotbo
+
+| Modèle | Rôle | Technologie |
+| --- | --- | --- |
+| **Kotoxi Fast** | Toxicité, premier passage | n-gram, réponse en ~5 µs |
+| **Kotoxi** | Toxicité, second avis en cas de doute | NLP, modèle ONNX |
+| **Kotémote** | Émotion dominante d'un message | Modèle ONNX |
+| **Kotopic** | Détection du sujet d'un message | Pas encore de route dans l'API publique |
+
+### La cascade Kotoxi Fast → Kotoxi
+
+Chaque analyse de toxicité passe d'abord par **Kotoxi Fast**. S'il est sûr de son résultat, sa réponse est retenue, en environ 5 µs. S'il a un doute, il appelle **Kotoxi**, le modèle ONNX plus avancé, qui prend un peu plus de temps. La bascule est automatique : vous n'avez aucun paramètre à envoyer.
+
+:::note
+Les ~5 µs mesurent le temps de réponse du modèle Kotoxi Fast, pas celui d'une requête HTTP complète : ajoutez le trajet réseau entre votre serveur et l'API.
+:::
+
+---
+
 ## Obtenir une clé API
 
 La connexion se fait uniquement via **Discord** (il n'est plus possible de se connecter avec une clé API).
