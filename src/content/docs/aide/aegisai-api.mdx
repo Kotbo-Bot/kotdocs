@@ -81,8 +81,8 @@ Les quatre routes d'analyse acceptent une requête `POST` avec un corps JSON :
 | --- | --- | --- | --- |
 | `POST` | `/analyze` | Clé API | `{"toxicity": 0.9231, "is_toxic": true}` |
 | `POST` | `/username` | Clé API | `{"toxicity": 0.9231, "is_toxic": true}` |
-| `POST` | `/emotion` | Clé API | `{"label": "joie", "score": 0.8123}` |
-| `POST` | `/scan` | Clé API | `{"toxic": {"toxicity": 0.9231, "is_toxic": true}, "emotion": {"label": "colère", "score": 0.8123}}` |
+| `POST` | `/emotion` | Clé API | `{"label": "joy", "score": 0.8123}` |
+| `POST` | `/scan` | Clé API | `{"toxic": {"toxicity": 0.9231, "is_toxic": true}, "emotion": {"label": "anger", "score": 0.8123}}` |
 | `GET` | `/health` | Public | `{"status": "ok", "engine": "Aegis API Rust", "version": "0.1.0", "uptime_secs": 3600}` |
 
 Le booléen `is_toxic` passe à `true` lorsque `toxicity` dépasse `0.85`. Si votre bot a besoin d'un seuil plus strict ou plus souple, comparez directement le champ `toxicity` à votre propre valeur.

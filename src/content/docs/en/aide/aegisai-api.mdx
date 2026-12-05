@@ -81,8 +81,8 @@ All four analysis endpoints accept a `POST` request with a JSON body:
 | --- | --- | --- | --- |
 | `POST` | `/analyze` | API key | `{"toxicity": 0.9231, "is_toxic": true}` |
 | `POST` | `/username` | API key | `{"toxicity": 0.9231, "is_toxic": true}` |
-| `POST` | `/emotion` | API key | `{"label": "joie", "score": 0.8123}` |
-| `POST` | `/scan` | API key | `{"toxic": {"toxicity": 0.9231, "is_toxic": true}, "emotion": {"label": "colère", "score": 0.8123}}` |
+| `POST` | `/emotion` | API key | `{"label": "joy", "score": 0.8123}` |
+| `POST` | `/scan` | API key | `{"toxic": {"toxicity": 0.9231, "is_toxic": true}, "emotion": {"label": "anger", "score": 0.8123}}` |
 | `GET` | `/health` | Public | `{"status": "ok", "engine": "Aegis API Rust", "version": "0.1.0", "uptime_secs": 3600}` |
 
 `is_toxic` becomes `true` when `toxicity` is above `0.85`. If your bot needs a stricter or more lenient threshold, compare `toxicity` directly against your own value.
