@@ -72,19 +72,31 @@ Store the token in a server-side environment variable (such as `AEGIS_API_TOKEN`
 
 ### Available endpoints
 
-All three analysis endpoints accept a `POST` request with a JSON body:
+All four analysis endpoints accept a `POST` request with a JSON body:
 
 * `text` *(required, string)*: the text to analyze (1 to 4,000 characters).
-* `save` *(optional, boolean, default `false`)*: available on `/analyze` and `/scan`. When `true`, the message enters the human triage queue for up to 30 days to help improve the model.
+* `save` *(optional, boolean, default `false`)*: available on `/analyze`, `/username` and `/scan`. When `true`, the message enters the human triage queue for up to 30 days to help improve the model.
 
 | Method | Route | Auth | Response |
 | --- | --- | --- | --- |
 | `POST` | `/analyze` | API key | `{"toxicity": 0.9231, "is_toxic": true}` |
+| `POST` | `/username` | API key | `{"toxicity": 0.9231, "is_toxic": true}` |
 | `POST` | `/emotion` | API key | `{"label": "joie", "score": 0.8123}` |
 | `POST` | `/scan` | API key | `{"toxic": {"toxicity": 0.9231, "is_toxic": true}, "emotion": {"label": "colère", "score": 0.8123}}` |
 | `GET` | `/health` | Public | `{"status": "ok", "engine": "Aegis API Rust", "version": "0.1.0", "uptime_secs": 3600}` |
 
 `is_toxic` becomes `true` when `toxicity` is above `0.85`. If your bot needs a stricter or more lenient threshold, compare `toxicity` directly against your own value.
+
+### Analyze a username
+
+`/username` works like `/analyze`, for usernames. The API scores the text as `Username: <name>`, which tells the model it is reading a username rather than a message. Send the name only, without the prefix. With `save: true`, the text is stored with that prefix.
+
+```bash
+curl -X POST "https://aegisai.kotbo.fr/username" \
+  -H "Authorization: Aegis $AEGIS_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"text":"Klaynight","save":false}'
+```
 
 ### Rate limits and HTTP status codes
 
@@ -184,6 +196,7 @@ Technical requirements:
 1. Authentication: HTTP header "Authorization: Aegis " + AEGIS_API_TOKEN (loaded from environment variables, never hardcoded).
 2. POST endpoints (Content-Type: application/json, body {"text": string, "save"?: boolean}):
    - POST https://aegisai.kotbo.fr/analyze -> {"toxicity": number, "is_toxic": boolean} (default threshold: > 0.85)
+   - POST https://aegisai.kotbo.fr/username -> {"toxicity": number, "is_toxic": boolean} (usernames: send the name only, the API adds the "Username: " prefix)
    - POST https://aegisai.kotbo.fr/emotion -> {"label": string, "score": number}
    - POST https://aegisai.kotbo.fr/scan -> {"toxic": {"toxicity": number, "is_toxic": boolean}, "emotion": {"label": string, "score": number}}
    - GET https://aegisai.kotbo.fr/health (unauthenticated) -> {"status": "ok", "engine": string, "version": string, "uptime_secs": number}

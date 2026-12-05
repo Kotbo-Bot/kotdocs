@@ -72,19 +72,31 @@ Stockez ce token dans une variable d'environnement côté serveur (par exemple `
 
 ### Endpoints disponibles
 
-Les trois routes d'analyse acceptent une requête `POST` avec un corps JSON :
+Les quatre routes d'analyse acceptent une requête `POST` avec un corps JSON :
 
 * `text` *(obligatoire, chaîne)* : le texte à analyser (entre 1 et 4 000 caractères).
-* `save` *(facultatif, booléen, défaut `false`)* : disponible sur `/analyze` et `/scan`. Si `true`, le message rejoint la file de triage humain pendant 30 jours maximum pour améliorer le modèle.
+* `save` *(facultatif, booléen, défaut `false`)* : disponible sur `/analyze`, `/username` et `/scan`. Si `true`, le message rejoint la file de triage humain pendant 30 jours maximum pour améliorer le modèle.
 
 | Méthode | Route | Auth | Réponse |
 | --- | --- | --- | --- |
 | `POST` | `/analyze` | Clé API | `{"toxicity": 0.9231, "is_toxic": true}` |
+| `POST` | `/username` | Clé API | `{"toxicity": 0.9231, "is_toxic": true}` |
 | `POST` | `/emotion` | Clé API | `{"label": "joie", "score": 0.8123}` |
 | `POST` | `/scan` | Clé API | `{"toxic": {"toxicity": 0.9231, "is_toxic": true}, "emotion": {"label": "colère", "score": 0.8123}}` |
 | `GET` | `/health` | Public | `{"status": "ok", "engine": "Aegis API Rust", "version": "0.1.0", "uptime_secs": 3600}` |
 
 Le booléen `is_toxic` passe à `true` lorsque `toxicity` dépasse `0.85`. Si votre bot a besoin d'un seuil plus strict ou plus souple, comparez directement le champ `toxicity` à votre propre valeur.
+
+### Analyser un nom d'utilisateur
+
+`/username` fonctionne comme `/analyze`, pour les noms d'utilisateur. L'API analyse le texte sous la forme `Username: <nom>`, ce qui aide le modèle à comprendre qu'il s'agit d'un pseudo et non d'un message. Envoyez uniquement le nom, sans ajouter le préfixe. Avec `save: true`, le texte est enregistré avec ce préfixe.
+
+```bash
+curl -X POST "https://aegisai.kotbo.fr/username" \
+  -H "Authorization: Aegis $AEGIS_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"text":"Klaynight","save":false}'
+```
 
 ### Limites de débit et codes HTTP
 
@@ -184,6 +196,7 @@ Spécifications techniques à respecter :
 1. Authentification : en-tête HTTP "Authorization: Aegis " + AEGIS_API_TOKEN (lu depuis les variables d'environnement, jamais en dur).
 2. Endpoints POST (Content-Type: application/json, corps {"text": string, "save"?: boolean}) :
    - POST https://aegisai.kotbo.fr/analyze -> {"toxicity": number, "is_toxic": boolean} (seuil par défaut : > 0.85)
+   - POST https://aegisai.kotbo.fr/username -> {"toxicity": number, "is_toxic": boolean} (noms d'utilisateur : envoyer le nom seul, l'API ajoute le préfixe "Username: ")
    - POST https://aegisai.kotbo.fr/emotion -> {"label": string, "score": number}
    - POST https://aegisai.kotbo.fr/scan -> {"toxic": {"toxicity": number, "is_toxic": boolean}, "emotion": {"label": string, "score": number}}
    - GET https://aegisai.kotbo.fr/health (sans authentification) -> {"status": "ok", "engine": string, "version": string, "uptime_secs": number}
