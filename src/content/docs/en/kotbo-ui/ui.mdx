@@ -27,6 +27,8 @@ import {
 * **`FilterPills`**: typed generic filter pills (`T extends string`), visually distinct from section tabs.
 * **`Callout`**: inline status block (`info`, `success`, `warning`, `danger`).
 * **`SectionCard`**, **`SettingsGroup`**, **`SettingsRow`**: structured cards and aligned settings rows without nested cards.
+* **`ListGroup`**, **`ListRow`**: quiet title, card and inset-divided rows; the whole row is clickable with `href` or `onclick`.
+* **`Segmented`**: exclusive `radiogroup` choice with arrow-key navigation.
 * **`StatTile`**: KPI tile with icon badge and semantic variant.
 * **`Menu`**: contextual menu portaled to `document.body` (`use:portal`) with automatic viewport placement.
 * **`EmptyState`**, **`Skeleton`**, **`InlineFeedback`**, **`Breadcrumbs`**: actionable or explained (`reason`) empty states, loading placeholders, and compact feedback.
@@ -50,9 +52,14 @@ import {
 
 Provides a collapsible sidebar persisted to `localStorage`, rail tooltips, mobile drawer, topbar breadcrumb, theme selector (`Auto / Light / Dark`), account menu, and mobile tab bar.
 
+## Actions
+
+* **`use:tooltips`**: set on a container; its `[title]` elements and icon-only buttons get a styled bubble.
+* **`use:floatingPanel={{ anchor }}`**: moves a panel into `<body>` and keeps it next to its anchor, never clipped or off screen.
+
 ## Pure JS sub-exports (`bun test`)
 
 Modules without `.svelte` templates expose pure JS subpaths that work directly inside `bun test`:
 * `@kotbo/ui/config` (`configureKotboUi`, `getMessages`, `getLocale`)
-* `@kotbo/ui/actions/{portal,dialogFocus,scrollLock}`
+* `@kotbo/ui/actions/{portal,dialogFocus,scrollLock,tooltip,floatingPanel}`
 * `@kotbo/ui/utils/{pausableTimers,amountScale,calendarLayout,searchableSelectModel}`
