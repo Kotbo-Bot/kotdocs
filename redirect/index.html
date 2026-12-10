@@ -5,12 +5,17 @@
   <title>Kotbo Docs a déménagé</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
-  <link rel="canonical" href="https://kotbo.fr/docs/" />
-  <meta http-equiv="refresh" content="0; url=https://kotbo.fr/docs/" />
   <script>
     // Garde le chemin : docs.kotbo.fr/dashboard/x → kotbo.fr/docs/dashboard/x
-    location.replace('https://kotbo.fr/docs' + location.pathname + location.search + location.hash);
+    // (un canonical fixe vers la racine faisait croire à Google que toutes les pages étaient des doublons de l'accueil).
+    var target = 'https://kotbo.fr/docs' + location.pathname + location.search + location.hash;
+    var link = document.createElement('link');
+    link.rel = 'canonical';
+    link.href = 'https://kotbo.fr/docs' + location.pathname;
+    document.head.appendChild(link);
+    location.replace(target);
   </script>
+  <noscript><meta http-equiv="refresh" content="0; url=https://kotbo.fr/docs/" /></noscript>
 </head>
 <body>
   <p>La documentation est maintenant sur <a href="https://kotbo.fr/docs/">kotbo.fr/docs</a>.</p>
