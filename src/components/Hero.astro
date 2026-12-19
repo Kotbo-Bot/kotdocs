@@ -87,6 +87,15 @@ const integrations = [
     </button>
   </header>
 
+  <aside class="home-support">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d={siDiscord.path} /></svg>
+    <p>
+      <strong>{t('Nouveau serveur de support', 'New support server')}</strong>
+      <span>{t('Une question, un bug, une idée ? Nous vous répondons sur Discord.', 'A question, a bug, an idea? We answer on Discord.')}</span>
+    </p>
+    <a href="https://discord.gg/Anh9ed9WRz">{t('Rejoindre le serveur', 'Join the server')}</a>
+  </aside>
+
   <h2>{t('Pour commencer', 'Get started')}</h2>
   <ol class="home-steps">
     {steps.map(([label, text, slug]) => (
@@ -150,6 +159,12 @@ const integrations = [
   }
   .home-search:hover { border-color: var(--color-primary); }
   .home-search kbd { margin-inline-start: auto; }
+
+  .home .home-support { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2rem; padding: 1rem 1.25rem; border: 2px solid #5865f2; border-radius: .75rem; }
+  .home-support svg { color: #5865f2; flex: none; }
+  .home-support p { flex: 1 1 16rem; margin: 0; }
+  .home-support strong { display: block; color: var(--sl-color-white); }
+  .home .home-support a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 999px; background: #5865f2; color: #fff; font-size: var(--sl-text-sm); font-weight: 700; }
 
   .home h2 { margin: 2.5rem 0 .75rem; padding-bottom: .5rem; border-bottom: 1px solid var(--color-outline-variant); font-size: var(--sl-text-lg); font-weight: 700; color: var(--sl-color-white); }
   .home span { color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); }
