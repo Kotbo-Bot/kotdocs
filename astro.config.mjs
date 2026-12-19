@@ -50,6 +50,11 @@ export default defineConfig({
       },
       social: [
         {
+          icon: 'discord',
+          label: 'Serveur de support Discord',
+          href: 'https://discord.gg/Anh9ed9WRz',
+        },
+        {
           icon: 'github',
           label: 'GitHub',
           href: 'https://github.com/Kotbo-Bot/kotbo-docs',

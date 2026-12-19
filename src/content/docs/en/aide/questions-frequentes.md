@@ -3,6 +3,10 @@ title: Frequently asked questions
 description: Solve the common problems people hit when using the Kotbo dashboard.
 ---
 
+## Where can I get help?
+
+On the [Discord support server](https://discord.gg/Anh9ed9WRz): questions, bugs and ideas.
+
 ## Why is a page missing from the sidebar?
 
 The page depends on your access level or on the server's plan. A greyed-out page belongs to a disabled module: it stays in the menu, but opens on the **Module disabled** notice. Ask an administrator to check **Settings → Modules**, the **Role access** matrix in the [Management center](/en/dashboard/configuration/centre-gestion/), and the current plan on the [Billing](/en/dashboard/configuration/facturation/) page.

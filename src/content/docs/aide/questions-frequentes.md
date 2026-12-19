@@ -3,6 +3,10 @@ title: Questions fréquentes
 description: Résoudre les problèmes courants lors de l’utilisation du dashboard Kotbo.
 ---
 
+## Où demander de l’aide ?
+
+Sur le [serveur de support Discord](https://discord.gg/Anh9ed9WRz) : questions, bugs et idées.
+
 ## Pourquoi une page n’apparaît-elle pas dans la barre latérale ?
 
 La page dépend de votre niveau d’accès ou de l’offre du serveur. Une page grisée appartient à un module désactivé : elle reste au menu, mais s'ouvre sur l'encadré **Module désactivé**. Demandez à un administrateur de vérifier **Réglages → Modules**, la matrice **Accès par rôle** du [Centre de gestion](/dashboard/configuration/centre-gestion/), et l’offre en cours sur la page [Facturation](/dashboard/configuration/facturation/).
