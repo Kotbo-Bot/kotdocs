@@ -1,0 +1,50 @@
+---
+title: Public pages
+description: "Give your server’s leaderboards, clans and giveaways your community’s look."
+---
+
+<p class="doc-lead">Your server exposes pages open to everyone, no login needed: leaderboards, clans, giveaways. <strong>Public pages</strong> gives them <strong>one single look</strong>, in your community’s colors, with a live preview.</p>
+
+:::note[Where to find it]
+**Settings → Public pages**: [Open public pages ↗](https://dash.kotbo.fr/public-pages).
+Staff can view it; only **administrators** can save.
+:::
+
+---
+
+## The pages affected
+
+The look applies to all of these pages at once (the **Pages affected** block lists them with their address):
+
+* **Level leaderboard** and **Prestige leaderboard**;
+* **Clans**, **Clans & RPG** and **Clan RPG**;
+* **Giveaways**.
+
+If your server has published its [community site](/en/dashboard/communaute/site/), these addresses redirect there. Tournament and quiz pages, the public profile, the shop, unban requests and custom forms are not affected (forms have their own theme, in the form builder).
+
+---
+
+## Identity
+
+* **Displayed title**: replaces the server name in the header. Empty, the server name is used.
+* **Logo** and **Banner**: the https address of an image. Without a logo, the server icon is used.
+* **Welcome text**: shown under the header of every public page.
+
+## Look
+
+* **Accent**, **Background**, **Cards**, **Text**: a color left on default follows the visitor’s light or dark theme; the cross **Back to the default color** restores it. If you set the background or text, check contrast in both themes.
+* **Font**: *Default*, Inter, Outfit, Manrope or JetBrains Mono.
+* **Card rounding**: from 0 to 32 px.
+* **Page background**: *Plain*, *Grid* or *Glow*.
+* **Density**: *Comfortable* or *Compact*.
+* **Frosted-glass cards**: a background blur behind cards.
+
+### Custom CSS
+
+To go further, the **Custom CSS** block accepts your own rules, aimed at `.pub-root` (the page) and `.pub-card` (the cards). On save, Kotbo strips what is unsafe: `@import`, external `url()` and `position: fixed`.
+
+---
+
+## Save
+
+The preview on the right is the real shell of the public pages, fed by your draft: what you see is what visitors will see. *Unsaved changes* shows until you click **Save**. **Reset** goes back to the default look.

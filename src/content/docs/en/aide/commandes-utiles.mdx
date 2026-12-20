@@ -24,17 +24,19 @@ import DiscordCommand from '../../../../components/DiscordCommand.astro';
 * `/info` shows the server card, visible to everyone: members, online and bots, owner, boosts, roles, channels, threads, emojis, stickers, rules, when Kotbo joined and active modules.
 * `/wiki` looks up a page on the [community site](/en/dashboard/communaute/site/)'s wiki and gives its link.
 * `/ping` measures the latency.
-* `/language` picks the bot's language **for the whole server**: it requires the Discord **Manage Server** permission.
+* `/languages` sets the bot's language **for the whole server** and requires the Discord **Manage Server** permission: `lang` forces French or English, `auto` goes back to detection from the Discord server's language, `current` shows the active language and how it was determined, `rerender` republishes the persistent panels in the current language.
+* `/suggest` submits a suggestion or an idea for the server: without text, a window opens. See [Suggestions](/en/dashboard/communaute/suggestions/).
+* `/thread` renames (`rename`) the thread you are in, and its other subcommands - close, lock, pin, add or ban a member, transfer the thread... - drive a thread opened from a discussion panel.
 
-:::note[Two localised names]
-A client set to French types `/aide` and `/langue`; an English one types `/help` and `/language`. Every other command below keeps its French name in both languages.
+:::note[Localised names]
+A client set to French types `/aide`, `/fil` and `/invites creer`; an English one types `/help`, `/thread` and `/invites create`. Every other command below keeps the same name in both languages.
 :::
 
 ---
 
 ## Personal reminders
 
-* `/reminder create`: Schedules a reminder. The **temps** field takes `15m` or `2h` as happily as a full date, `12/07/2026-18:00`. The **message** and **salon** options fill in the rest, and **planning** ties the reminder to a staff planning item.
+* `/reminder create`: Schedules a reminder. The **time** field takes `15m` or `2h` as happily as a full date, `12/07/2026-18:00`. The **message** and **channel** options fill in the rest, and **planning** ties the reminder to a staff planning item.
 * `/reminder list`: Your open reminders.
 * `/reminder delete`: Deletes a reminder by its ID.
 * `/bump-ping disable`: The [bump reminder](/en/dashboard/general/pulse/#the-bump-reminder) no longer pings you on this server; `/bump-ping enable` turns it back on.
@@ -45,6 +47,7 @@ A client set to French types `/aide` and `/langue`; an English one types `/help`
 
 * `/stats` shows a member's activity, `/serverstats` the whole server's.
 * `/invites stats` gives a member's invites, `/invites leaderboard` the top inviters.
+* `/invites create`, `/invites overview` and `/invites info` create an advanced invite (roles, access list, duration), give the overview of the server's invites and the details of one invite: the first two require **Manage Server**.
 * `/epoch` converts a Unix timestamp into a readable date, and back - handy for reading a raw timestamp.
 
 ---

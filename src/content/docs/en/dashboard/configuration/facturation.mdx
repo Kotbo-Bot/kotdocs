@@ -98,7 +98,9 @@ An **annual** subscription about to renew triggers a prior notice, sent by DM to
 The notice recalls the due date, that renewal is automatic unless cancelled, and that access stays open until that date if you cancel. A subscription already scheduled for cancellation gets none.
 
 :::caution[Payment failed]
-When a charge fails, the server keeps its access while Stripe retries. Update your payment method before the cut-off.
+When a charge fails, the server keeps its plan for **3 more days** while you settle it. During that time a red box (*Payment declined: insufficient funds*, *expired card*, *bank confirmation required* or *card declined*) shows on every page, with a red outline around the dashboard, and says until when the plan stays on. **Pay now** or **Update my card** fixes it. Once the delay is over the server goes back to the Free plan: your settings are kept and the plan returns as soon as you pay.
+
+An orange box (*Your card expires soon*, *Your card has expired*) warns you before a charge gets declined. These boxes only show to people with access to billing, and only those who can manage it see the buttons.
 :::
 
 ---

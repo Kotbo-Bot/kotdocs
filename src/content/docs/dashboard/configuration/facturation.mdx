@@ -94,7 +94,9 @@ Un abonnement **annuel** qui va se reconduire donne lieu à un avis préalable, 
 L'avis rappelle la date d'échéance, que la reconduction est automatique sauf résiliation, et que l'accès reste ouvert jusqu'à cette date en cas de résiliation. Un abonnement dont la résiliation est déjà programmée n'en reçoit pas.
 
 :::caution[Paiement en échec]
-Quand un prélèvement échoue, le serveur garde son accès pendant que Stripe réessaie. Mettez à jour votre moyen de paiement avant la coupure.
+Quand un prélèvement échoue, le serveur garde son offre **3 jours** de plus, le temps que vous régliez. Pendant ce délai, un encadré rouge (*Paiement refusé : fonds insuffisants*, *carte expirée*, *validation bancaire requise* ou *carte refusée*) s’affiche sur toutes les pages, avec un liseré rouge autour du dashboard, et indique jusqu’à quand l’offre reste ouverte. **Payer maintenant** ou **Modifier ma carte** règlent le problème. Passé le délai, le serveur repasse sur l’offre Gratuit : vos réglages sont conservés et l’offre revient dès le paiement.
+
+Un encadré orange (*Ta carte expire bientôt*, *Ta carte a expiré*) prévient avant que le prélèvement ne soit refusé. Ces encadrés ne s’affichent qu’à ceux qui accèdent à la facturation, et seuls ceux qui peuvent la gérer voient les boutons.
 :::
 
 ---

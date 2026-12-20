@@ -159,6 +159,8 @@ For each counter, point to an **existing voice channel** or let Kotbo **create**
 * the **Name template**, where `{count}` (and `{goal}`) are replaced by the real values.
 
 :::note[Name updates]
+Several counters can be combined in one name. Besides `{count}`, `{goal}` and `{restant}` (what is left to reach), the template accepts: `{online}`, `{bots}`, `{vocal}`, `{boosts}`, `{messages7j}` (messages over the last 7 days), `{invites}`, `{topchatter}` (the member who writes the most over 7 days), `{topinviter}` (the one who brought the most members still present), `{topemoji}` (the server's most used emoji), `{date}`, `{heure}` and `{rebours:2026-12-31T20:00Z}` (countdown to the given date). The English spellings `{messages7d}`, `{remaining}`, `{time}` and `{countdown:...}` work too.
+
 Discord limits renames: Kotbo updates these counters **every 10 minutes**.
 :::
 

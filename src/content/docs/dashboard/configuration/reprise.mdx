@@ -1,0 +1,42 @@
+---
+title: Reprise des autres bots
+description: "Récupérer ce que vos anciens bots avaient mis en place : détection, reprise des réglages, import d’un export."
+---
+
+<p class="doc-lead">La page <strong>Reprise</strong> repère les autres bots présents sur votre serveur et reprend ce qui peut l’être de leur configuration. Rien n’est écrit sans que vous l’ayez coché.</p>
+
+:::note[Où la trouver]
+La détection se fait d’abord dans le [parcours de configuration](/premiers-pas/parcours/), sur un serveur déjà en place. La page reste accessible pour un second passage, par exemple après l’arrivée d’un nouveau bot, à l’adresse [dash.kotbo.fr/migration ↗](https://dash.kotbo.fr/migration) : elle n’a plus d’entrée dans le menu.
+:::
+
+---
+
+## Bots présents
+
+**Bots présents** liste les autres bots du serveur. Kotbo reconnaît les plus répandus par leur nom, puis cherche sur le serveur la trace des fonctions qu’ils utilisent vraiment. Trois cas se présentent :
+
+* *Aucun autre bot sur ce serveur. Rien à reprendre.*
+* *Rien à reprendre : Kotbo ne couvre pas ce que fait ce bot.*
+* *Bot non reconnu : à vérifier à la main.*
+
+## Trouvé sur le serveur
+
+Chaque trouvaille décrit une fonction reprise (tickets, bienvenue, rôles par réaction, AutoMod, niveaux, statistiques, logs, règlement) et le réglage qui en découle : salon d’accueil, salon de logs, catégorie ou salon de logs des tickets, rôle modérateur, salon de résumé.
+
+:::caution[Un indice, pas une preuve]
+Le nom d’un salon est un indice : vérifiez avant d’appliquer.
+:::
+
+**Reprendre** applique une trouvaille ; **Reprendre (N)** applique celles que vous avez cochées, et Kotbo annonce *N réglage(s) repris* (et *N ignoré(s)* le cas échéant). Une trouvaille marquée *Constat informatif : rien à appliquer automatiquement* n’a rien à appliquer.
+
+Si rien n’est repérable, la page le dit (*Rien de repérable*) et renvoie vers [Bien démarrer](/dashboard/general/prise-en-main/).
+
+## Importer un export
+
+Les bots n’exportent pas le même format : Kotbo ne devine donc rien. **Importer un export** lit un fichier JSON, relève les identifiants Discord de votre serveur qu’il contient, et vous laissez remettre chacun à sa place : choisissez pour chaque salon ou rôle trouvé un réglage de destination, ou **Ne pas utiliser**, puis **Enregistrer les associations**. Si le fichier ne contient aucun identifiant de ce serveur, Kotbo le dit.
+
+## À refaire à la main
+
+**À refaire à la main** liste ce que Kotbo ne peut pas récupérer : ces données vivent dans la base de l’ancien bot, et aucune inspection du serveur ne les rend.
+
+**Relancer l’analyse** refait la détection si le serveur a changé.

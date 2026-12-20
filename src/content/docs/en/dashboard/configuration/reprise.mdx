@@ -1,0 +1,42 @@
+---
+title: Taking over other bots
+description: "Recover what your old bots had set up: detection, settings recovery, export import."
+---
+
+<p class="doc-lead">The <strong>Migration</strong> page spots the other bots on your server and recovers what can be recovered from their setup. Nothing is written until you have ticked it.</p>
+
+:::note[Where to find it]
+Detection happens first in the [setup flow](/en/premiers-pas/parcours/), on a server that is already set up. The page stays reachable for a second pass, for example after a new bot arrives, at [dash.kotbo.fr/migration ↗](https://dash.kotbo.fr/migration): it no longer has a menu entry.
+:::
+
+---
+
+## Bots present
+
+**Bots present** lists the other bots on the server. Kotbo recognizes the most common ones by name, then looks on the server for traces of the features they actually use. Three cases:
+
+* *No other bot on this server. Nothing to recover.*
+* *Nothing to recover: Kotbo doesn’t cover what this bot does.*
+* *Unrecognized bot: check it by hand.*
+
+## Found on the server
+
+Each finding describes a feature that can be recovered (tickets, welcome, reaction roles, AutoMod, levels, statistics, logs, rules) and the setting it leads to: welcome channel, log channel, ticket category or ticket log channel, moderator role, summary channel.
+
+:::caution[A clue, not proof]
+A channel name is a clue: check before applying.
+:::
+
+**Recover** applies one finding; **Recover (N)** applies the ones you ticked, and Kotbo announces *N setting(s) imported* (and *N skipped* when relevant). A finding marked *For information only: nothing to apply automatically* has nothing to apply.
+
+If nothing can be spotted, the page says so (*Nothing to spot*) and points to [Getting started](/en/dashboard/general/prise-en-main/).
+
+## Import an export
+
+Bots don’t export the same format, so Kotbo guesses nothing. **Import an export** reads a JSON file, picks out the Discord IDs of your server it contains, and you put each one in its place: for every channel or role found, pick a destination setting, or **Do not use**, then **Save the mappings**. If the file holds no ID from this server, Kotbo says so.
+
+## To redo by hand
+
+**To redo by hand** lists what Kotbo cannot recover: that data lives in the old bot’s database, and no server inspection can bring it back.
+
+**Run the analysis again** redoes the detection if the server changed.

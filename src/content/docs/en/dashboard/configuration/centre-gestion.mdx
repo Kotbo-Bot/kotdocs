@@ -117,6 +117,16 @@ Discord administrators are never filtered out by this matrix.
 
 Three preset setups rewrite every access right in one go: **General community**, **Gaming / Esports** and **Dev / Tech**. They ask for confirmation, since *current access rules will be overwritten, and pending changes lost*, and apply immediately rather than waiting for the save bar.
 
+### Copy a role’s rights
+
+The **Copy a role’s rights** panel applies the rights of a **Template role** to several roles at once, across every feature (**Apply to** → **Copy to N role(s)**). When the template has no rule on a feature, the targets’ rule is removed: they do not keep a right the template lacks. The copy fills the matrix: *Save to apply them*.
+
+### MCP keys
+
+[MCP keys](/en/aide/mcp/) show up as extra rows in the matrix, tagged **MCP key**, with the same four rights. A key **with no rule at all** keeps its global permissions on every module; as soon as a box is ticked, it only reaches the modules where it has a rule: **View** for reads, **Moderate** for actions, **Configure** for edits, **Delete** for removals.
+
+The **Connect an AI** page is itself a feature of the matrix (**Integrations**): with no rule, only administrators can open it; **Configure** on a role opens key reading and management to it.
+
 ---
 
 ## Saving

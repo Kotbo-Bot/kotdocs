@@ -1,0 +1,58 @@
+---
+title: Réseau de serveurs
+description: "Regrouper plusieurs serveurs sous un serveur principal pour qu’ils partagent leurs données."
+---
+
+import crown from '../../../../assets/ktb_crown.png';
+
+<p class="doc-lead">Un <strong>réseau</strong> relie plusieurs de vos serveurs : l’un est le <strong>serveur principal</strong>, les autres lui sont <strong>rattachés</strong> et partagent ses données. Pratique pour une association ou une communauté répartie sur plusieurs serveurs.</p>
+
+:::note[Où la trouver]
+**Intégrations → Réseau de serveurs** <img src={crown.src} alt="" width="18" height="18" style="display:inline;vertical-align:text-bottom" /> : [Ouvrir le réseau ↗](https://dash.kotbo.fr/network).
+Page réservée aux **administrateurs** du serveur, et marquée de la couronne de l’offre Plus.
+:::
+
+---
+
+## Ce que partage un réseau
+
+Un réseau regroupe jusqu’à **5 serveurs** (le compteur *N/5 serveurs* l’affiche). Chaque serveur rattaché utilise les données du principal : sanctions, tickets, niveaux, formulaires, réglages des modules... plutôt qu’une copie à tenir à jour de chaque côté.
+
+Certaines choses restent propres à chaque serveur : l’offre et la facturation, les réglages et accès du dashboard, les statistiques et journaux, les salons vocaux temporaires, les invitations, et les réglages qui pointent des salons ou des rôles de ce serveur précis. Dans les listes du réseau (sanctions, tickets, candidatures, réponses de formulaires), une pastille indique de quel serveur vient chaque élément.
+
+:::caution[Un abonnement par serveur]
+Chaque serveur du réseau garde **son propre abonnement** : 5 serveurs, c’est 5 offres Plus. Kotbo refuse de rattacher un serveur qui n’a pas d’offre payante. Voir [Offres & facturation](/dashboard/configuration/facturation/).
+:::
+
+---
+
+## Créer le réseau
+
+Depuis le serveur qui sera le principal :
+
+<div class="step-list">
+  <div class="step-item"><div><h3>Nommez-le</h3><p>Saisissez le nom de l’association ou du réseau (*Réseau multi-serveurs* par défaut).</p></div></div>
+  <div class="step-item"><div><h3>Créez-le</h3><p><strong>Créer le regroupement</strong> fait de ce serveur le principal. Il porte le badge <strong>Principal</strong>.</p></div></div>
+</div>
+
+Il faut une offre payante sur le serveur principal.
+
+---
+
+## Rattacher un serveur
+
+Depuis le serveur principal, choisissez dans **Sélectionner un autre serveur à rattacher…** un serveur que vous administrez, puis cliquez sur **Rattacher**.
+
+* Le serveur ne doit appartenir à aucun autre réseau et doit avoir l’offre Plus.
+* Les données déjà présentes sur le serveur rattaché sont **fusionnées dans celles du principal**, sans perte : Kotbo annonce le nombre d’éléments fusionnés, dont ceux additionnés (niveaux et profils de membres en doublon). Quand un réglage existe des deux côtés, **le principal garde le sien** et le serveur rattaché garde l’autre tel quel ; Kotbo en indique le nombre.
+* Les serveurs rattachés portent le badge **Rattaché**.
+
+---
+
+## Retirer un serveur ou quitter
+
+* Le principal retire un serveur rattaché avec **Retirer**.
+* Un serveur rattaché peut aussi partir lui-même : **Quitter le réseau** demande confirmation (*Ce serveur ne partagera plus les données du réseau. Celles déjà fusionnées restent sur le serveur principal.*).
+* Le serveur principal ne peut pas être retiré.
+
+Sur un serveur rattaché, la page indique que rattacher ou retirer d’autres serveurs passe par le serveur principal.

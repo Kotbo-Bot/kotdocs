@@ -117,6 +117,16 @@ Les administrateurs Discord ne sont jamais filtrés par cette matrice.
 
 Trois configurations types réécrivent tous les accès d'un coup : **Communauté générale**, **Gaming / Esport** et **Dev / tech**. Elles demandent une confirmation, car *les règles d'accès actuelles seront écrasées, et les modifications en cours perdues*, et s'appliquent immédiatement plutôt que d'attendre la barre d'enregistrement.
 
+### Copier les droits d’un rôle
+
+Le panneau **Copier les droits d’un rôle** applique les droits d’un **Rôle modèle** à plusieurs rôles d’un coup, sur toutes les fonctionnalités (**Appliquer à** → **Copier vers N rôle(s)**). Quand le modèle n’a aucune règle sur une fonctionnalité, la règle des cibles est retirée : elles ne gardent pas un droit que le modèle n’a pas. La copie remplit la matrice : *Enregistrez pour les appliquer*.
+
+### Les clés MCP
+
+Les [clés MCP](/aide/mcp/) apparaissent comme des lignes de plus dans la matrice, avec la mention **clé MCP**, et les mêmes quatre droits. Une clé **sans aucune règle** garde ses permissions globales sur tous les modules ; dès qu’une case est cochée, elle n’accède plus qu’aux modules où elle a une règle : **Voir** pour les lectures, **Modérer** pour les actions, **Configurer** pour les modifications, **Supprimer** pour les suppressions.
+
+La page **Connecter une IA** est elle-même une fonctionnalité de la matrice (**Intégrations**) : sans règle, seuls les administrateurs y accèdent ; **Configurer** sur un rôle lui ouvre la lecture et la gestion des clés.
+
 ---
 
 ## Enregistrer

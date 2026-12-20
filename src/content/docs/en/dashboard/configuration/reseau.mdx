@@ -1,0 +1,58 @@
+---
+title: Server network
+description: "Group several servers under one main server so they share their data."
+---
+
+import crown from '../../../../../assets/ktb_crown.png';
+
+<p class="doc-lead">A <strong>network</strong> links several of your servers: one is the <strong>main server</strong>, the others are <strong>linked</strong> to it and share its data. Handy for an organization or a community spread over several servers.</p>
+
+:::note[Where to find it]
+**Integrations → Server network** <img src={crown.src} alt="" width="18" height="18" style="display:inline;vertical-align:text-bottom" /> : [Open the network ↗](https://dash.kotbo.fr/network).
+This page is reserved for the server **administrators**, and carries the Plus plan crown.
+:::
+
+---
+
+## What a network shares
+
+A network groups up to **5 servers** (the *N/5 servers* counter shows it). Each linked server uses the main server’s data: sanctions, tickets, levels, forms, module settings... instead of a copy to keep up to date on each side.
+
+Some things stay specific to each server: the plan and billing, the dashboard settings and access, statistics and logs, temporary voice channels, invitations, and settings that point to channels or roles of that particular server. In the network lists (sanctions, tickets, applications, form responses), a badge shows which server each item comes from.
+
+:::caution[One subscription per server]
+Each server in the network keeps **its own subscription**: 5 servers means 5 Plus plans. Kotbo refuses to link a server that has no paid plan. See [Plans & billing](/en/dashboard/configuration/facturation/).
+:::
+
+---
+
+## Create the network
+
+From the server that will be the main one:
+
+<div class="step-list">
+  <div class="step-item"><div><h3>Name it</h3><p>Enter the name of the organization or network (*Multi-server network* by default).</p></div></div>
+  <div class="step-item"><div><h3>Create it</h3><p><strong>Create the network</strong> makes this server the main one. It gets the <strong>Main</strong> badge.</p></div></div>
+</div>
+
+The main server needs a paid plan.
+
+---
+
+## Link a server
+
+From the main server, pick in **Select another server to link…** a server you administer, then click **Link**.
+
+* The server must not belong to any other network and must have the Plus plan.
+* Data already on the linked server is **merged into the main server’s**, with nothing lost: Kotbo announces how many items were merged, including those added together (duplicate levels and member profiles). When a setting exists on both sides, **the main server keeps its own** and the linked server keeps the other one unchanged; Kotbo gives the count.
+* Linked servers carry the **Linked** badge.
+
+---
+
+## Remove a server or leave
+
+* The main server removes a linked server with **Remove**.
+* A linked server can also leave by itself: **Leave the network** asks for confirmation (*This server will no longer share the network data. Data already merged stays on the main server.*).
+* The main server cannot be removed.
+
+On a linked server, the page says that linking or removing other servers goes through the main server.

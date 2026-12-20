@@ -24,13 +24,15 @@ import DiscordCommand from '../../../components/DiscordCommand.astro';
 * `/info` affiche la fiche du serveur, visible de tous : membres, en ligne et bots, propriétaire, boosts, rôles, salons, fils, emojis, stickers, règlement, date d'arrivée de Kotbo et modules actifs.
 * `/wiki` cherche une page du wiki du [site communautaire](/dashboard/communaute/site/) et donne son lien.
 * `/ping` mesure la latence.
-* `/langue` choisit la langue du bot **pour tout le serveur** : elle demande la permission Discord **Gérer le serveur**.
+* `/languages` règle la langue du bot **pour tout le serveur** et demande la permission Discord **Gérer le serveur** : `lang` impose le français ou l’anglais, `auto` revient à la détection depuis la langue du serveur Discord, `current` affiche la langue active et comment elle a été déterminée, `rerender` republie les panneaux persistants dans la langue actuelle.
+* `/suggest` propose une suggestion ou une idée pour le serveur : sans texte, une fenêtre s’ouvre. Voir [Suggestions](/dashboard/communaute/suggestions/).
+* `/fil` renomme (`renommer`) le fil où vous vous trouvez, et ses autres sous-commandes - fermer, verrouiller, épingler, ajouter ou bannir un membre, transférer le fil... - pilotent un fil ouvert depuis un panneau de discussion.
 
 ---
 
 ## Rappels personnels
 
-* `/reminder create` : Programme un rappel. Le champ **temps** accepte aussi bien `15m` ou `2h` qu'une date complète, `12/07/2026-18:00`. Les options **message** et **salon** complètent, et **planning** rattache le rappel à un élément du planning staff.
+* `/reminder create` : Programme un rappel. Le champ **time** accepte aussi bien `15m` ou `2h` qu'une date complète, `12/07/2026-18:00`. Les options **message** et **channel** complètent, et **planning** rattache le rappel à un élément du planning staff.
 * `/reminder list` : Vos rappels en cours.
 * `/reminder delete` : Supprime un rappel par son identifiant.
 * `/bump-ping desactiver` : Le [rappel de bump](/dashboard/general/pulse/#le-rappel-de-bump) ne vous mentionne plus sur ce serveur ; `/bump-ping activer` le rétablit.
@@ -41,6 +43,7 @@ import DiscordCommand from '../../../components/DiscordCommand.astro';
 
 * `/stats` affiche l'activité d'un membre, `/serverstats` celle du serveur entier.
 * `/invites stats` donne les invitations d'un membre, `/invites leaderboard` le classement des meilleurs inviteurs.
+* `/invites creer`, `/invites apercu` et `/invites info` créent une invitation avancée (rôles, liste d’accès, durée), donnent la vue d’ensemble des invitations du serveur et les détails d’une invitation : les deux premières demandent **Gérer le serveur**.
 * `/epoch` convertit un timestamp Unix en date lisible, et l'inverse - pratique pour lire un horodatage brut.
 
 ---

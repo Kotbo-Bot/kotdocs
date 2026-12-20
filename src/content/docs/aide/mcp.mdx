@@ -32,7 +32,7 @@ Pour connecter une IA, vous devez générer des identifiants dédiés à partir 
 1. Allez dans **Intégrations → Connecter une IA** ([Accéder à l'API MCP ↗](https://dash.kotbo.fr/mcp-settings)).
 2. Cliquez sur le bouton **Nouvelle clé** en haut à droite.
 3. Saisissez un **Nom de clé** pour l'identifier facilement (ex: *Claude Web*, *ChatGPT Staff*).
-4. Configurez les permissions de la clé. Cochez uniquement ce qui est nécessaire pour l'usage prévu.
+4. Configurez les permissions de la clé. Le **Choix rapide** propose **Lecture seule** (l’IA consulte tout, ne modifie rien), **Accès complet** ou **Repartir de zéro** ; **Tout cocher** et **Tout décocher** agissent sur chaque section, et un résumé compte les permissions en lecture et en écriture. Cochez uniquement ce qui est nécessaire pour l’usage prévu.
 
 ### Permissions de Lecture (READ)
 *   **Stats serveur** : Membres, messages, activité.
@@ -86,7 +86,7 @@ Sélectionnez votre intelligence artificielle pour afficher les instructions de 
     2. Cliquez sur le bouton **+** puis choisissez **Add custom connector**.
     3. Saisissez les informations suivantes :
        *   **Name** : `Kotbo`
-       *   **URL** : Dans le dashboard Kotbo, dans la ligne de votre clé MCP, cliquez sur **Générer l'URL directe Claude** et copiez-la. Collez cette URL longue signée sur Claude.
+       *   **URL** : Dans le dashboard Kotbo, dans la ligne de votre clé MCP, ouvrez **URL directe Claude**, cliquez sur **Générer** et copiez l’adresse. Elle expire à la date affichée, et révoquer la clé la coupe aussi. Collez cette URL longue signée sur Claude.
        *   *Note : Laissez les champs optionnels (Client ID, Client Secret, Advanced) vides lorsque vous utilisez l'URL directe.*
     4. Cliquez sur **Add**. Claude est désormais connecté à Kotbo !
 
@@ -137,13 +137,31 @@ La même clé `mcp_…` ouvre aussi une API en lecture seule, pour un script ou 
 * `GET /api/v1/VOTRE_ID_SERVEUR` liste les outils accessibles à la clé ;
 * `GET /api/v1/VOTRE_ID_SERVEUR/nom_de_l_outil?argument=valeur` renvoie son résultat en JSON.
 
-La clé passe dans l'en-tête `Authorization: Bearer mcp_…` ou `X-API-Key: mcp_…`. Elle garde les mêmes permissions et le même plafond qu'avec un client MCP, et demande la même offre.
+La clé passe dans l'en-tête `Authorization: Bearer mcp_…` ou `X-API-Key: mcp_…`. Elle garde les mêmes permissions et le même plafond qu'avec un client MCP (**100 requêtes par minute**, partagées avec le MCP), et demande la même offre.
 
 ---
 
-## Diagnostics et Logs
+## Droits par module
 
-Si l'IA n'arrive pas à lire les informations ou si des requêtes échouent, vous pouvez consulter les logs en temps réel.
+Par défaut, une clé garde ses permissions globales. Pour la cantonner à certains modules, utilisez la matrice **Accès par rôle** du [Centre de gestion](/dashboard/configuration/centre-gestion/) : les clés y sont des lignes comme les rôles. Dès qu’une case est cochée pour une clé, tout module sans règle lui est fermé.
+
+---
+
+## Le ton de votre serveur
+
+Le bloc **Ton du serveur** décrit comment on parle chez vous (par exemple *on se tutoie, humour bienvenu, emojis avec modération*). Les IA branchées en MCP en tiennent compte quand elles écrivent sur Discord, et le retrouvent dans les modes d’emploi (`get_guide`) qu’elles consultent avant une annonce, une sanction, un ticket, un giveaway ou une automatisation. Cliquez sur **Enregistrer** pour le garder.
+
+---
+
+## Widgets web intégrables
+
+En bas de la page, **Widgets web intégrables** donne un code HTML/iframe prêt à coller sur un site externe : choisissez le type (**Stats en direct**, **Messages / jour** ou **Classement**) et le thème (sombre ou clair), vérifiez l’**Aperçu du widget Kotbo**, puis copiez le **Code HTML à copier**.
+
+---
+
+## Diagnostics et connexions
+
+Si l'IA n'arrive pas à lire les informations ou si des requêtes échouent, vous pouvez consulter les dernières connexions d’une IA à ce serveur.
 1. Allez dans **Intégrations → Connecter une IA**.
-2. À côté de l'URL de votre Endpoint, cliquez sur le bouton **Logs**.
+2. À côté de l'URL de votre Endpoint, cliquez sur le bouton **Connexions**.
 3. Vous y verrez toutes les connexions entrantes récentes, les méthodes appelées (ex: `listTools`, `callTool`) ainsi que les erreurs éventuelles retournées par le bot.

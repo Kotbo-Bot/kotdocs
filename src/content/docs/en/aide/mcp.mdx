@@ -32,7 +32,7 @@ To connect an AI, you need to generate dedicated credentials from the Kotbo dash
 1. Go to **Integrations → Connect an AI** ([Open the MCP API ↗](https://dash.kotbo.fr/mcp-settings)).
 2. Click the **New key** button in the top right.
 3. Enter a **key name** so you can identify it easily (for example *Claude Web*, *ChatGPT Staff*).
-4. Configure the key's permissions. Only tick what the intended use actually requires.
+4. Configure the key's permissions. The **Quick pick** offers **Read only** (the AI reads everything, changes nothing), **Full access** or **Start from scratch**; **Select all** and **Deselect all** act on each section, and a summary counts the read and write permissions. Only tick what the intended use actually requires.
 
 ### Read permissions (READ)
 *   **Server Stats**: members, messages, activity.
@@ -86,7 +86,7 @@ Pick your AI assistant to see the matching setup instructions:
     2. Click the **+** button, then choose **Add custom connector**.
     3. Enter the following details:
        *   **Name**: `Kotbo`
-       *   **URL**: in the Kotbo dashboard, on the row for your MCP key, click **Generate the direct Claude URL** and copy it. Paste that long signed URL into Claude.
+       *   **URL**: in the Kotbo dashboard, on the row for your MCP key, open **Claude Direct URL**, click **Generate** and copy the address. It expires on the date shown, and revoking the key cuts it too. Paste that long signed URL into Claude.
        *   *Note: leave the optional fields (Client ID, Client Secret, Advanced) empty when you use the direct URL.*
     4. Click **Add**. Claude is now connected to Kotbo.
 
@@ -137,13 +137,31 @@ The same `mcp_…` key also opens a read-only API, for a script or a spreadsheet
 * `GET /api/v1/YOUR_SERVER_ID` lists the tools the key can use;
 * `GET /api/v1/YOUR_SERVER_ID/tool_name?argument=value` returns its result as JSON.
 
-The key goes in the `Authorization: Bearer mcp_…` or `X-API-Key: mcp_…` header. It keeps the same permissions and rate limit as with an MCP client, and requires the same plan.
+The key goes in the `Authorization: Bearer mcp_…` or `X-API-Key: mcp_…` header. It keeps the same permissions and rate limit as with an MCP client (**100 requests per minute**, shared with MCP), and requires the same plan.
 
 ---
 
-## Diagnostics and logs
+## Rights per module
 
-If the AI cannot read information, or if requests are failing, you can check the logs in real time.
+By default, a key keeps its global permissions. To limit it to certain modules, use the **Access by role** matrix in the [Management center](/en/dashboard/configuration/centre-gestion/): keys are rows there, like roles. As soon as a box is ticked for a key, every module without a rule is closed to it.
+
+---
+
+## Your server’s tone
+
+The **Server tone** block describes how your community talks (for example *casual, a bit of humour, few emojis*). AIs connected through MCP follow it when they write on Discord, and find it in the guides (`get_guide`) they read before an announcement, a sanction, a ticket, a giveaway or an automation. Click **Save** to keep it.
+
+---
+
+## Embeddable web widgets
+
+At the bottom of the page, **Embeddable web widgets** gives an HTML/iframe code ready to paste on an external site: choose the type (**Live stats**, **Messages / day** or **Leaderboard**) and the theme (dark or light), check the **Kotbo widget preview**, then copy the **HTML code to copy**.
+
+---
+
+## Diagnostics and connections
+
+If the AI cannot read information, or if requests are failing, you can check the latest connections of an AI to this server.
 1. Go to **Integrations → Connect an AI**.
-2. Next to your endpoint URL, click the **Logs** button.
+2. Next to your endpoint URL, click the **Connections** button.
 3. You will see every recent incoming connection, the methods called (for example `listTools`, `callTool`) and any errors the bot returned.

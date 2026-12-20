@@ -1,0 +1,50 @@
+---
+title: Pages publiques
+description: "Donner aux classements, clans et giveaways de votre serveur les couleurs de votre communauté."
+---
+
+<p class="doc-lead">Votre serveur expose des pages ouvertes à tous, sans connexion : classements, clans, giveaways. <strong>Pages publiques</strong> leur donne <strong>un seul habillage</strong>, aux couleurs de votre communauté, avec un aperçu en direct.</p>
+
+:::note[Où la trouver]
+**Réglages → Pages publiques** : [Ouvrir les pages publiques ↗](https://dash.kotbo.fr/public-pages).
+Le staff peut la consulter ; seuls les **administrateurs** enregistrent.
+:::
+
+---
+
+## Les pages concernées
+
+L’habillage s’applique à toutes ces pages à la fois (le bloc **Pages concernées** les liste avec leur adresse) :
+
+* **Classement des niveaux** et **Classement prestige** ;
+* **Clans**, **Clans & RPG** et **RPG de clan** ;
+* **Giveaways**.
+
+Si votre serveur a publié son [site communautaire](/dashboard/communaute/site/), ces adresses y renvoient. Les pages de tournoi et de quiz, le profil public, la boutique, les demandes de débannissement et les formulaires personnalisés ne sont pas concernés (les formulaires ont leur propre thème, dans le constructeur).
+
+---
+
+## Identité
+
+* **Titre affiché** : remplace le nom du serveur dans l’en-tête. Vide, le nom du serveur est utilisé.
+* **Logo** et **Bannière** : l’adresse https d’une image. Sans logo, c’est l’icône du serveur.
+* **Texte d’accueil** : affiché sous l’en-tête de chaque page publique.
+
+## Apparence
+
+* **Accent**, **Fond**, **Cartes**, **Texte** : une couleur laissée par défaut suit le thème clair ou sombre du visiteur ; la croix **Revenir à la couleur par défaut** la rétablit. Si vous fixez le fond ou le texte, vérifiez le contraste dans les deux thèmes.
+* **Police** : *Par défaut*, Inter, Outfit, Manrope ou JetBrains Mono.
+* **Arrondi des cartes** : de 0 à 32 px.
+* **Fond de page** : *Uni*, *Grille* ou *Halo*.
+* **Densité** : *Aérée* ou *Compacte*.
+* **Cartes en verre dépoli** : un flou en arrière-plan des cartes.
+
+### CSS personnalisé
+
+Pour aller plus loin, le bloc **CSS personnalisé** accepte vos propres règles, ciblées sur `.pub-root` (la page) et `.pub-card` (les cartes). Kotbo retire à l’enregistrement ce qui n’est pas sûr : `@import`, `url()` externes, `position: fixed`.
+
+---
+
+## Enregistrer
+
+L’aperçu à droite est la vraie coque des pages publiques, alimentée par votre brouillon : ce que vous y voyez est ce que verront les visiteurs. *Modifications non enregistrées* s’affiche tant que vous n’avez pas cliqué sur **Enregistrer**. **Réinitialiser** revient à l’apparence par défaut.

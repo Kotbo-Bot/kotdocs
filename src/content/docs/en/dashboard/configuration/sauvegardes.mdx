@@ -17,12 +17,16 @@ Kotbo needs elevated permissions to read and recreate roles, channels and permis
 <div class="step-list">
   <div class="step-item"><div><h3>Click New backup</h3><p>The form opens.</p></div></div>
   <div class="step-item"><div><h3>Name it</h3><p>Leave the field empty for the default dated name. An optional <strong>description</strong> helps later.</p></div></div>
-  <div class="step-item"><div><h3>Choose what to include</h3><p><strong>Roles</strong>, <strong>Channels</strong>, <strong>Members</strong>, <strong>Emojis</strong>, <strong>Stickers</strong> and <strong>Messages</strong>.</p></div></div>
+  <div class="step-item"><div><h3>Choose what to include</h3><p><strong>Roles</strong>, <strong>Channels</strong>, <strong>Members</strong>, <strong>Emojis</strong>, <strong>Stickers</strong>, <strong>Messages</strong> and <strong>Kotbo configuration (modules, staff, forms…)</strong>, ticked by default.</p></div></div>
   <div class="step-item"><div><h3>Run the creation</h3><p>Kotbo shows its progress: initialisation, connecting to Discord, extracting roles and channels, processing permissions and emoji, writing to the database.</p></div></div>
 </div>
 
 :::caution[Messages are excluded by default]
-The **Messages** option is off by default: it makes the backup considerably heavier. Only turn it on if you know why.
+The **Messages** option (*disabled by default*) makes the backup considerably heavier. When you tick it, **Saved messages age** sets how many days to include. Only turn it on if you know why.
+:::
+
+:::note[Channels hidden from Kotbo]
+Channels hidden from Kotbo are not backed up, and a warning gives their number. Give Kotbo access to those channels, then run the backup again.
 :::
 
 Each backup in the list shows its author, its date, and a count of what it holds: roles, channels, members, emoji and stickers with their size.

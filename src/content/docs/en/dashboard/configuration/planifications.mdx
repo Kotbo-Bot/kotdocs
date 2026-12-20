@@ -27,20 +27,22 @@ The **Settings → Scheduled tasks** section: [Open the schedules ↗](https://d
 | **Channel reset (nuke)** | Clones the target channel, deletes the original, then posts a message in the new channel announcing the reset. |
 | **Full server backup** | Creates a [backup](/en/dashboard/configuration/sauvegardes/) automatically. It includes members, roles, channels, emoji and stickers, but **never messages**. |
 | **Data export (Logs & Profiles)** | Produces an export of the logs and profiles. |
-| **Message programmé** | Posts a message in a channel, with an optional embed. |
+| **Scheduled message** | Posts a message in a channel, with an optional embed. |
+| **Launch a giveaway** | Starts a giveaway from a **Giveaway template** you created in [Giveaways](/en/dashboard/communaute/giveaways/). The target channel is optional: without one, the giveaway goes to the template’s channel. |
+| **Close a channel** | Members can no longer write, react or open a thread; roles with their own rights on the channel keep the floor. |
+| **Reopen a channel** | Gives the channel its original permissions back. It only reopens a channel closed by a scheduled task: a channel closed by moderators stays closed. |
+| **Launch an XP boost** | Starts an [XP boost](/en/dashboard/xp/leveling/) at each run: a **Multiplier** (1.1 to 5) for a **Duration (hours)** (up to 31 days). It takes the task’s name, adds to role multipliers and does not stack with another boost already running. |
 
-#### Message programmé
+For **Close a channel** and **Reopen a channel**, a **Message in the channel (optional)** field posts a note right after, and only if the channel actually changed state (mentions are turned off). For an XP boost, the optional target channel receives the announcement of the boost’s start and end. Pair a closing and a reopening to close a channel every night.
 
-:::caution[This task type is not translated]
-The scheduled-message form stays in French whatever your dashboard language. Its labels are quoted verbatim below.
-:::
+#### Scheduled message
 
-The **Message programmé** type asks for a target channel and a **Message** - *le texte posté dans le salon*. An **Embed (facultatif)** can be added, with its title, description, colour and image.
+The **Scheduled message** type asks for a target channel and a **Message** - the text posted in the channel. An **Embed (optional)** can be added, with its title, description, colour and image.
 
 Two safeguards specific to a message that repeats:
 
-* **Autoriser les mentions**, refused by default: without it, `@everyone`, `@here` and role mentions are written but notify nobody. A repeating message must not ping the whole server by accident.
-* **Envoyer une seule fois**: the task disables itself right after sending. Tick it for a dated message, whose cron expression would otherwise fire again the following year.
+* **Allow mentions**, refused by default: without it, `@everyone`, `@here` and role mentions are written but notify nobody. A repeating message must not ping the whole server by accident.
+* **Send only once**: the task disables itself right after sending. Tick it for a dated message, whose cron expression would otherwise fire again the following year.
 
 A message with neither text nor embed is refused at save time, rather than at the scheduled hour where the failure would go unnoticed.
 
@@ -65,6 +67,8 @@ The cron expression follows the standard Unix format `minute hour day month day-
 ---
 
 ## Managing the schedules
+
+The **See in Planning** button opens the staff [Planning](/en/dashboard/staff/planning/). Creating, editing or deleting a schedule is reserved for administrators.
 
 Each card recalls the **frequency**, the **target channel** and the **last run** (or *Never*).
 

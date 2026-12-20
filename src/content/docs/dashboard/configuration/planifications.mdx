@@ -28,6 +28,12 @@ Section **Réglages → Tâches planifiées** : [Ouvrir les planifications ↗](
 | **Sauvegarde complète du serveur** | Crée une [sauvegarde](/dashboard/configuration/sauvegardes/) automatiquement. Elle inclut membres, rôles, salons, emojis et stickers, mais **jamais les messages**. |
 | **Export des données (journaux et profils)** | Produit un export des journaux et des profils. |
 | **Message programmé** | Poste un message dans un salon, avec un embed facultatif. |
+| **Lancer un giveaway** | Démarre un giveaway à partir d’un **Modèle de giveaway** que vous avez créé dans [Giveaways](/dashboard/communaute/giveaways/). Le salon cible est facultatif : sans lui, le giveaway part dans le salon du modèle. |
+| **Fermer un salon** | Les membres ne peuvent plus écrire, réagir ni ouvrir de fil ; les rôles qui ont leurs propres droits sur le salon gardent la parole. |
+| **Rouvrir un salon** | Rend au salon ses permissions d’origine. Il ne rouvre qu’un salon fermé par une tâche planifiée : un salon fermé par la modération reste fermé. |
+| **Lancer un boost d’XP** | Démarre un [boost d’XP](/dashboard/xp/leveling/) à chaque exécution : un **Multiplicateur** (de 1,1 à 5) pendant une **Durée (heures)** (jusqu’à 31 jours). Il porte le nom de la tâche, s’ajoute aux multiplicateurs de rôle et ne se cumule pas avec un autre boost en cours. |
+
+Pour **Fermer un salon** et **Rouvrir un salon**, un champ **Message dans le salon (facultatif)** poste un mot juste après, et seulement si le salon a vraiment changé d’état (mentions désactivées). Pour un boost d’XP, le salon cible, facultatif, reçoit l’annonce du début et de la fin du boost. Associez une fermeture et une réouverture pour fermer un salon chaque nuit.
 
 #### Message programmé
 
@@ -61,6 +67,8 @@ L'expression cron suit le format Unix standard `minute heure jour mois jour-de-l
 ---
 
 ## Gérer les planifications
+
+Le bouton **Voir dans le Planning** ouvre le [Planning](/dashboard/staff/planning/) du staff. Créer, modifier ou supprimer une planification est réservé aux administrateurs.
 
 Chaque carte rappelle la **fréquence**, le **salon cible** et le **dernier lancement** (ou *Jamais*).
 

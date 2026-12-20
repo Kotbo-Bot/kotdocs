@@ -17,12 +17,16 @@ Kotbo a besoin de permissions élevées pour lire et recréer rôles, salons et 
 <div class="step-list">
   <div class="step-item"><div><h3>Cliquez sur Nouvelle sauvegarde</h3><p>Le formulaire s'ouvre.</p></div></div>
   <div class="step-item"><div><h3>Nommez-la</h3><p>Laissez le champ vide pour le nom par défaut, daté. Une <strong>description</strong> optionnelle aide à s'y retrouver plus tard.</p></div></div>
-  <div class="step-item"><div><h3>Choisissez les éléments à inclure</h3><p><strong>Rôles</strong>, <strong>Salons</strong>, <strong>Membres</strong>, <strong>Emojis</strong>, <strong>Stickers</strong> et <strong>Messages</strong>.</p></div></div>
+  <div class="step-item"><div><h3>Choisissez les éléments à inclure</h3><p><strong>Rôles</strong>, <strong>Salons</strong>, <strong>Membres</strong>, <strong>Emojis</strong>, <strong>Stickers</strong>, <strong>Messages</strong> et <strong>Configuration Kotbo (modules, staff, formulaires…)</strong>, cochée par défaut.</p></div></div>
   <div class="step-item"><div><h3>Lancez la création</h3><p>Kotbo affiche sa progression : initialisation, connexion à Discord, extraction des rôles et salons, traitement des permissions et emojis, écriture en base.</p></div></div>
 </div>
 
 :::caution[Les messages sont exclus par défaut]
-L'option **Messages** est désactivée par défaut : elle alourdit considérablement la sauvegarde. Ne l'activez que si vous savez pourquoi.
+L’option **Messages** (*désactivé par défaut*) alourdit considérablement la sauvegarde. Quand vous la cochez, **Durée des messages sauvegardés** choisit le nombre de jours à inclure. Ne l’activez que si vous savez pourquoi.
+:::
+
+:::note[Salons masqués à Kotbo]
+Si des salons sont masqués à Kotbo, ils ne sont pas sauvegardés et un avertissement donne leur nombre. Donnez-lui accès à ces salons, puis relancez la sauvegarde.
 :::
 
 Chaque sauvegarde de la liste affiche son auteur, sa date, et le décompte de ce qu'elle contient : rôles, salons, membres, emojis et stickers avec leur taille.
