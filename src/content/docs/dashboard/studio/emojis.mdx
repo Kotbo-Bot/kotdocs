@@ -1,0 +1,68 @@
+---
+title: Studio d'emojis
+description: Fabriquez un badge, un mot, une icône de rôle ou un GIF à partir d'emojis, et gérez les emojis de votre serveur.
+---
+
+<p class="doc-lead">Le <strong>Studio d'emojis</strong> découpe un badge ou un mot en une rangée d'emojis à coller d'un bloc dans un profil ou un message (Discord n'a pas d'emoji plus large que carré). Il pose aussi une icône sur un rôle.</p>
+
+:::note[Où le trouver]
+Groupe **Studio → Studio d'emojis** : [Ouvrir le Studio ↗](https://dash.kotbo.fr/studio). Réservé aux administrateurs. Le bot a besoin de **Gérer les expressions** pour créer ou supprimer des emojis.
+:::
+
+En haut de la page, un sélecteur choisit l'outil : **Badge**, **Texte**, **Icône de rôle**, **GIF**, **Emojis Discord** et **Bibliothèque**. Le compteur **Emplacements d'emojis** (par exemple 12 / 50) reste visible : c'est lui qui borne ce que vous pouvez créer.
+
+---
+
+## Badge
+
+Trois étapes :
+
+1. **1 · Texte** : le **Texte du badge** (24 caractères au plus) et le **Préfixe des emojis**. Les emojis s'appellent préfixe_0, préfixe_1… **Appliquer ce style** (titre **Tag de serveur**) règle le badge comme un tag de serveur : quatre lettres au plus et une icône.
+2. **2 · Forme** : couleurs de fond et de texte, **Police**, contour, dégradé, bordure, ombre, **Hauteur** et **Extrémités** (**Arrondies**, **Flèches des deux côtés**, **Flèche à droite**, **Encoches**, **Dentelées**, **Ticket**).
+3. **3 · Icône** : **Afficher une icône** puis sa **Position de l'icône** (à gauche, à droite ou des deux côtés).
+
+Le badge peut compter 12 emojis au plus.
+
+## Texte
+
+Écrit un mot, une lettre par emoji (12 lettres au plus). Réglez la couleur du texte, la **Graisse**, **Majuscules**, **Italique**, l'espacement et la taille des lettres, le contour, et sous **Fond et ombre** un fond uni derrière chaque lettre, avec ombre portée.
+
+## Créer et utiliser
+
+**Créer N emoji(s) sur le serveur** envoie les emojis un par un. S'il n'y a pas assez d'emplacements libres, Kotbo le signale et ne crée rien. Si la création échoue en route, les emojis déjà créés restent sur le serveur. Un emoji ne doit pas dépasser 256 Ko : simplifiez le dessin (moins de dégradés, d'ombres ou d'images) si l'image est refusée.
+
+Ensuite, **Copier le bloc** colle la rangée d'emojis d'un coup. **Télécharger en .zip** et **Télécharger l'image** donnent les fichiers. Les emojis créés apparaissent dans les sélecteurs d'emojis du dashboard (boutons, réactions, messages) et sur Discord.
+
+---
+
+## Icône de rôle
+
+Dessinez une icône en calques, puis **Poser sur ce rôle** après avoir choisi le **Rôle**.
+
+1. **1 · Icônes** : cherchez dans le catalogue par catégorie (Populaires, Jeux, Discord, Nature…). **Ajouter plusieurs icônes d'un coup** permet d'en empiler plusieurs.
+2. **2 · Forme** : un fond (cercle, carré arrondi, hexagone, étoile, fleur, sceau, bouclier, bannière, triangle…), sa taille et sa couleur.
+3. **3 · Calques** : ajoutez une icône, du texte ou une image importée. Glissez, tirez un coin et tournez la poignée (Maj : par 15°). Chaque calque a couleur, taille, position, rotation, opacité, trait, remplissage, **Miroir horizontal** et **Ombre portée**.
+
+**Créer aussi comme emoji** envoie le dessin sur le serveur comme emoji, sous le **Nom de l'emoji** choisi.
+
+:::caution[Serveur boosté niveau 2]
+Discord ne permet les icônes de rôle que sur les serveurs boostés niveau 2. Le bot a besoin de **Gérer les rôles** et son rôle doit être au-dessus du rôle visé.
+:::
+
+## GIF
+
+Un GIF animé à partir d'un texte : **Texte**, **Préfixe des emojis**, couleur du texte et du fond, **Vitesse**. **Télécharger le GIF** l'enregistre, ou créez-le directement comme emoji animé.
+
+## Emojis Discord
+
+Tout le catalogue des emojis Discord et ceux de votre serveur. Un clic copie l'emoji, prêt à coller.
+
+## Bibliothèque
+
+Les emojis du serveur, avec les **Rangées d'emojis** recomposées (badges et mots créés ici) et les **Autres emojis**. Vous pouvez copier un emoji, utiliser un emoji comme icône de rôle ou **Supprimer la rangée**.
+
+:::danger[Suppression]
+Supprimer une rangée retire ses emojis du serveur : les messages qui les utilisent n'afficheront plus qu'un texte.
+:::
+
+Depuis un sélecteur d'emojis du dashboard, **Fabriquer un badge ou un mot dans le Studio** mène directement ici.
