@@ -29,14 +29,16 @@ The history, the sanction reports, the progressive scales and the archiving are 
 * `/sanction to`: Applies a timeout, auto-renewed when the duration exceeds what Discord accepts.
 * `/sanction kick`: Kicks the member from the server.
 * `/sanction ban`: Bans permanently.
-* `/sanction tempban`: Bans for a given duration.
+* `/sanction tempban`: Bans for a given duration, up to **one year**.
 * `/sanction softban`: Bans then immediately unbans, which deletes the member's messages from the **last seven days**.
 * `/sanction tableau`: Applies the next step of a **progressive scale**, named in the command. The **bypass** option forces a specific tier.
 * `/sanction jail`: Quarantines the member: they stay on the server without seeing anything, and their roles are given back when it is lifted. Without **duree**, the quarantine is permanent. The role is set up in [Anti-raid → Quarantine](/en/dashboard/moderation/anti-raid/#quarantine-tab).
 * `/sanction unjail`: Lifts the quarantine and gives the roles back.
 * `/sanction list`: Lists a member's sanctions.
 
-Every sanction takes a **raison** (reason), and durations are written plainly: `30m`, `2h`, `3d`, `1 week`.
+Every sanction takes a **raison** (reason), and durations are written plainly: `30m`, `2h`, `3d`, `1 week`, `6 months`, `1 year` (a month is 30 days, a year 365). A timeout goes up to 27 days, a temporary ban up to one year.
+
+Bans, kicks, softbans and quarantines also accept the **delete-invites** option (and the matching box in the context menu) to delete the invites the member created. Messages and invites can also be cleaned up automatically after every sanction: see [Anti-raid → Quarantine](/en/dashboard/moderation/anti-raid/#cleanup-after-a-sanction).
 
 Discord hides `/sanction` from anyone without the **Timeout Members** permission, and `/clear` without **Manage Messages**. Finer restrictions - per role, per channel - are set in [Command access](/en/dashboard/configuration/commandes/).
 
@@ -48,7 +50,9 @@ Right-click **a member**, then **Apps → Sanction**, and the same dialog opens 
 
 ## Reading and annotating
 
-* `/casier voir`: Opens a member's full case file. The **id** option looks up somebody who already left the server.
+* `/casier voir`: Opens a member's full case file. The **id** option looks up somebody who already left the server, and **public** shows it in the channel. When a member has linked accounts, the sanction copied onto them fits on a single line.
+* `/casier sheet`: A member's compact sheet (sanctions, note, deleted messages), ephemeral unless **public** is ticked.
+* `/casier clear`: Erases a member's history, or the whole server's without the **member** option. Reserved for the server owner, with a button confirmation; the [trash](/en/dashboard/moderation/sanctions/#the-trash) keeps the infractions for 90 days.
 * `/note`: Writes or edits a member's moderation note, visible to the staff only. The **Moderator note** context menu does the same on a right-click.
 * `/rescan`: Runs a fresh scan of the server's members.
 * `/request-verification`: Asks a member to pass a security verification. They are timed out while it lasts. Context menu: **Request verification**.

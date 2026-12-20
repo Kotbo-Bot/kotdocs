@@ -1,0 +1,50 @@
+---
+title: Outils de modération
+description: "Les commandes d'appoint du staff sur Discord : /snipe, fiches de rôle, de salon et d'emoji, /nick, /reverify et /modrecap."
+---
+
+import DiscordCommand from '../../../../components/DiscordCommand.astro';
+
+<p class="doc-lead">Ces commandes complètent <strong>/sanction</strong> : retrouver un message qui vient de disparaître, comprendre un rôle ou un salon, renommer un membre ou le renvoyer au captcha.</p>
+
+---
+
+## Retrouver un message supprimé : /snipe
+
+<DiscordCommand command="/snipe type:Supprimés" />
+
+`/snipe` montre les derniers messages **supprimés** ou **modifiés** d'un salon (10 au plus). Les options sont **type** (*Supprimés* ou *Modifiés*) et **salon**. Elle demande la permission **Gérer les messages**.
+
+:::note[À activer, et de courte durée]
+La commande est désactivée par défaut. Sans activation, elle le dit et propose un bouton **d'activation** aux personnes qui peuvent gérer le serveur. Les messages ne sont gardés qu'en mémoire, **30 minutes**, 25 par salon : rien n'est écrit en base et un redémarrage du bot efface tout. Les membres qui ont refusé le suivi avec `/opt-out presence` ne sont jamais conservés.
+:::
+
+---
+
+## Les fiches : /role info, /channel info, /emojis info
+
+* `/role info role:@Rôle` : les permissions **dangereuses** du rôle, les salons concernés et les réglages Kotbo qui s'y rattachent. Demande **Gérer les rôles**.
+* `/channel info salon:#salon` : qui voit le salon, ses permissions et les modules Kotbo qui l'utilisent. Demande **Gérer les salons**.
+* `/emojis info emoji:...` : auteur, rôles autorisés et emplacements restants.
+
+Les boutons **Salon**, **Rôle** et **Emoji** des [journaux](/dashboard/moderation/logs/) ouvrent ces mêmes fiches.
+
+---
+
+## Renommer un membre : /nick
+
+`/nick membre:@Camille pseudo:Nouveau pseudo` change le pseudo d'un membre ; sans **pseudo**, il est réinitialisé. 32 caractères au plus, la hiérarchie des rôles est respectée et vous pouvez vous renommer vous-même. Demande **Gérer les pseudos**.
+
+---
+
+## Renvoyer un membre au captcha : /reverify
+
+`/reverify membre:@Camille` renvoie un membre au captcha d'entrée (aussi possible depuis le dashboard). Il perd ses rôles le temps de la vérification, sauf `@everyone`, les rôles gérés par Discord et le rôle non vérifié, et les retrouve à la réussite. Demande **Exclure des membres**.
+
+La commande est refusée sur un bot, sur vous-même, sur un membre placé au-dessus de vous ou en quarantaine, et si le captcha n'est pas entièrement configuré dans [Anti-raid](/dashboard/moderation/anti-raid/).
+
+---
+
+## Le récap de modération : /modrecap
+
+`/modrecap` affiche à la demande le récap de transparence du serveur. Le récap périodique et le journal public des sanctions se règlent dans [Anti-raid → Arnaques](/dashboard/moderation/anti-raid/#transparence-de-la-modération).

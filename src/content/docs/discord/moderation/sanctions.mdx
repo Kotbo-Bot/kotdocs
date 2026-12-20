@@ -25,14 +25,16 @@ L'historique, les rapports de sanction, les échelles progressives et l'archivag
 * `/sanction to` : Applique une exclusion temporaire, renouvelée automatiquement si la durée dépasse ce que Discord accepte.
 * `/sanction kick` : Exclut le membre du serveur.
 * `/sanction ban` : Bannit définitivement.
-* `/sanction tempban` : Bannit pour une durée donnée.
+* `/sanction tempban` : Bannit pour une durée donnée, jusqu'à **un an**.
 * `/sanction softban` : Bannit puis débannit aussitôt, ce qui supprime les messages du membre des **sept derniers jours**.
 * `/sanction tableau` : Applique le palier suivant d'une **échelle progressive**, en la nommant. L'option **bypass** force un palier précis.
 * `/sanction jail` : Met le membre en quarantaine : il reste sur le serveur sans rien y voir, et ses rôles lui sont rendus à la levée. Sans **duree**, la quarantaine est permanente. Le rôle se prépare dans [Anti-raid → Quarantaine](/dashboard/moderation/anti-raid/#onglet-quarantaine).
 * `/sanction unjail` : Lève la quarantaine et rend les rôles.
 * `/sanction list` : Liste les sanctions d'un membre.
 
-Chaque sanction accepte une **raison**, et les durées s'écrivent en clair : `30m`, `2h`, `3j`, `1 semaine`.
+Chaque sanction accepte une **raison**, et les durées s'écrivent en clair : `30m`, `2h`, `3j`, `1 semaine`, `6 mois`, `1 an` (un mois vaut 30 jours, une année 365). Une exclusion temporaire va jusqu'à 27 jours, un ban temporaire jusqu'à un an.
+
+Les bans, expulsions, softbans et quarantaines acceptent aussi l'option **supprimer-invitations** (et la case correspondante du menu contextuel) pour supprimer les invitations créées par le membre. Les messages et invitations peuvent aussi être nettoyés automatiquement après chaque sanction : voir [Anti-raid → Quarantaine](/dashboard/moderation/anti-raid/#nettoyage-après-sanction).
 
 Discord masque `/sanction` à qui n'a pas la permission **Exclure des membres**, et `/clear` à qui n'a pas **Gérer les messages**. Les restrictions plus fines - par rôle, par salon - se posent dans [Accès aux commandes](/dashboard/configuration/commandes/).
 
@@ -44,7 +46,9 @@ Un clic droit sur **un membre**, puis **Applications → Sanctionner**, ouvre la
 
 ## Consulter et annoter
 
-* `/casier voir` : Ouvre le dossier complet d'un membre. L'option **id** permet de consulter quelqu'un qui a déjà quitté le serveur.
+* `/casier voir` : Ouvre le dossier complet d'un membre. L'option **id** permet de consulter quelqu'un qui a déjà quitté le serveur, et **public** de le montrer dans le salon. Quand un membre a des comptes liés, la sanction recopiée sur eux tient sur une seule ligne.
+* `/casier fiche` : La fiche compacte d'un membre (sanctions, note, messages supprimés), éphémère sauf si **public** est coché.
+* `/casier vider` : Efface l'historique d'un membre, ou de tout le serveur sans option **membre**. Réservé au propriétaire du serveur, avec confirmation par bouton ; la [corbeille](/dashboard/moderation/sanctions/#la-corbeille) garde les infractions 90 jours.
 * `/note` : Écrit ou modifie la note de modération d'un membre, visible du seul staff. Le menu contextuel **Note Modérateur** fait la même chose sur un clic droit.
 * `/rescan` : Relance un scan des membres du serveur.
 * `/request-verification` : Demande une vérification de sécurité à un membre. Il est mis en exclusion temporaire le temps de la passer. Menu contextuel : **Demander vérification**.

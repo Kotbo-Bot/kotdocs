@@ -24,7 +24,7 @@ Vous devez être administrateur du serveur pour modifier ces réglages. Assurez-
 | --- | --- |
 | **Filtres de Kotbo** et **Filtres de Discord** | Les filtres de contenu ci-dessous, appliqués par Kotbo ou synchronisés avec l'AutoMod natif. |
 | **Bots et admins** | Ajout de bots, rôles des bots, retrait d'urgence des droits admin et Admin Permission Lock. |
-| **Anti-spam** | Le rythme d'envoi. |
+| **Anti-spam** | Le rythme d'envoi et le moteur comportemental. Voir [plus bas](#onglet-anti-spam). |
 | **Serveurs & fichiers** | Publicité pour d'autres serveurs et extensions de fichiers. Voir [plus bas](#onglet-serveurs--fichiers). |
 | **Emojis** | Emojis et stickers interdits. Voir [plus bas](#onglet-emojis). |
 | **Exceptions** | Rôles et salons ignorés par tous les filtres. |
@@ -58,7 +58,11 @@ Limite le rythme d'envoi d'un membre.
 
 ### 2. Liens et invitations
 Un seul filtre couvre les liens externes **et** les invitations vers d'autres serveurs Discord.
-* **Sites autorisés (un par ligne)** : tout domaine absent de cette liste déclenche la sanction.
+* **Sévérité** : trois niveaux.
+  * *Invitations* : seules les invitations vers d'autres serveurs Discord sont bloquées, les autres liens passent.
+  * *Liens externes* : les liens externes sont bloqués, sauf les liens de salons, d'évènements et de pièces jointes Discord, les GIF (Tenor, Giphy, Klipy) et les sites autorisés.
+  * *Tous les liens* : tout est bloqué, Discord et GIF compris, sauf les sites autorisés.
+* **Sites autorisés (un par ligne)** : ces domaines passent quelle que soit la sévérité.
 
 ### 3. Majuscules
 * **Part de majuscules (%)** : la proportion de majuscules à partir de laquelle le message est sanctionné.
@@ -89,6 +93,11 @@ Votre propre liste noire.
 Les listes de mots ne sont pas maintenues par Kotbo : le filtre utilise les **listes prédéfinies par Discord** pour repérer insultes, contenus sexuels et termes haineux.
 :::
 
+### Symboles haineux
+Bloque une liste prédéfinie de symboles Unicode (croix gammées, runes SS…) que les listes de mots ne voient pas ; les variantes proches sont reconnues.
+* **Action** : *Supprimer et avertir le membre*, *Supprimer sans prévenir* ou *Bloquer et exclure temporairement*.
+* **Symboles filtrés** : décochez un symbole pour l'autoriser sur votre serveur. Ceux qui ont aussi un sens religieux ou culturel sont signalés **Aussi un symbole religieux ou culturel**.
+
 ### 10. Ajout de bots
 Empêche tout membre autre que le propriétaire du serveur d'ajouter des bots. Un bot ajouté par quelqu'un d'autre est automatiquement expulsé ou banni.
 * **Personnes autorisées à ajouter des bots** : la liste des exceptions.
@@ -118,6 +127,45 @@ Seul le propriétaire du serveur peut activer, désactiver ou configurer Admin P
 :::warning[Position du rôle]
 Placez le rôle du bot **au-dessus** des rôles ADMINISTRATOR, sans quoi les annulations automatiques ne pourront pas s'appliquer.
 :::
+
+---
+
+## Onglet Anti-spam
+
+Le **Anti-spam comportemental** repère les comptes qui agissent comme des robots : messages répétés, liens postés partout, rythme anormal. Il complète les filtres ci-dessus, qui ne comptent que les messages d'un même membre. Chaque message reçoit un score ; la sanction dépend du score. Le panneau est un menu d'écrans, un par type de spam, et chaque détection s'active séparément (**Activer cette détection**).
+
+| Écran | Ce qu'il règle |
+| --- | --- |
+| **Activation et observation** | **Moteur anti-spam**, **Mode observation**, **Atténuation par la confiance** (l'ancienneté, l'activité et les rôles réduisent le score du contenu, jamais celui des signaux d'automatisation) et **Salon d'alerte**. |
+| **Messages en rafale** | **Cadence de publication** : un débit impossible à taper à la main, ou des intervalles trop réguliers. La **Règle simple** « N messages en T secondes » reste dans les filtres du bot et sanctionne indépendamment du score. |
+| **Doublons** | **Répétitions et quasi-doublons**, avec la **Similarité des doublons** (de 0,5 à 1) et la **Fenêtre d'observation**. Les variantes qui cassent la comparaison (caractères invisibles, homoglyphes) sont ramenées au même texte. |
+| **Multi-salons** | **Diffusion multi-salons** : le même message dans plusieurs salons en quelques secondes (**Salons pour la diffusion**, 3 par défaut). |
+| **Saisie automatisée** | **Absence d'indicateur de frappe** et **Copier-coller** (un gros message sans le temps de frappe nécessaire). |
+| **Contenu suspect** | **Analyse du contenu** : mentions en masse, tentative de @everyone sans permission, obfuscation unicode, invitations Discord, lien dans les premiers messages ou venant d'une arrivée récente. |
+| **Paliers d'action** | Le score (0 à 100) à partir duquel Kotbo journalise, supprime, exclut ou bannit : **Journalisation** (30), **Suppression** (55), **Exclusion temporaire** (75), **Bannissement** (95 ; mettez 101 pour ne jamais bannir automatiquement). Les barres montrent la répartition réelle des scores sur 14 jours et une projection des effets. |
+| **Durée par défaut** | La durée de l'exclusion temporaire (60 minutes par défaut, 28 jours au plus). |
+| **Message public** | Publie un message dans le salon quand le moteur sanctionne un membre. Variables : `{user}`, `{sanction}`, `{raison}`, `{duree}`. Laissé vide, Kotbo utilise son texte par défaut. Jamais publié en mode observation. |
+| **Ignorer** | **Rôles exemptés** et **Salons exemptés** (une catégorie couvre tous ses salons). |
+| **Détections à trancher** | Les détections récentes, à marquer **Vrai positif** ou **Faux positif** pour recalibrer les poids du moteur. Il faut des décisions des deux sortes pour que le recalibrage tourne. |
+
+:::tip[Gardez le mode observation quelques semaines]
+Le **Mode observation** est actif par défaut : le moteur calcule et journalise, sans rien supprimer ni sanctionner. Laissez-le tourner deux à trois semaines, tranchez des détections, calez les paliers sur la répartition observée, puis désactivez-le.
+:::
+
+Toute personne qui a la permission *Gérer les messages* est exemptée d'office, sans avoir à être listée.
+
+---
+
+## Sanction de Kotbo et AutoMod Discord
+
+Quand l'AutoMod natif de Discord a déjà agi sur un message, les filtres de Kotbo ne font pas doublon :
+
+* un message déjà bloqué par Discord n'est pas supprimé une seconde fois, et ne donne pas de second journal ;
+* un filtre de Kotbo ne sanctionne que si sa sanction est **plus lourde** que celle de Discord (de la plus légère à la plus lourde : suppression, avertissement, exclusion temporaire, expulsion, softban, quarantaine, bannissement).
+
+L'onglet **Filtres de Discord** ajoute **Warn automatique sur les règles Discord du serveur** : chaque déclenchement d'une règle AutoMod que Kotbo n'a pas créée ajoute un warn, compté dans l'escalade des sanctions, avec le passage bloqué dans la raison.
+
+Chaque déclenchement de l'AutoMod Discord est consigné dans l'onglet **AutoMod Discord** de [Sanctions](/dashboard/moderation/sanctions/), de [Comptes suspects](/dashboard/moderation/double-comptes/) et de [Journaux](/dashboard/moderation/logs/) : période (7, 30 ou 90 jours), règles déclenchées (*Règle Kotbo* ou *Règle du serveur*), membres les plus touchés et derniers déclenchements avec le passage détecté.
 
 ---
 

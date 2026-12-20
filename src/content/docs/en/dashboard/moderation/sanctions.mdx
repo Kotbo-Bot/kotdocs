@@ -64,15 +64,27 @@ Tick one or more infractions - or use **Select all** - to act in one go. The bar
 | **Unarchive** | They count again towards the warn score and automatic escalation. |
 | **Lock** | The member will never be able to appeal these infractions again, even after the waiting period. *Locked* badge. |
 | **Unlock** | The member will be able to request a review again. |
-| **Delete** | The infractions disappear from the database and cannot be restored. |
+| **Delete** | The infractions leave the record. An administrator can restore them from the [trash](#the-trash) for 90 days. |
 
 :::caution[Archive rather than delete]
-Deletion is permanent. Prefer archiving to take an infraction out of the active record while keeping a trace.
+After 90 days, a deleted infraction is lost for good. Prefer archiving to take an infraction out of the active record while keeping a trace.
 :::
+
+### Group sanctions
+
+When the sanctioned member has linked accounts, the sanction is copied onto them (see [Suspicious accounts](/en/dashboard/moderation/double-comptes/#sanctions-copied-to-linked-accounts)). In the list, the whole set fits on a single line, with the **Group sanction** badge and the number of **linked accounts**. Lifting, archiving or deleting the original sanction acts on the whole group.
 
 ### Deleting an infraction
 
-Reserved for administrators, deletion is irreversible and requires typing the word **DELETE** to be confirmed.
+Reserved for administrators, deletion requires typing the word **DELETE** to be confirmed.
+
+### The trash
+
+Under the list, the **Deleted infractions** block (visible to administrators) keeps every deleted infraction for 90 days. **Show details** displays its content (reason, moderator, duration, creation date, attached reports and evidence files), then **Restore** puts it back in the record with its reports and evidence.
+
+:::note[Nothing is re-applied on Discord]
+Restoring an infraction does not re-ban or re-timeout anyone: it only reappears in the record.
+:::
 
 ---
 
@@ -80,6 +92,7 @@ Reserved for administrators, deletion is irreversible and requires typing the wo
 
 * **Moderator role**: the role required to use the moderation commands.
 * **Sanction propagation**: automatically applies sanctions on linked servers.
+* **Sanction alerts channel**: every sanction is posted there, so the staff sees it happen instead of finding it later in the record.
 * **Sanction reports**: requires a detailed report for every sanction.
 * **Ignore sanctions on bots**: sanctioning a bot produces neither a report nor a reminder - there is no victim to document and nobody to answer to. The sanction is still recorded in the member's file. Off by default.
 * **DM the appeal link on a permanent ban**: sends the banned member the link to the appeal form. This setting is the same one as on the [Ban appeals](/en/dashboard/moderation/appels-ban/) page.
@@ -89,15 +102,23 @@ Reserved for administrators, deletion is irreversible and requires typing the wo
 A scale automatically escalates the sanction on each repeat of the same infraction.
 
 1. Under **My scales**, create a scale named after the infraction (`Spam`, `Ads`, `Insults`…). Click its name to rename it.
-2. Add **tiers**. For each tier, choose the action: **Warn**, **Temporary ban**, **Kick** or **Permanent ban**, together with a duration and a **custom reason** if the default reason does not fit.
-3. Use **Insert a new tier** to slot in a step, and the delete icon to remove one.
-4. A scale can be **exported** to be shared or archived.
+2. Add **tiers**. For each tier, choose the action: **Warn**, **Timeout**, **Kick**, **Temporary ban**, **Permanent ban** or **Softban**, together with a duration (in min, h or d) and a **custom reason** if the default reason does not fit. A timeout goes up to 27 days, a temporary ban up to one year.
+3. **Times in a row** applies the same tier several times before moving to the next one, for example 8 reminders before a timeout.
+4. For a warning, **Warning severity** sets its weight in the score: **Reminder**, **Light**, **Normal** or **Serious**. A **Reminder** is written to the record but counts towards no threshold.
+5. Use **Insert a new tier** to slot in a step, and the delete icon to remove one.
+6. The **In short** block reads the scale back in sentences ("Sanctions 1 to 8: Reminder", "After that: … every time").
+7. A scale can be **exported** (image, Excel, CSV or JSON) to be shared or archived.
 
 On a repeat offence, Kotbo applies the next tier and records the scale name and the tier reached in the reason.
+
+:::tip[Cleanup after a sanction]
+To also delete a sanctioned member's recent messages and invites, see **Cleanup after a sanction** in [Anti-raid → Quarantine](/en/dashboard/moderation/anti-raid/#cleanup-after-a-sanction).
+:::
 
 ---
 
 ## The other tabs of the Sanctions section
 
 * **Ban appeals**: handling appeals, documented on the [Ban appeals](/en/dashboard/moderation/appels-ban/) page.
+* **Discord AutoMod**: the triggers of Discord's native AutoMod (Kotbo rules and the server's own rules), over 7, 30 or 90 days. See [Filters](/en/dashboard/moderation/automod/#kotbo-sanction-vs-discord-automod).
 * **Permission approval**: the Admin Lock queue, visible only when that lock is enabled in [Filters (Auto moderation)](/en/dashboard/moderation/automod/).

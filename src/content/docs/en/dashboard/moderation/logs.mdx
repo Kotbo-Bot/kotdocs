@@ -43,41 +43,49 @@ Under **Audit configuration**, you can enable before/after state capture, choose
 This tab only appears for members allowed to manage server settings. Moderators see only **Journal** and **Server changes**.
 :::
 
-### Logging
-
-* **Enable global audit**: the main logging switch.
-* **Activity tracking**: records the actions performed.
-* **Channel notifs**: publishes alerts in the log channel.
-* **DM notifications**: sends alerts to staff by direct message.
-
 ### Default channel
 
-Set the **general log channel**, used for every event that has no specific channel of its own.
+Set the **Default channel**: Kotbo posts everything that has no channel of its own there.
 
-### Excluded channels
+### Ignored channels
 
-The **Excluded channels** field takes channels out of logging: no message event (deletion, edit, purge) and no voice event (join, leave, move) coming from those channels will be logged, message content recording included. Threads follow their parent channel's exclusion.
+The **Ignored channels** field takes channels out of logging: no message event (deletion, edit, purge) and no voice event (join, leave, move) coming from those channels will be logged, message content recording included. Threads follow their parent channel's exclusion.
 
 :::note[Collection carries on]
 It is the logging that stops, not the collection: the statistics and the members' records are unchanged.
 :::
 
-### Per-event configuration
+### Display and memory
 
-You can enable each event separately and give it its own **Destination channel**. Events are grouped by category:
+* **Log format**: how each log is shown in Discord. **Standard** (fields in columns), **Framed** (fields in quoted blocks, easier to read on a phone) or **Compact** (a single line of text).
+* **Copy deleted attachments**: when a message is deleted, its files are re-uploaded under the log (4 files and 10 MB at most).
+* **Message memory**: how long Kotbo keeps message content so it can show it when messages are deleted or edited (1, 2, 6, 12 or 24 h; 2 h by default). Long deleted or edited texts are attached as a `.txt` file.
 
-| Category | Events |
-| --- | --- |
-| **Messages** | Message deleted, Message edited, Bulk deletion |
-| **Members** | Member joined, Member left, Roles updated, Member timeout, **Server tag** (tag added, changed or removed on the profile) |
-| **Moderation** | Kick, Ban, Unban, Timeout (Audit) |
-| **Voice** | Voice connect, Voice disconnect and Channel switch (with the moderator who disconnected or moved the member, when known), **Server mute / deafen**, **Voice panel** (every action taken from a temporary voice channel panel: who, what, on which channel) |
-| **Channels & Roles** | Channels (create, update, delete), Roles (create, update, delete) |
+### One channel per family
 
-Each category has a **Manage this category's alerts** shortcut to turn the whole group on or off at once.
+Under **One channel per family**, pick a channel for each family of logs: **Messages**, **Members**, **Moderation**, **Voice**, **Channels**, **Roles**, **Server**, **Emojis & reactions**, **AutoMod & filters**, **Security** and **Alt accounts & verification**. Left empty, the family uses the default channel.
+
+### Per-event settings
+
+Each log type can be posted or turned off **individually** and can have its own channel. The counter shows how many types are posted out of the total and how many have their own channel.
+
+* The search (**Search a log type**) and the **Show** filter (*All*, *Posted*, *Off*, *Own channel*) find a type in one move.
+* Each family has **Post all** and **Turn all off** shortcuts.
+* **Test** sends a test message to the channel planned for that type. Save first: the test uses the saved setting.
+* A type marked **Action buttons** carries buttons staff have to click: turning it off leaves those requests pending without anyone seeing them.
+* A type marked **Posted by Discord** (the native AutoMod alerts) is posted by Discord itself; the setting is applied to the AutoMod rules as soon as you save.
+* If a module has its own channel, it takes priority over the choice made here. With neither a default channel nor a channel for the type, nothing is posted.
+
+The log types notably cover messages (deleted, edited, bulk deletion), members (join, leave, roles, nickname, avatar, boost, **server tag**), moderation (kick, ban, unban, timeout), voice (connect, disconnect, move, server mute and deafen, voice panel), channels and roles, emojis and reactions, and Kotbo Vision blocks. The **Channel**, **Role** and **Emoji** buttons on creation or edit logs open the `/channel info`, `/role info` and `/emojis info` cards (see [Moderation tools](/en/discord/moderation/outils/)).
 
 :::tip[Split your journals]
 Send moderation events to a staff-only channel and keep the default channel for the rest. Your moderators will find sanctions much faster without the noise of voice connections.
 :::
 
-Remember to save: Kotbo confirms with an *Event configurations saved successfully* message.
+Remember to save: Kotbo confirms with the message *Event settings saved.*
+
+---
+
+## Discord AutoMod tab
+
+The triggers of Discord's native AutoMod, over 7, 30 or 90 days. See [Filters](/en/dashboard/moderation/automod/#kotbo-sanction-vs-discord-automod).

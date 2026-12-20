@@ -25,6 +25,32 @@ The **Channels to ignore** field, in the *Configuration* tab, takes channels out
 
 ---
 
+## Alerts and restoring
+
+The page has four tabs: **Sensitivity**, **Overview**, **Alerts** and **Configuration**.
+
+### Alerts tab
+
+Without **Monitor enabled**, the tab offers **Enable monitor**. Once on, Kotbo analyzes the channels every night and drops recommendations there: **Split suggested**, **Archive suggested** or **Merge suggested**, marked *automatic* when the chosen mode acts without waiting. Under **Pending alerts**, each card offers:
+
+* **Apply**: Kotbo performs the action (archives or splits the channel) instead of only marking the alert. If the action fails, the alert goes back to pending.
+* **Dismiss**: the alert is filed without changing anything.
+
+Alerts move to the *Pending*, *Applied*, *Dismissed* or *Expired* state.
+
+### Restoring an archived channel
+
+When Kotbo archives a channel, it remembers its category, its position and its permissions. The **Channels archived by Kotbo** block lists these channels with a **Restore** button: the channel goes back to its category (outside any category if it no longer exists), to its place and with its previous permissions, without the roles deleted in the meantime. A restored channel is not suggested for archiving again for one analysis period.
+
+### Monitor Configuration tab
+
+* **Monitor enabled**, **Analysis period (days)**, **Overload mode (split)** and **Inactivity mode (archive)**.
+* The thresholds: **Messages/hour (average)** and **Unique users (average)** for overload, **Messages/day (max for underused)** and **Unique users (max)** for underuse, **Messages/week (max for dead)** for inactivity.
+* **Weekly report enabled** and **Report day**: the recap is only sent when enabled, on the chosen day and in the server's time zone.
+* **Channels to ignore**, described above.
+
+---
+
 ## A channel's detailed record
 
 Clicking a channel opens the detailed view, over **7**, **30** or **90 days**.

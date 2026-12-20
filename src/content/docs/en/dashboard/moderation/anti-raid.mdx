@@ -141,10 +141,14 @@ This captcha filters automated accounts at the door. It is separate from the ide
 * **Captcha**: arrivals must solve a code before they can access the server.
 * **Mode**:
   * *Image*: the code is displayed.
+  * *Keypad*: the code from the image is typed on a keypad of 12 buttons, reshuffled at every attempt, right inside Discord.
   * *Voice*: the code is read out in a voice channel. Far harder to automate, but delivery is serial: past the configured queue size, the next arrivals fall back to the image.
 * **Verification channel**, **"Unverified" role** (applied on arrival, removed after success), **"Verified" role** (granted after success), **Captcha log channel**.
 * In voice mode: **Voice channel**, **Spoken language** (French or English), **Queue limit** (past which it falls back to the image).
-* **Timeout (minutes)**, **Attempts**, and **On failure**: *Kick* or *Ban*.
+* **Timeout (minutes)**, **Attempts**, and **On failure**: *Kick* or *Ban*. The time limit can go up to 24 hours.
+* **Remind unverified members**: pick days of the week; on those days at 6 pm (server time), Kotbo mentions the "unverified" role in the captcha channel, then deletes the message. At most one reminder a day.
+
+To send a member who is already in back to the captcha, use `/reverify` (see [Moderation tools](/en/discord/moderation/outils/#send-a-member-back-to-the-captcha-reverify)): they lose their roles while verifying and get them back once they pass.
 
 ---
 
@@ -170,6 +174,15 @@ Rewards members who display the server tag on their profile. The role is granted
 * **Reports**: members can report a message or a member to a staff channel.
 * **Anonymous reports**: hides the reporter in the staff embed. It reduces fear of retaliation, at the cost of being able to trace report abuse.
 * **Reports channel** and **Delay between two reports (s)**, to limit abuse.
+
+### Moderation transparency
+
+A regular recap of moderation activity and a public sanctions log, with no evidence or private data.
+
+* **Periodic recap**: **Every week** or **Every month**, with the **Recap channel**, the day and the **Hour** (server time). `/modrecap` shows the latest recap on demand.
+* **Public sanctions log**: every sanction is posted in the **Public log channel**. Set the **Types posted** and **Sources posted** (none = all).
+* **Show the reason** and **Show the moderator**: manual sanctions only, the reason without links or mentions.
+* **Create a read-only channel** creates the channel for you.
 
 ---
 
@@ -210,6 +223,7 @@ Quarantine (Jail) keeps the member on the server, but they can no longer see any
 * **Create the Jail role**: Kotbo creates the role, hides it from every channel (including channels created later) and opens a `#quarantaine` channel where the staff talks with the members concerned. **Repair the role** puts the denial back wherever it is missing.
 * **Quarantine channel**: the only channel visible in quarantine. Optional.
 * **Remove the member's roles**: without it, a role that opens a channel would cancel the quarantine. Roles are given back when it is lifted.
+* **Padlock in the nickname**: adds 🔒 in front of a quarantined member's nickname and removes it on release. The nickname is shortened to fit Discord's 32 characters.
 * **Sync Discord AutoMod quarantine**: when Discord's native AutoMod quarantines a profile (blocked username, bio or server tag), Kotbo applies the Jail quarantine too and lifts it as soon as the member fixes their profile.
 
 **Quarantined members** lists the people concerned, the origin (manual, another server's tag, account too new, Discord quarantine) and the automatic release date. A permanent quarantine is lifted with `/sanction unjail`.
@@ -219,6 +233,16 @@ Quarantine (Jail) keeps the member on the server, but they can no longer see any
 />
 
 Without **duree**, the quarantine is permanent. `/protection jail setup` creates or repairs the role from Discord; its **salon** option also creates the `#quarantaine` channel.
+
+### Cleanup after a sanction
+
+The **Cleanup after a sanction** block removes the traces of a sanctioned member. It also applies to bans and kicks done straight from Discord.
+
+* **Sanctions concerned**: tick among *Ban*, *Temporary ban*, *Softban*, *Kick*, *Quarantine (Jail)* and *Timeout*. Nothing ticked, nothing is cleaned up.
+* **Delete messages from the last 24 h**: Kotbo scans the last 100 messages of every channel it can moderate.
+* **Delete the invites the member created**: they stay counted in the statistics, marked as deleted.
+
+The `/sanction` commands also have a **delete-invites** option to decide case by case.
 
 ---
 
@@ -231,6 +255,11 @@ Controls who opens the server, and how.
 * **Staff validation**: every invite is deleted and only recreated after approval.
 * **Creation threshold** and **Window (seconds)**: past N creations in the window, an alert is sent to the **Alert channel**.
 * **Exempt roles**: click the roles that escape these rules.
+* **Automatic limit**: Discord caps a server at 1,000 invites. Pick a limit (999, 990 or 950): above it, Kotbo deletes the oldest and least used invites, never the one just created. *Off* by default.
+
+### Create an advanced invite
+
+The **Create an advanced invite** block sets the **Expiry**, the **Number of uses** (0 = unlimited), the **Channel**, a **Temporary member** (kicked when leaving voice if they have no role) and the **Roles given on arrival**. Roles with sensitive permissions (administrator, management, moderation) are refused. With a list of **Allowed accounts** (IDs, one per line), other accounts are kicked as soon as they arrive. **Create the invite** shows the link. The same exists on Discord with `/invites create`.
 
 ---
 

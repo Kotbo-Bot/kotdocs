@@ -28,13 +28,17 @@ Kotbo n'expulse pas au hasard. Lorsqu'un membre rejoint votre serveur Discord, l
 
 ## Naviguer dans les onglets de sécurité
 
-La page regroupe cinq onglets pour gérer la sécurité de votre serveur :
+La page regroupe cinq onglets pour gérer la sécurité de votre serveur, plus l'onglet **AutoMod Discord** décrit dans [Filtres](/dashboard/moderation/automod/#sanction-de-kotbo-et-automod-discord) :
 
-### 1. Liaisons
+### 1. Comptes liés
 Affiche la liste des comptes officiellement répertoriés comme liés. C'est ici que vous suivez les "alts" déclarés de vos membres ou de votre équipe.
 * Filtrez la liste par statut : **Tous**, **En attente** (Pending), **Validé** (Validated) ou **Rejeté** (Rejected).
 * Si un membre possède une double identité légitime (ex : compte de démonstration pour un développeur), vous pouvez valider sa liaison ici pour éviter qu'il ne déclenche les alertes.
 * Vous pouvez supprimer une liaison à tout moment pour séparer à nouveau les comptes.
+
+#### Groupes et compte principal
+
+Sous la liste, les **groupes de comptes liés** apparaissent, les plus gros d'abord (*Groupe de N comptes*). Le **Compte principal** est celui que le staff a choisi avec **Définir comme principal** ; à défaut, c'est le compte Discord le plus ancien du groupe. Le compte principal sert aussi à l'option *Un seul compte par personne* ci-dessous.
 
 ### 2. Détections
 C’est le panneau de contrôle de surveillance active.
@@ -59,7 +63,7 @@ Le bloc **Liens sur d'autres serveurs** du dossier membre détaille ces suggesti
 
 La liste se filtre et se trie : recherche par pseudo, ID ou alt, **Présence sur le serveur**, **Niveau de risque**, **Type de signal** et **Avec alt présumé** ; tri par **Score**, **Âge du compte à l'arrivée**, **Date d'arrivée**, **Dernière activité**, **Nombre de messages** ou nom. Le serveur renvoie au plus 200 suspects.
 
-### 3. Réseau visuel
+### 3. Carte des liens
 
 Un graphe des comptes liés. Faites glisser les nœuds pour réorganiser la vue, et survolez un lien pour afficher les motifs de suspicion qui rapprochent deux comptes.
 
@@ -69,6 +73,11 @@ Cet onglet présente le parcours utilisateur imposé aux membres bloqués ou sus
 :::note[L'interrupteur pilote le module]
 **Vérification de sécurité** - *Vérifie l'identité via Discord OAuth* - commande le module du même nom dans le [catalogue](/dashboard/configuration/modules/) : l'enregistrer allumé active le module, l'enregistrer éteint le coupe. Les réglages de l'onglet n'apparaissent que lorsqu'il est allumé.
 :::
+
+Deux réglages **Niveau de vérification** (l'un pour les commandes et le bouton du message, l'autre pour l'arrivée) fixent ce que le membre doit accorder :
+
+* **Lien + captcha (sans connexion Discord)** : le lien reçu identifie déjà le membre, il lui suffit de valider un captcha (Cloudflare Turnstile) pour prouver qu'il est humain. C'est le niveau le moins intrusif.
+* **Bas**, **Moyen** et **Haut** : connexion via Discord, en partageant d'abord l'identité, puis l'e-mail, puis les connexions et les serveurs.
 
 La vérification ne se déclenche pas seulement sur le score d'arrivée : elle peut aussi être déclenchée par les avertissements accumulés.
 
@@ -95,6 +104,21 @@ Ajustez la sensibilité du bot et les sanctions automatiques.
 * **Expiration automatique des warns (jours)** : au-delà de ce délai, un warn est archivé automatiquement. Il quitte le casier actif sans être effacé. Vide ou `0` signifie *jamais*.
 * **Compter les sanctions archivées** : par défaut, une sanction archivée ne pèse plus dans le score de warns ni dans l'escalade. Cochez pour qu'elle continue de compter - l'archivage devient alors purement visuel.
 * Cliquez sur **Enregistrer** dans la barre inférieure verte après chaque modification.
+
+#### Sanctions recopiées sur les comptes liés
+
+Quand vous sanctionnez un compte, ses comptes liés reçoivent la même sanction, et lever la sanction d'un compte la lève pour tout le groupe. Le bloc **Sanctions recopiées sur les comptes liés** choisit les types recopiés : **Bannissement**, **Expulsion**, **Exclusion temporaire**, **Jail**, **Softban** et **Avertissement** (tous cochés par défaut ; un ban temporaire suit le bannissement). Le bloc **Comportement du groupe** ajoute :
+
+* **Mode Piège** : un compte lié qui rejoint le serveur ou écrit pendant une sanction en cours reçoit la même sanction.
+* **Sanctionner à l'arrivée** : un compte lié absent du serveur reçoit la sanction quand il arrive (actif par défaut).
+* **Un seul compte par personne** : seul le compte principal du groupe reste libre, les comptes secondaires sont mis en Jail.
+* **Lier automatiquement sur signal fort** : la vérification d'identité lie sans revue deux comptes qui partagent la même IP et le même appareil. Les autres cas arrivent dans la file de revue (actif par défaut).
+
+Dans l'historique des [Sanctions](/dashboard/moderation/sanctions/#sanctions-de-groupe), le groupe tient sur une seule ligne.
+
+#### Warns pondérés
+
+Chaque avertissement a une gravité (léger = 1 pt, normal = 2 pts, grave = 3 pts), et le seuil de vérification compare alors le **score en points** au lieu du nombre de warns. **Gravité des warns automatiques (AutoMod et filtres)** règle le poids de ceux posés par Kotbo ; **Rappel** donne un poids nul, qui s'inscrit au casier sans compter.
 
 :::note[Le lien avec l'archivage manuel]
 Ces deux réglages commandent le même mécanisme que les actions groupées **Archiver** / **Désarchiver** de la page [Sanctions](/dashboard/moderation/sanctions/).

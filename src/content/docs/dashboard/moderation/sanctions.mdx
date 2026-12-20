@@ -64,15 +64,27 @@ Cochez une ou plusieurs infractions - ou utilisez **Tout sélectionner** - pour 
 | **Désarchiver** | Elles recomptent dans le score de warns et l'escalade automatique. |
 | **Verrouiller** | Le membre ne pourra plus jamais contester ces infractions, même après le délai d'attente. Badge *verrouillée*. |
 | **Déverrouiller** | Le membre pourra de nouveau demander leur réexamen. |
-| **Supprimer** | Les infractions disparaissent de la base et ne pourront pas être restaurées. |
+| **Supprimer** | Les infractions quittent le casier. Un administrateur peut les restaurer depuis la [corbeille](#la-corbeille) pendant 90 jours. |
 
 :::caution[Archiver plutôt que supprimer]
-La suppression est définitive. Préférez l'archivage pour retirer une infraction du casier actif tout en gardant la trace.
+Passé 90 jours, une infraction supprimée est définitivement perdue. Préférez l'archivage pour retirer une infraction du casier actif tout en gardant la trace.
 :::
+
+### Sanctions de groupe
+
+Quand le membre sanctionné a des comptes liés, la sanction est recopiée sur eux (voir [Comptes suspects](/dashboard/moderation/double-comptes/#sanctions-recopiées-sur-les-comptes-liés)). Dans la liste, l'ensemble tient sur une seule ligne, avec le badge **Sanction de groupe** et le nombre de **comptes liés**. Lever, archiver ou supprimer la sanction d'origine agit sur tout le groupe.
 
 ### Supprimer une infraction
 
-Réservée aux administrateurs, la suppression est irréversible et demande de taper le mot **SUPPRIMER** pour être validée.
+Réservée aux administrateurs, la suppression demande de taper le mot **SUPPRIMER** pour être validée.
+
+### La corbeille
+
+Sous la liste, le bloc **Infractions supprimées** (visible des administrateurs) garde chaque infraction supprimée pendant 90 jours. **Voir le détail** montre son contenu (motif, modérateur, durée, date de création, rapports et fichiers de preuve rattachés), puis **Restaurer** la remet au casier avec ses rapports et ses preuves.
+
+:::note[Rien n'est ré-appliqué sur Discord]
+Restaurer une infraction ne rebannit ni ne ré-exclut personne : elle réapparaît seulement dans le casier.
+:::
 
 ---
 
@@ -80,6 +92,7 @@ Réservée aux administrateurs, la suppression est irréversible et demande de t
 
 * **Rôle Modérateur** : rôle requis pour utiliser les commandes de modération.
 * **Propagation des sanctions** : applique automatiquement les sanctions sur les serveurs liés.
+* **Salon des alertes de sanction** : chaque sanction y est annoncée, pour que le staff la voie passer au lieu de la découvrir dans le casier.
 * **Rapports de sanction** : exige la création d'un rapport détaillé pour chaque sanction.
 * **Ignorer les sanctions sur les bots** : sanctionner un bot ne produit ni rapport ni rappel - il n'y a ni victime à documenter, ni membre à qui rendre des comptes. La sanction reste enregistrée au casier. Désactivé par défaut.
 * **DM du lien d'appel lors d'un ban définitif** : envoie au membre banni le lien du formulaire de contestation. Ce réglage est le même que celui de la page [Appels de bannissement](/dashboard/moderation/appels-ban/).
@@ -89,15 +102,23 @@ Réservée aux administrateurs, la suppression est irréversible et demande de t
 Une échelle alourdit automatiquement la sanction à chaque récidive d'une même infraction.
 
 1. Dans **Mes échelles**, créez une échelle en la nommant d'après l'infraction (`Spam`, `Pub`, `Insultes`…). Cliquez sur son nom pour la renommer.
-2. Ajoutez des **paliers** (tiers). Pour chaque palier, choisissez l'action : **Warn**, **Ban temporaire**, **Kick** ou **Ban permanent**, ainsi qu'une durée et une **raison personnalisée** si la raison par défaut ne convient pas.
-3. Utilisez **Insérer un nouveau palier** pour intercaler une étape, et l'icône de suppression pour en retirer une.
-4. L'échelle peut être **exportée** pour être partagée ou archivée.
+2. Ajoutez des **paliers**. Pour chaque palier, choisissez l'action : **Avertir**, **Exclure temporairement**, **Expulser**, **Ban temporaire**, **Ban permanent** ou **Softban**, ainsi qu'une durée (en min, h ou j) et une **raison personnalisée** si la raison par défaut ne convient pas. Une exclusion va jusqu'à 27 jours, un ban temporaire jusqu'à un an.
+3. **Nombre de fois de suite** applique un même palier plusieurs fois avant de passer au suivant, par exemple 8 rappels avant une exclusion.
+4. Pour un avertissement, **Gravité du warn** choisit son poids dans le score : **Rappel**, **Léger**, **Normal** ou **Grave**. Un **Rappel** s'inscrit au casier mais ne compte pour aucun seuil.
+5. Utilisez **Insérer un nouveau palier** pour intercaler une étape, et l'icône de suppression pour en retirer une.
+6. Le bloc **En résumé** relit l'échelle en phrases (« Sanctions 1 à 8 : Rappel », « Au-delà : … à chaque fois »).
+7. L'échelle peut être **exportée** (image, Excel, CSV ou JSON) pour être partagée ou archivée.
 
 Lors d'une récidive, Kotbo applique le palier suivant et inscrit dans le motif le nom de l'échelle et le niveau atteint.
+
+:::tip[Le nettoyage après sanction]
+Pour supprimer aussi les messages récents et les invitations d'un membre sanctionné, voir **Nettoyage après sanction** dans [Anti-raid → Quarantaine](/dashboard/moderation/anti-raid/#nettoyage-après-sanction).
+:::
 
 ---
 
 ## Les autres onglets de la section Sanctions
 
 * **Appels de ban** : traitement des contestations, documenté sur la page [Appels de bannissement](/dashboard/moderation/appels-ban/).
+* **AutoMod Discord** : les déclenchements de l'AutoMod natif de Discord (règles de Kotbo et règles propres au serveur), sur 7, 30 ou 90 jours. Voir [Filtres](/dashboard/moderation/automod/#sanction-de-kotbo-et-automod-discord).
 * **Approbation des permissions** : file d'attente de l'Admin Lock, visible uniquement quand ce verrou est activé dans [Filtres (Modération auto)](/dashboard/moderation/automod/).

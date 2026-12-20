@@ -142,10 +142,14 @@ Ce captcha filtre les comptes automatisés à l'arrivée. Il est distinct de la 
 * **Captcha** : les arrivants doivent résoudre un code avant d'accéder au serveur.
 * **Mode** :
   * *Image* : le code est affiché.
+  * *Pavé* : le code de l'image se recopie sur un pavé de 12 boutons, re-mélangé à chaque essai, directement dans Discord.
   * *Vocal* : le code est énoncé dans un salon vocal. Bien plus difficile à automatiser, mais la diffusion est sérielle : au-delà de la file configurée, les arrivants suivants basculent sur l'image.
 * **Salon de vérification**, **Rôle « non vérifié »** (appliqué à l'arrivée, retiré après réussite), **Rôle « vérifié »** (accordé après réussite), **Salon de logs du captcha**.
 * En mode vocal : **Salon vocal**, **Langue d'énonciation** (Français ou Anglais), **Limite de file** (au-delà, bascule sur l'image).
-* **Délai (minutes)**, **Tentatives**, et **Échec** : *Expulser* ou *Bannir*.
+* **Délai (minutes)**, **Tentatives**, et **Échec** : *Expulser* ou *Bannir*. Le délai peut aller jusqu'à 24 h.
+* **Relancer les non vérifiés** : choisissez des jours de la semaine ; ces jours-là à 18 h (heure du serveur), Kotbo mentionne le rôle « non vérifié » dans le salon du captcha puis supprime le message. Une relance par jour au plus.
+
+Pour renvoyer un membre déjà entré au captcha, utilisez `/reverify` (voir [Outils de modération](/discord/moderation/outils/#renvoyer-un-membre-au-captcha-reverify)) : il perd ses rôles le temps de la vérification et les retrouve à la réussite.
 
 ---
 
@@ -171,6 +175,15 @@ Récompense les membres qui arborent le tag du serveur sur leur profil. Le rôle
 * **Signalements** : les membres peuvent signaler un message ou un membre vers un salon staff.
 * **Signalements anonymes** : masque l'auteur du signalement dans l'encart staff. Réduit la peur des représailles, au prix de la traçabilité des abus de signalement.
 * **Salon des signalements** et **Délai entre deux signalements (s)**, pour limiter les abus.
+
+### Transparence de la modération
+
+Un récap régulier de l'activité de modération et un journal public des sanctions, sans preuves ni données privées.
+
+* **Récap périodique** : **Chaque semaine** ou **Chaque mois**, avec le **Salon du récap**, le jour et l'**Heure** (heure du serveur). `/modrecap` affiche le dernier récap à la demande.
+* **Journal public des sanctions** : chaque sanction est publiée dans le **Salon du journal public**. Réglez les **Types publiés** et les **Sources publiées** (aucun = tous).
+* **Afficher la raison** et **Afficher le modérateur** : seulement pour les sanctions manuelles, la raison sans lien ni mention.
+* **Créer un salon en lecture seule** crée le salon à votre place.
 
 ---
 
@@ -211,6 +224,7 @@ La quarantaine (Jail) garde le membre sur le serveur, mais il n'y voit plus rien
 * **Créer le rôle Jail** : Kotbo crée le rôle, le masque sur tous les salons (y compris ceux créés plus tard) et ouvre un salon `#quarantaine` où le staff échange avec les membres concernés. **Réparer le rôle** repose le refus là où il manque.
 * **Salon de quarantaine** : le seul salon visible en quarantaine. Facultatif.
 * **Retirer les rôles du membre** : sans cela, un rôle qui ouvre un salon annulerait la quarantaine. Les rôles sont rendus à la levée.
+* **Cadenas dans le pseudo** : ajoute 🔒 devant le pseudo d'un membre en quarantaine et le retire à la levée. Le pseudo est raccourci pour tenir dans les 32 caractères de Discord.
 * **Synchroniser la quarantaine AutoMod Discord** : quand l'AutoMod natif de Discord met un profil en quarantaine (pseudo, bio ou tag de serveur bloqué), Kotbo applique aussi la quarantaine Jail et la lève dès que le membre corrige son profil.
 
 **Membres en quarantaine** liste les personnes concernées, l'origine (*Manuelle*, *Tag d'un autre serveur*, *Compte trop récent*, *Quarantaine Discord*) et la date de levée automatique. Une quarantaine permanente se lève avec `/sanction unjail`.
@@ -220,6 +234,16 @@ La quarantaine (Jail) garde le membre sur le serveur, mais il n'y voit plus rien
 />
 
 Sans **duree**, la quarantaine est permanente. `/protection jail setup` crée ou répare le rôle depuis Discord ; son option **salon** crée aussi le salon `#quarantaine`.
+
+### Nettoyage après sanction
+
+Le bloc **Nettoyage après sanction** supprime les traces d'un membre sanctionné. Cela vaut aussi pour les bans et les expulsions faits directement depuis Discord.
+
+* **Sanctions concernées** : cochez parmi *Bannissement*, *Bannissement temporaire*, *Softban*, *Expulsion*, *Quarantaine (Jail)* et *Timeout*. Rien de coché, rien n'est nettoyé.
+* **Supprimer les messages des dernières 24 h** : Kotbo parcourt les 100 derniers messages de chaque salon qu'il peut modérer.
+* **Supprimer les invitations créées par le membre** : elles restent comptées dans les statistiques, marquées comme supprimées.
+
+Les commandes `/sanction` ont aussi une option **supprimer-invitations** pour le décider au cas par cas.
 
 ---
 
@@ -232,6 +256,11 @@ Contrôle qui ouvre le serveur, et comment.
 * **Validation par le staff** : chaque invitation est supprimée puis recréée seulement après approbation.
 * **Seuil de création** et **Fenêtre (secondes)** : au-delà de N créations sur la fenêtre, une alerte est envoyée dans le **Salon d'alerte**.
 * **Rôles exemptés** : cliquez sur les rôles qui échappent à ces règles.
+* **Plafond automatique** : Discord bloque un serveur à 1 000 invitations. Choisissez un plafond (999, 990 ou 950) : au-delà, Kotbo supprime les invitations les plus anciennes et les moins utilisées, jamais celle qui vient d'être créée. *Désactivé* par défaut.
+
+### Créer une invitation avancée
+
+Le bloc **Créer une invitation avancée** fixe l'**Expiration**, le **Nombre d'utilisations** (0 = illimité), le **Salon**, un **Membre temporaire** (expulsé en quittant le vocal s'il n'a pas de rôle) et les **Rôles donnés à l'arrivée**. Les rôles à permissions sensibles (administrateur, gestion, modération) sont refusés. Avec une liste de **Comptes autorisés** (identifiants, un par ligne), les autres comptes sont expulsés dès leur arrivée. **Créer l'invitation** affiche le lien. La même chose existe sur Discord avec `/invites creer`.
 
 ---
 

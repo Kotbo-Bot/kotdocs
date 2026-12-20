@@ -1,0 +1,50 @@
+---
+title: Moderation tools
+description: "The staff's side commands on Discord: /snipe, role, channel and emoji cards, /nick, /reverify and /modrecap."
+---
+
+import DiscordCommand from '../../../../../components/DiscordCommand.astro';
+
+<p class="doc-lead">These commands complement <strong>/sanction</strong>: find a message that just vanished, understand a role or a channel, rename a member or send them back to the captcha.</p>
+
+---
+
+## Find a deleted message: /snipe
+
+<DiscordCommand command="/snipe type:Deleted" />
+
+`/snipe` shows a channel's latest **deleted** or **edited** messages (10 at most). The options are **type** (*Deleted* or *Edited*) and **channel**. It requires the **Manage Messages** permission.
+
+:::note[Opt-in, and short-lived]
+The command is off by default. Without activation, it says so and offers an **enable** button to people who can manage the server. Messages are only kept in memory, for **30 minutes**, 25 per channel: nothing is written to the database and a bot restart wipes everything. Members who opted out with `/opt-out presence` are never kept.
+:::
+
+---
+
+## The cards: /role info, /channel info, /emojis info
+
+* `/role info role:@Role`: the role's **dangerous** permissions, the channels concerned and the Kotbo settings attached to it. Requires **Manage Roles**.
+* `/channel info channel:#channel`: who sees the channel, its permissions and the Kotbo modules using it. Requires **Manage Channels**.
+* `/emojis info emoji:...`: author, allowed roles and remaining slots.
+
+The **Channel**, **Role** and **Emoji** buttons on the [logs](/en/dashboard/moderation/logs/) open these same cards.
+
+---
+
+## Rename a member: /nick
+
+`/nick member:@Camille nickname:New nickname` changes a member's nickname; without **nickname**, it is reset. 32 characters at most, the role hierarchy is respected and you can rename yourself. Requires **Manage Nicknames**.
+
+---
+
+## Send a member back to the captcha: /reverify
+
+`/reverify member:@Camille` sends a member back to the entry captcha (also possible from the dashboard). They lose their roles while verifying, except `@everyone`, roles managed by Discord and the unverified role, and get them back once they pass. Requires **Timeout Members**.
+
+The command is refused on a bot, on yourself, on a member placed above you or in quarantine, and if the captcha is not fully set up in [Anti-raid](/en/dashboard/moderation/anti-raid/).
+
+---
+
+## The moderation recap: /modrecap
+
+`/modrecap` shows the server's transparency recap on demand. The periodic recap and the public sanctions log are set in [Anti-raid → Scams](/en/dashboard/moderation/anti-raid/#moderation-transparency).

@@ -24,7 +24,7 @@ You must be a server administrator to change these settings. Make sure Kotbo's D
 | --- | --- |
 | **Kotbo filters** and **Discord filters** | The content filters below, applied by Kotbo or synced with Discord's native AutoMod. |
 | **Bots and admins** | Bot additions, bot roles, emergency admin rights removal and Admin Permission Lock. |
-| **Anti-spam** | Posting rate. |
+| **Anti-spam** | Posting rate and the behavioral engine. See [below](#anti-spam-tab). |
 | **Servers & files** | Advertising for other servers and file extensions. See [below](#servers--files-tab). |
 | **Emojis** | Banned emojis and stickers. See [below](#emojis-tab). |
 | **Exceptions** | Roles and channels ignored by every filter. |
@@ -58,7 +58,11 @@ Limits how fast a member can post.
 
 ### 2. Links and invites
 A single filter covers external links **and** invites to other Discord servers.
-* **Allowed sites (one per line)**: any domain missing from this list triggers the sanction.
+* **Strictness**: three levels.
+  * *Invites*: only invites to other Discord servers are blocked, other links go through.
+  * *External links*: external links are blocked, except Discord channel, event and attachment links, GIFs (Tenor, Giphy, Klipy) and the allowed sites.
+  * *All links*: everything is blocked, Discord links and GIFs included, except the allowed sites.
+* **Allowed sites (one per line)**: these domains go through whatever the strictness.
 
 ### 3. All caps
 * **Share of capitals (%)**: the share of capital letters at which the message is sanctioned.
@@ -89,6 +93,11 @@ Your own blocklist.
 The word lists are not maintained by Kotbo: the filter uses **Discord's predefined lists** to catch insults, sexual content and hateful terms.
 :::
 
+### Hate symbols
+Blocks a predefined list of Unicode symbols (swastikas, SS runes…) that word lists miss; close variants are detected.
+* **Action**: *Delete and warn the member*, *Delete silently* or *Block and time out*.
+* **Filtered symbols**: uncheck a symbol to allow it on your server. Those that also have a religious or cultural meaning are flagged **Also a religious or cultural symbol**.
+
 ### 10. Adding bots
 Prevents anyone other than the server owner from adding bots. A bot added by someone else is automatically kicked or banned.
 * **People allowed to add bots**: the list of exceptions.
@@ -118,6 +127,45 @@ Only the server owner can enable, disable or configure Admin Permission Lock.
 :::warning[Role position]
 Place the bot's role **above** the ADMINISTRATOR roles, otherwise the automatic reverts cannot be applied.
 :::
+
+---
+
+## Anti-spam tab
+
+The **Behavioral anti-spam** spots accounts that behave like bots: repeated messages, links posted everywhere, unnatural rhythm. It adds to the filters above, which only count a single member's messages. Every message gets a score; the sanction depends on the score. The panel is a menu of screens, one per spam type, and each detection can be switched on separately (**Enable this detection**).
+
+| Screen | What it sets |
+| --- | --- |
+| **Activation and observation** | **Anti-spam engine**, **Observation mode**, **Trust discount** (account age, activity and roles lower the content score, never the automation signals) and **Alert channel**. |
+| **Message bursts** | **Posting rhythm**: a rate no one could type by hand, or intervals that are too regular. The **Simple rule** "N messages in T seconds" stays in the bot filters and sanctions independently of the score. |
+| **Duplicates** | **Repeats and near duplicates**, with the **Duplicate similarity** (0.5 to 1) and the **Observation window**. Variants that dodge the comparison (invisible characters, homoglyphs) are brought back to the same text. |
+| **Multi-channel** | **Multi-channel broadcast**: the same message in several channels within seconds (**Channels for broadcast**, 3 by default). |
+| **Automated typing** | **No typing indicator** and **Copy-paste** (a long message without the typing time needed to write it). |
+| **Suspicious content** | **Content analysis**: mass mentions, @everyone attempts without permission, unicode obfuscation, Discord invites, a link in the first messages or from a recent arrival. |
+| **Action tiers** | The score (0 to 100) at which Kotbo logs, deletes, times out or bans: **Logging** (30), **Deletion** (55), **Timeout** (75), **Ban** (95; set 101 to never ban automatically). The bars show the actual score distribution over 14 days and a projection of the effects. |
+| **Default duration** | The timeout length (60 minutes by default, 28 days at most). |
+| **Public message** | Posts a message in the channel when the engine sanctions a member. Variables: `{user}`, `{sanction}`, `{raison}`, `{duree}`. Left empty, Kotbo uses its default text. Never posted in observation mode. |
+| **Ignore** | **Exempt roles** and **Exempt channels** (a category covers all its channels). |
+| **Detections to review** | Recent detections, to mark **True positive** or **False positive** so the engine's weights can be recalibrated. Decisions of both kinds are needed for the recalibration to run. |
+
+:::tip[Keep observation mode on for a few weeks]
+**Observation mode** is on by default: the engine scores and logs without deleting or sanctioning anything. Let it run for two to three weeks, review some detections, set the tiers from the observed distribution, then turn it off.
+:::
+
+Anyone with the *Manage Messages* permission is exempt automatically, without being listed.
+
+---
+
+## Kotbo sanction vs Discord AutoMod
+
+When Discord's native AutoMod has already acted on a message, Kotbo's filters do not double up:
+
+* a message already blocked by Discord is not deleted a second time, and does not produce a second log;
+* a Kotbo filter only sanctions if its sanction is **heavier** than Discord's (from lightest to heaviest: deletion, warning, timeout, kick, softban, quarantine, ban).
+
+The **Discord filters** tab adds **Automatic warn on the server's Discord rules**: each trigger of an AutoMod rule Kotbo did not create adds a warn, counted in sanction escalation, with the blocked passage in the reason.
+
+Every Discord AutoMod trigger is recorded in the **Discord AutoMod** tab of [Sanctions](/en/dashboard/moderation/sanctions/), [Suspicious accounts](/en/dashboard/moderation/double-comptes/) and [Logs](/en/dashboard/moderation/logs/): period (7, 30 or 90 days), rules triggered (*Kotbo rule* or *Server rule*), most affected members and latest triggers with the matched text.
 
 ---
 

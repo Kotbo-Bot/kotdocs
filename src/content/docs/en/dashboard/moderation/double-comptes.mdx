@@ -29,13 +29,17 @@ Kotbo does not kick people at random. When a member joins your Discord server, t
 
 ## Navigating the security tabs
 
-The page groups five tabs for managing your server's security:
+The page groups five tabs for managing your server's security, plus the **Discord AutoMod** tab described in [Filters](/en/dashboard/moderation/automod/#kotbo-sanction-vs-discord-automod):
 
-### 1. Links
+### 1. Linked accounts
 Shows the list of accounts officially recorded as linked. This is where you keep track of the declared alts belonging to your members or your team.
 * Filter the list by status: **All**, **Pending**, **Validated** or **Rejected**.
 * If a member legitimately has a second identity (for example a demo account for a developer), you can validate the link here so it stops triggering alerts.
 * You can remove a link at any time to separate the accounts again.
+
+#### Groups and main account
+
+Under the list, the **groups of linked accounts** appear, the biggest first (*Group of N accounts*). The **Main account** is the one the staff picked with **Make main account**; otherwise it is the oldest Discord account in the group. The main account is also what the *One account per person* option below relies on.
 
 ### 2. Detections
 This is the active monitoring control panel.
@@ -60,7 +64,7 @@ The **Links on other servers** block in the member file details those suggestion
 
 The list can be filtered and sorted: search by username, ID or alt, **Presence on the server**, **Risk level**, **Signal type** and **With a suspected alt**; sort by **Score**, **Account age on arrival**, **Join date**, **Last activity**, **Message count** or **Name**. The server returns at most 200 suspects.
 
-### 3. Visual network
+### 3. Link map
 
 A graph of linked accounts. Drag the nodes to rearrange the view, and hover a link to display the suspicion reasons that connect two accounts.
 
@@ -70,6 +74,11 @@ This tab shows the user journey imposed on members blocked or flagged by the bot
 :::note[The switch drives the module]
 **Security verification** - *Verifies the identity through Discord OAuth* - drives the module of the same name in the [catalogue](/en/dashboard/configuration/modules/): saving it on enables the module, saving it off shuts it down. The tab's settings only appear while it is on.
 :::
+
+Two **Verification level** settings (one for the commands and the message button, one for arrival) set what the member has to grant:
+
+* **Link + captcha (no Discord sign-in)**: the link the member received already identifies them, they only have to pass a captcha (Cloudflare Turnstile) to prove they are human. This is the least intrusive level.
+* **Low**, **Medium** and **High**: sign-in through Discord, sharing first the identity, then the email, then the connections and servers.
 
 Verification is not triggered by the join score alone: accumulated warnings can trigger it too.
 
@@ -96,6 +105,21 @@ Tune the bot's sensitivity and the automatic sanctions.
 * **Automatic warn expiry (days)**: past this delay a warn is archived automatically. It leaves the active record without being erased. Empty or `0` means *never*.
 * **Count archived sanctions**: by default an archived sanction no longer weighs on the warn score or escalation. Tick this to keep it counting - archiving then becomes purely visual.
 * Click **Save** in the green bottom bar after every change.
+
+#### Sanctions copied to linked accounts
+
+When you sanction an account, its linked accounts get the same sanction, and lifting the sanction on one account lifts it for the whole group. The **Sanctions copied to linked accounts** block chooses which types are copied: **Ban**, **Kick**, **Timeout**, **Jail**, **Softban** and **Warning** (all ticked by default; a temporary ban follows the ban). The **Group behavior** block adds:
+
+* **Trap mode**: a linked account that joins the server or writes during an ongoing sanction gets the same sanction.
+* **Sanction on arrival**: a linked account that is not on the server gets the sanction when it arrives (on by default).
+* **One account per person**: only the group's main account stays free, secondary accounts are put in Jail.
+* **Link automatically on a strong signal**: identity verification links, without review, two accounts that share the same IP and the same device. Other cases go to the review queue (on by default).
+
+In the [Sanctions](/en/dashboard/moderation/sanctions/#group-sanctions) history, the group fits on a single line.
+
+#### Weighted warnings
+
+Each warning has a severity (light = 1 pt, normal = 2 pts, severe = 3 pts), and the verification threshold then compares the **score in points** instead of the number of warnings. **Severity of automatic warnings (AutoMod and filters)** sets the weight of those placed by Kotbo; **Reminder** gives a zero weight, written to the record without counting.
 
 :::note[The link with manual archiving]
 These two settings drive the same mechanism as the **Archive** / **Unarchive** bulk actions on the [Sanctions](/en/dashboard/moderation/sanctions/) page.

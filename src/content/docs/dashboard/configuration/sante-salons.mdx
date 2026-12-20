@@ -25,6 +25,32 @@ Le champ **Salons à ignorer**, dans l'onglet *Configuration*, retire des salons
 
 ---
 
+## Les alertes et la restauration
+
+La page a quatre onglets : **Sensibilité**, **Vue d'ensemble**, **Alertes** et **Configuration**.
+
+### Onglet Alertes
+
+Sans **Moniteur activé**, l'onglet propose **Activer le moniteur**. Une fois actif, Kotbo analyse les salons chaque nuit et y dépose des recommandations : **Split suggéré**, **Archivage suggéré** ou **Fusion suggérée**, avec la mention *automatique* quand le mode choisi agit sans attendre. Sous **Alertes en attente**, chaque carte propose :
+
+* **Appliquer** : Kotbo fait l'action (archiver ou découper le salon) au lieu de seulement marquer l'alerte. Si l'action échoue, l'alerte redevient à traiter.
+* **Ignorer** : l'alerte est classée sans rien changer.
+
+Les alertes passent à l'état *En attente*, *Appliqué*, *Ignoré* ou *Expiré*.
+
+### Restaurer un salon archivé
+
+Quand Kotbo archive un salon, il retient sa catégorie, sa place et ses permissions. Le bloc **Salons archivés par Kotbo** liste ces salons avec un bouton **Restaurer** : le salon retrouve sa catégorie (hors catégorie si elle a disparu), sa place et ses permissions d'avant, sans les rôles supprimés entre-temps. Un salon restauré n'est pas reproposé à l'archivage avant une période d'analyse.
+
+### Onglet Configuration du moniteur
+
+* **Moniteur activé**, **Période d'analyse (jours)**, **Mode surcharge (split)** et **Mode inactivité (archivage)**.
+* Les seuils : **Messages/heure (moyenne)** et **Utilisateurs uniques (moyenne)** pour la surcharge, **Messages/jour (max pour sous-utilisé)** et **Utilisateurs uniques (max)** pour le sous-usage, **Messages/semaine (max pour mort)** pour l'inactivité.
+* **Rapport hebdomadaire activé** et **Jour du rapport** : le récap n'est envoyé que s'il est activé, le jour choisi et dans le fuseau horaire du serveur.
+* **Salons à ignorer**, décrit plus haut.
+
+---
+
 ## La fiche détaillée d'un salon
 
 Un clic ouvre la vue détaillée, sur **7**, **30** ou **90 jours**.
