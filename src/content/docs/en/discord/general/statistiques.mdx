@@ -1,0 +1,50 @@
+---
+title: Statistics images on Discord
+description: Show the activity of the server or of a member as an image, with /serverstats and /stats.
+---
+
+import DiscordCommand from '../../../../../components/DiscordCommand.astro';
+
+<p class="doc-lead">Two commands post a statistics image in the channel: <code>/serverstats</code> for the whole server, <code>/stats</code> for a member. They read the same data as the <a href="/en/dashboard/general/analytics/">Statistics</a> page of the dashboard.</p>
+
+:::note[Requirement]
+Images only fill up if the **Analytics** module is collecting activity. Without collection, they stay empty. The module is managed in [Modules](/en/dashboard/configuration/modules/).
+:::
+
+---
+
+## Server statistics
+
+<DiscordCommand
+  command="/serverstats periode:30"
+  botResponse="*The server image is sent: messages, voice time, new members, active members, chart, podium and rankings.*"
+/>
+
+The `periode` option offers **7 days**, **30 days** (default) or **90 days**. The image gathers:
+
+* the figures for the period: messages, voice time, new members, active members and total member count;
+* the day-by-day message chart;
+* the **podium** of the three members who write the most and the three who spend the most time in voice;
+* the three most active channels, in messages and in voice;
+* the server's most used emojis, when there are any.
+
+:::note[Private channels don't leak]
+A channel only appears in the image if it is open to everyone, or has the same audience as the channel where the command is run. A staff-only channel is therefore never revealed in a public channel.
+:::
+
+---
+
+## A member's statistics
+
+<DiscordCommand
+  command="/stats membre:@Alice periode:7"
+  botResponse="*The member image is sent: messages, voice time, active days, best day and activity chart.*"
+/>
+
+Without the `membre` option, the command shows your own statistics. The `periode` option offers the same durations as `/serverstats`. The image shows total messages, time spent in voice, the number of active days, the best day in messages and the activity chart.
+
+---
+
+## Going further
+
+To compare periods, explore channels or create alerts, open the [Statistics](/en/dashboard/general/analytics/) page of the dashboard.

@@ -110,6 +110,24 @@ Discord ne garde que le début du boost en cours : l'historique commence quand K
 
 ---
 
+## Poser une question (Ctrl J)
+
+**Pose ta question** (raccourci **Ctrl J**, comme la recherche **Ctrl K**) répond en langage courant, par exemple *Combien de messages cette semaine ?*, *Qui parle le plus ?* ou *Combien de départs ce mois-ci ?*. Un menu propose les questions fréquentes (**On demande souvent**), vos **dernières questions** et vos **Questions épinglées**.
+
+Toute question ouvre un **Mini rapport** : un grand chiffre, une courbe, des repères, des classements et un commentaire, avec une suite proposée (**Pour aller plus loin**). Il est composé à partir des statistiques du serveur, sans modèle de langage. Une phrase non reconnue donne l'**Aperçu du serveur** et le dit. Vous pouvez préciser un salon, un membre ou une période.
+
+* **Épingler la question** la garde dans vos questions épinglées.
+* **Copier le résumé** et **Copier l'image** reprennent le texte ou la courbe.
+* **Envoyer dans un salon** poste le rapport par le bot (réservé à ceux qui gèrent les réglages du serveur).
+* Pour une règle, **Préparer l'alerte** ouvre le formulaire d'[alerte](#alertes-sur-seuil) déjà rempli.
+* Fermer le rapport mène à la statistique concernée.
+
+:::tip[En offre gratuite]
+Trois questions par mois et par serveur ; au-delà, un message propose l'offre **Plus**, qui n'a pas de limite.
+:::
+
+---
+
 ## Alertes et rapports
 
 ### Alertes sur seuil
@@ -131,11 +149,14 @@ Les alertes sont vérifiées toutes les 5 minutes. **Derniers déclenchements** 
 
 ## Exporter
 
-Le bouton **Exporter** propose trois formats :
+Le bouton **Exporter** ouvre la fenêtre **Exporter et alertes** (qui réunit aussi les alertes et les rapports). Choisissez **Quoi** exporter : **La page** ouverte, **Tout**, **Mes membres**, **La modération**, **Sur mesure** (vous cochez les catégories) ou **Ce qui a été affiché**. La période et les filtres de la barre s'appliquent. Puis le **Format** :
 
-* **Export CSV**
-* **Export XLSX**
-* **Export image** : génère une image de chaque graphique visible à l'écran
+* **CSV**
+* **XLSX**
+* **PDF** : la fenêtre d'impression s'ouvre, choisissez *Enregistrer au format PDF*
+* **Images** : une image de chaque graphique affiché à l'écran
+
+**Masquer les membres** remplace les noms par *Membre 1*, *Membre 2*… pour partager un export sans identité.
 
 :::caution[Il faut des données]
 Un export sur une période vide est refusé avec le message *Aucune donnée de graphique à exporter*.

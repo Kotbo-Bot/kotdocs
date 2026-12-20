@@ -110,6 +110,24 @@ Discord only keeps the start of the current boost: history begins when Kotbo joi
 
 ---
 
+## Asking a question (Ctrl J)
+
+**Ask a question** (shortcut **Ctrl J**, like the **Ctrl K** search) answers in plain language, for example *How many messages this week?*, *Who talks the most?* or *How many departures this month?*. A menu offers common questions (**Often asked**), your **recent questions** and your **Pinned questions**.
+
+Every question opens a **Quick report**: a big figure, a chart, benchmarks, rankings and a comment, with a suggested next step (**Go further**). It is built from your server's statistics, without a language model. A phrase that isn't recognised gives the **Server overview** and says so. You can specify a channel, a member or a period.
+
+* **Pin this question** keeps it in your pinned questions.
+* **Copy summary** and **Copy image** take the text or the chart.
+* **Send to a channel** posts the report with the bot (only for those who manage the server settings).
+* For a rule, **Set up the alert** opens the [alert](#threshold-alerts) form already filled in.
+* Closing the report leads to the statistic concerned.
+
+:::tip[On the free plan]
+Three questions per month and per server; beyond that, a message offers the **Plus** plan, which has no limit.
+:::
+
+---
+
 ## Alerts and reports
 
 ### Threshold alerts
@@ -131,11 +149,14 @@ Alerts are checked every 5 minutes. **Recent triggers** compares the measured va
 
 ## Exporting
 
-The **Export** button offers three formats:
+The **Export** button opens the **Export and alerts** window (which also holds alerts and reports). Choose **What** to export: **The page** that is open, **Everything**, **My members**, **Moderation**, **Custom** (you tick the categories) or **What was shown**. The period and filters of the bar apply. Then the **Format**:
 
-* **Export CSV**
-* **Export XLSX**
-* **Export image**: generates an image of every chart visible on screen
+* **CSV**
+* **XLSX**
+* **PDF**: the print window opens, choose *Save as PDF*
+* **Images**: one image of each chart displayed on screen
+
+**Hide members** replaces names with *Member 1*, *Member 2*… so you can share an export without identities.
 
 :::caution[Data is needed]
 An export over an empty period is refused with the message *No chart data to export*.

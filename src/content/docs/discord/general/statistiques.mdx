@@ -1,0 +1,50 @@
+---
+title: Images de statistiques sur Discord
+description: Afficher l'activité du serveur ou d'un membre en une image, avec /serverstats et /stats.
+---
+
+import DiscordCommand from '../../../../components/DiscordCommand.astro';
+
+<p class="doc-lead">Deux commandes envoient une image de statistiques dans le salon : <code>/serverstats</code> pour le serveur entier, <code>/stats</code> pour un membre. Elles lisent les mêmes données que la page <a href="/dashboard/general/analytics/">Statistiques</a> du dashboard.</p>
+
+:::note[Prérequis]
+Les images ne se remplissent que si le module **Analytics** collecte l'activité. Sans collecte, elles restent vides. Le module se règle dans [Modules](/dashboard/configuration/modules/).
+:::
+
+---
+
+## Les statistiques du serveur
+
+<DiscordCommand
+  command="/serverstats periode:30"
+  botResponse="*L'image du serveur est envoyée : messages, temps en vocal, nouveaux membres, membres actifs, courbe, podium et classements.*"
+/>
+
+L'option `periode` propose **7 jours**, **30 jours** (par défaut) ou **90 jours**. L'image réunit :
+
+* les chiffres de la période : messages, temps en vocal, nouveaux membres, membres actifs et nombre total de membres ;
+* la courbe des messages jour par jour ;
+* le **podium** des trois membres qui écrivent le plus et des trois qui passent le plus de temps en vocal ;
+* les trois salons les plus actifs, en messages et en vocal ;
+* les emojis du serveur les plus utilisés, quand il y en a.
+
+:::note[Les salons privés ne fuient pas]
+Un salon n'apparaît dans l'image que s'il est ouvert à tout le monde, ou s'il a la même audience que le salon où la commande est lancée. Un salon réservé au staff n'est donc jamais révélé dans un salon public.
+:::
+
+---
+
+## Les statistiques d'un membre
+
+<DiscordCommand
+  command="/stats membre:@Alice periode:7"
+  botResponse="*L'image du membre est envoyée : messages, temps en vocal, jours actifs, meilleur jour et courbe d'activité.*"
+/>
+
+Sans l'option `membre`, la commande affiche vos propres statistiques. L'option `periode` propose les mêmes durées que `/serverstats`. L'image montre le total de messages, le temps passé en vocal, le nombre de jours actifs, le meilleur jour en messages et la courbe d'activité.
+
+---
+
+## Aller plus loin
+
+Pour comparer des périodes, explorer les salons ou créer des alertes, ouvrez la page [Statistiques](/dashboard/general/analytics/) du dashboard.
