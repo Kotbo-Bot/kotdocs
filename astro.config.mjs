@@ -82,6 +82,8 @@ export default defineConfig({
             page('Santé du serveur', 'Server health', 'dashboard/general/pulse'),
             page('Notifications', 'Notifications', 'dashboard/general/notifications'),
             page('Statistiques', 'Statistics', 'dashboard/general/analytics'),
+            page('Kotbo Wrapped', 'Kotbo Wrapped', 'dashboard/general/wrapped'),
+            page('Mises à jour & Sondages', 'Updates & Polls', 'dashboard/general/mises-a-jour'),
             page('Mon profil et mes préférences', 'My profile & preferences', 'dashboard/general/profil'),
           ]),
           group('Modération', 'Moderation', [
@@ -121,6 +123,8 @@ export default defineConfig({
           ]),
           group('Communauté', 'Community', [
             page('Giveaways', 'Giveaways', 'dashboard/communaute/giveaways'),
+            page('Loterie', 'Lottery', 'dashboard/communaute/loterie'),
+            page('Tournois', 'Tournaments', 'dashboard/communaute/tournois'),
             page('Anniversaires', 'Birthdays', 'dashboard/communaute/anniversaires'),
             page('Suggestions', 'Suggestions', 'dashboard/communaute/suggestions'),
             page('Rôles par réaction', 'Reaction roles', 'dashboard/communaute/reaction-roles'),
@@ -136,6 +140,12 @@ export default defineConfig({
             page('Actualités', 'News', 'dashboard/communaute/actualites'),
             page('Réseaux sociaux', 'Social networks', 'dashboard/communaute/reseaux-sociaux'),
             page('Site communautaire', 'Community site', 'dashboard/communaute/site'),
+          ]),
+          group('Studio', 'Studio', [
+            page('Présentation', 'Overview', 'dashboard/studio/presentation'),
+            page('Studio d\'emojis', 'Emoji studio', 'dashboard/studio/emojis'),
+            page('Stickers', 'Stickers', 'dashboard/studio/stickers'),
+            page('Affiches, couleurs et noms de salons', 'Posters, role colors and channel names', 'dashboard/studio/outils'),
           ]),
           group('Équipe', 'Team', [
             page('Membres du staff', 'Staff members', 'dashboard/staff/annuaire'),
@@ -158,6 +168,8 @@ export default defineConfig({
             page('Sauvegardes', 'Backups', 'dashboard/configuration/sauvegardes'),
             page('Tâches planifiées', 'Scheduled tasks', 'dashboard/configuration/planifications'),
             page('Facturation', 'Billing', 'dashboard/configuration/facturation'),
+            page('Pages publiques', 'Public pages', 'dashboard/configuration/pages-publiques'),
+            page('Reprise des autres bots', 'Taking over other bots', 'dashboard/configuration/reprise'),
           ]),
           group('Intégrations', 'Integrations', [
             page('Connecter une IA', 'Connect an AI', 'aide/mcp'),
@@ -165,6 +177,7 @@ export default defineConfig({
             page('Webhooks sortants', 'Outgoing webhooks', 'dashboard/configuration/webhooks'),
             page('Liens de salons', 'Channel links', 'dashboard/communaute/liens-salons'),
             page('Serveur du staff', 'Staff server', 'dashboard/cross-serveur/serveurs-staff'),
+            page('Réseau de serveurs', 'Server network', 'dashboard/configuration/reseau'),
           ]),
         ]),
         group('Utilisation & Commandes (Discord)', 'Usage & commands (Discord)', [
@@ -172,6 +185,10 @@ export default defineConfig({
             page('Modération automatique', 'Auto moderation', 'discord/moderation/automod'),
             page('Doubles comptes', 'Alt accounts', 'discord/moderation/double-comptes'),
             page('Sanctionner un membre', 'Sanctioning a member', 'discord/moderation/sanctions'),
+            page('Outils de modération', 'Moderation tools', 'discord/moderation/outils'),
+          ]),
+          group('Général', 'General', [
+            page('Images de statistiques', 'Statistics images', 'discord/general/statistiques'),
           ]),
           group('Communauté', 'Community', [
             page('Messages d’accueil & départ', 'Welcome & leave messages', 'discord/communaute/accueil-depart'),
