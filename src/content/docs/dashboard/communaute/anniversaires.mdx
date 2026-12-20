@@ -1,6 +1,6 @@
 ---
 title: Anniversaires
-description: Fêtez les anniversaires des membres le jour J, avec une annonce, un rôle, un cadeau et un calendrier du mois.
+description: Fêtez les anniversaires des membres le jour J, avec une annonce, un message privé, un rôle, des cadeaux et un calendrier du mois.
 ---
 
 import DiscordCommand from '../../../../components/DiscordCommand.astro';
@@ -58,6 +58,10 @@ Variables disponibles : `{user}` (mention du membre), `{nom}` (pseudo du membre)
 * **Image ou GIF** : une adresse qui commence par `https://`, affichée sous le message.
 * **Bouton de vœux** : les membres cliquent sur **Souhaiter un bon anniversaire** sous l'annonce, et la personne fêtée voit combien l'ont souhaité.
 
+### Message privé
+
+**Envoyer un message privé** ajoute un message du bot en privé à la personne fêtée, avec un **Texte du message privé** (vide : un message par défaut, dans la langue du serveur). Les membres qui ont fermé leurs messages privés ne reçoivent rien, sans gêner le reste de la fête.
+
 L'**Aperçu** montre l'annonce telle qu'elle tombera dans le salon ; **Voir le message groupé** bascule sur la version à plusieurs. **Envoyer un essai** poste l'annonce dans le salon choisi en vous fêtant, avec les réglages de la page même non enregistrés.
 
 ---
@@ -66,6 +70,10 @@ L'**Aperçu** montre l'annonce telle qu'elle tombera dans le salon ; **Voir le m
 
 * **Rôle d'anniversaire** : porté pendant 24 heures le jour J. Le bot refuse un rôle placé au-dessus du sien, géré par une intégration ou qui donne la permission Administrateur.
 * **Pièces offertes** et **XP offerte** : versées à l'heure de l'annonce, si l'[économie](/dashboard/economie/economie/) et les [niveaux](/dashboard/xp/leveling/) sont activés. 0 pour rien.
+* **Boost d'XP offert** : multiplie l'XP du membre pendant 24 heures, de 1,1 à la limite indiquée. 0 : aucun boost. Il ne se cumule pas avec un boost du serveur : le plus fort s'applique.
+* **Rôle offert** : donné le jour J et gardé ensuite, contrairement au rôle d'anniversaire.
+* **Objet offert** : un exemplaire d'un objet de la boutique. Demande le module Économie.
+* **Cadeaux entre membres** : un bouton **Offrir un cadeau** sous l'annonce permet aux membres d'offrir leurs propres pièces à la personne fêtée. Elle est prévenue en privé et le bouton affiche le nombre de cadeaux, sans message dans le salon. Demande le module Économie.
 
 :::caution[Permission Discord]
 Pour donner le rôle, Kotbo a besoin de la permission **Gérer les rôles**, et son propre rôle doit être placé au-dessus du rôle d'anniversaire.
@@ -83,7 +91,7 @@ Choisissez un **Salon**, éventuellement un **Texte du message**, puis **Publier
 
 ### Calendrier du mois
 
-Avec un **Salon du calendrier**, le bot y poste dans les cinq minutes une image du mois, avec la photo de chaque membre au jour de son anniversaire. Il la redessine chaque jour, et quand un membre change sa date ou son accord. Seuls les membres qui l'acceptent y figurent.
+Avec un **Salon du calendrier**, le bot y poste dans les cinq minutes une image du mois, avec la photo de chaque membre au jour de son anniversaire. Il la redessine chaque jour, et quand un membre change sa date ou son accord. Seuls les membres qui l'acceptent y figurent. **Voir l'aperçu** (puis **Actualiser l'aperçu**) montre l'image du mois telle que le salon l'affichera.
 
 ### Rappel du staff
 

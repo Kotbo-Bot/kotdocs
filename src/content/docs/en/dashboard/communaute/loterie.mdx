@@ -1,0 +1,101 @@
+---
+title: Lottery
+description: Run lotteries where members buy tickets, then let the bot draw the winners and hand out the prizes.
+---
+
+<p class="doc-lead">The <strong>Lottery</strong> module posts an announcement with buy buttons: members take tickets (free, paid in coins or items, or paid outside Discord), and Kotbo draws the winners at the scheduled time.</p>
+
+:::note[Where to find it]
+**Community → Lottery** section: [Open the lottery ↗](https://dash.kotbo.fr/lotteries).
+Changes are restricted to administrators. Offers in coins or items need the **Economy** module to be active (items also need the RPG).
+:::
+
+The page has the **Current**, **History** and **Overview** tabs, and a **Status** panel: open lotteries, drafts, tickets in play, prizes to hand over, pending requests.
+
+---
+
+## Create a lottery
+
+**New lottery** opens the editor. Each ticket is one chance to win, and a member wins at most one prize.
+
+* **Title** and **Description**, shown in the announcement.
+* **Channel**: where the bot posts the announcement with its buttons.
+* **Draw date**: the bot draws on its own at that time. It must be at least 5 minutes and at most 90 days away (7 days by default).
+* **Max tickets per member** (`0`: no limit) and **Max tickets in the lottery** (empty: no limit). Once the cap is reached, no more tickets are sold.
+* **Required roles**: one is enough to take part. No role: open to everyone.
+* **Requests channel** (see below) and **Animated wheel in the announcement**.
+
+### Ticket offers
+
+**Add an offer** (5 at most). Each offer becomes a button:
+
+| Offer | What the member pays |
+| --- | --- |
+| Coins | An amount of coins for tickets. |
+| **Item** | An RPG inventory item for tickets. |
+| **Free** | Nothing: once per member, and only one offer of this kind. |
+| **Custom ticket** | A payment outside Discord, described in **Entry ticket** (e.g. "5 Minecraft diamonds"). |
+
+For a custom ticket, the member sends a request. The bot posts it in the **Requests channel** with buttons to accept or decline it (only for members who manage the server), and the page also lists **Pending requests** with **Accept** and **Reject**. Tickets only count once the request is accepted; requests still pending at the draw are rejected.
+
+### Prizes
+
+**Add a prize** (10 at most). The first winner drawn gets prize 1, the next prize 2, and so on. A prize is **Coins**, an **Item**, a **Role** or a **Custom prize** (the bot announces the winner, you hand the prize over yourself).
+
+### Appearance
+
+**Button and announcement appearance** sets the **Announcement colour**, the **Image** (an `https://` address), the **Button text**, **Button emoji** and **Button colour** of each button, and the **My tickets** button. A **Preview on Discord** shows next to it.
+
+**Create draft** saves it as a draft.
+
+---
+
+## Publish
+
+**Publish** needs a channel, at least one offer, at least one prize and a draw date far enough away, then posts the announcement.
+
+:::caution[Locked at publication]
+Once open, offers, prizes, channel and caps can no longer change, because members paid after reading them. Title, description, draw date, requests channel, wheel and appearance stay editable.
+:::
+
+On publication, the lottery is also added to the Discord server's scheduled events, at the draw time. Kotbo needs the **Create events** permission: the page warns you if it is missing. The number of interested members shows on the card.
+
+---
+
+## Follow and draw
+
+Each card shows the remaining time, pending requests and how full the cap is. Actions: **Edit**, **Duplicate**, **Draw now**, **Cancel lottery**, **Delete** (drafts), **Statistics** and **View on Discord**.
+
+* **Draw now** draws right away.
+* **Cancel lottery** refunds what was paid. Custom tickets paid outside Discord, and items deleted since, cannot be returned automatically: the page flags them so you can refund by hand.
+* **Participant lookup**: search a member to see their tickets and purchases (counted, waiting for staff, rejected, refunded).
+
+---
+
+## The draw and the prizes
+
+At the draw, the bot picks one winner per rank, announces the results (with an animated wheel if the option is on) and hands over the prizes:
+
+* members who left the server are skipped;
+* coins and items are given directly; a role goes through Discord;
+* if a prize could not be handed over (the winner left, the bot cannot give the role, the item was deleted, an error), the page says so and the bot retries by itself. **Retry prizes** forces a new attempt;
+* a custom prize stays **To hand over** until **Mark handed over**;
+* **Draw again** picks another winner for that rank only: the other winners stay, and the replaced winner cannot win it back.
+
+:::tip[Role that cannot be given]
+If the page shows "Roles the bot cannot give", move Kotbo's role above them in the server settings, or pick another prize.
+:::
+
+---
+
+## Statistics and overview
+
+**Statistics** details one lottery: purchases, coins collected, tickets sold per day and per hour, sales peak, most popular offers, top buyers and items collected.
+
+The **Overview** tab sums up the latest drawn lotteries: how many coins they took out of or added to the economy, tickets sold per lottery and regulars.
+
+---
+
+## Public page
+
+**Public page** and **Copy link** lead to a page anyone can see without an account: running lotteries (prizes, tickets in play, participants, deadline) and the results of the latest drawn ones. Tickets are bought with the announcement buttons, on Discord.

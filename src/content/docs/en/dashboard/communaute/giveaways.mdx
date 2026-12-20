@@ -28,10 +28,29 @@ The page has three tabs: **Giveaways**, **Templates** and **Configuration**.
 
 The **announcement preview** shows the message as it will go out: your server and your host name, with a fictitious prize, participants and winners. Discord shows the end as a countdown that updates on its own.
 
+### The giveaway's entry requirements
+
+Under the preview, the **Entry requirements** block adds requirements specific to this giveaway, on top of the server rules (Configuration tab). With no requirement, the giveaway is open to everyone. Click **Add a requirement**, pick the **Requirement type** and fill in its fields:
+
+| Family | Available types |
+| --- | --- |
+| Roles | **Have all of these roles**, **Have at least one of these roles**, **Don't have these roles** |
+| Profile | **Discord account age**, **Time on the server**, **Server boost** (boosters only, or boosters excluded), **Have a profile picture**, **Have a banner**, **Wear the server tag**, **Nickname containing text**, **Status containing text** |
+| Activity | **Messages sent**, **Minutes in voice**, **Invited members (still here)**, over a **Period**: All time, Last 7 days, Last 30 days or Since the giveaway started |
+| Progression | **Level**, **XP**, **Coins**, **Reputation** (**Minimum** field) |
+| External | **Have voted on Top.gg**, **Member of another server** (**Other server ID**; Kotbo must be on that server to check) |
+
+Every requirement is mandatory. For **any one** of several to be enough, give them the same name in the **"At least one" group** field. An incomplete requirement is not saved.
+
+Requirements appear in the announcement. Under a giveaway that has some, a **Check my requirements** button lets anyone test their eligibility without entering: the reply, visible only to them, lists every missing requirement. A member who clicks **Join** without meeting them gets the same list.
+
+Giveaway templates carry the requirements too.
+
 ### The extra options
 
 Folded under **More options**, rarely needed:
 
+* **Create a Discord scheduled event**: it starts at the draw time and is removed when the giveaway ends. The bot needs the "Create Events" permission.
 * **Strictly equal draw**: this giveaway ignores the favoured roles and the clan bonus, without changing anything in the server settings.
 * **This giveaway also grants RPG module rewards**: coins, RPG XP or an item, on top of the prize. Most giveaways put up a prize handed over by hand, without touching the server economy.
 * **Require staff validation before handing out the prize**.
@@ -87,7 +106,7 @@ The entry rules hold for **all** the giveaways of the server. The look only appl
 
 Sets who can start, end, reroll and delete a giveaway. These roles add to the administrators and the members with **Manage Messages**, and get the `/giveaway` command on Discord.
 
-It carries three subcommands: `/giveaway start`, which takes the prize, the winners, the duration, a template, the description, the channel, the RPG rewards and the validation flag; `/giveaway end` and `/giveaway reroll`, which ask for the giveaway **id** - the one the announcement's footer carries.
+It carries three subcommands: `/giveaway start`, which takes the prize, the winners, the duration, a template, the description, the channel, the RPG rewards, the validation flag, the Discord event and quick requirements (`role`, `level`, `min_messages`, `account_age`, `member_age`, `topgg_vote`); `/giveaway end` and `/giveaway reroll`, which ask for the giveaway **id** - the one the announcement's footer carries.
 
 :::note[Discord translates this command]
 `/giveaway` is one of the few localised commands: a client set to French shows `lancer`, `cloturer`, `relancer` and options named `lot`, `gagnants`, `duree`… The English names above are those of an English client.

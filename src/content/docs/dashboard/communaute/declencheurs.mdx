@@ -32,8 +32,34 @@ Le bouton **Nouvelle automatisation** propose de partir d'un **modèle prêt à 
 | **Bloquer les invitations** | Exclure temporairement qui poste un lien d'invitation vers un autre serveur. |
 | **Récompense de niveau** | Féliciter publiquement un membre qui monte de niveau. |
 | **Accueil des tickets** | Poster les consignes dès l'ouverture d'un ticket de support. |
+| **Fêter un palier de réputation** | Annoncer dans un salon le membre qui atteint 50 points de réputation (seuil modifiable). |
+| **Prévenir le membre remercié** | Lui envoyer en privé qui l'a remercié, pourquoi, et son nouveau total. |
+| **Rôle par réaction emoji** et **Retrait du rôle par réaction** | Donner un rôle à qui réagit à un message précis, et le reprendre quand la réaction disparaît. Les deux se règlent sur le même message et le même rôle. |
+| **Messages éphémères** | Supprimer chaque message d'un salon une heure après son envoi. |
+| **Réponse à un mot-clé** | Répondre quand un message contient une expression, au plus une fois par minute et par salon. |
+| **Accueil en deux temps** | Bienvenue à l'arrivée, puis message privé le lendemain vers les règles et les présentations. |
+| **Rôle de nouveau** | Donner un rôle « Nouveau » à l'arrivée, retiré au bout de 7 jours. |
+| **Merci au boost** | Remercier publiquement qui booste le serveur, lui donner un rôle et 500 pièces. |
+| **Relance des inactifs** | Message privé amical à qui n'a rien écrit depuis 30 jours. |
+| **Un an sur le serveur** | Fêter l'anniversaire d'arrivée avec un message et un rôle d'ancien. |
+| **Anti-flood** | Exclure 10 minutes qui poste 50 messages dans l'heure, et le signaler dans les logs. |
+| **Compte suspect** | Noter sur la fiche et signaler dans les logs un membre au score de risque élevé. |
+| **Escalade des avertissements** | Exclure 24 heures au troisième avertissement, puis repartir de zéro. |
+| **Détresse signalée** | Quand AegisAI repère un message de détresse, ouvrir un ticket de soutien. |
+| **Salon chaud** | Quand AegisAI repère une escalade de conflit, passer le salon en mode lent 15 minutes. |
+| **Fil automatique** | Ouvrir un fil sous chaque message d'un salon. |
+| **Salon de présentation** | Réagir à chaque présentation et donner un rôle « Présenté ». |
+| **Rappel de la semaine** | Chaque lundi à 9 h, poster un rappel dans un salon. |
+| **Annonce d'inscription à boutons** et **Inscription par bouton** | Chaque lundi à 18 h, une annonce avec les boutons « S'inscrire » et « Se désinscrire » ; le second modèle donne ou retire le rôle des inscrits. |
+| **Fermeture la nuit** et **Réouverture le matin** | Verrouiller un salon à 23 h, le déverrouiller à 8 h. |
+| **Ticket mal noté** | Signaler au staff dans les logs un ticket noté 2 étoiles ou moins. |
+| **Suggestion acceptée** | Prévenir l'auteur en message privé et lui offrir 100 pièces. |
 
-Les modèles sont prêts à l'emploi : il ne reste qu'à choisir les salons et les rôles.
+Les modèles sont prêts à l'emploi : il ne reste qu'à choisir les salons et les rôles. Le bouton **Modèles prêts à l'emploi** de l'éditeur ouvre la même bibliothèque (**Appliquer ce modèle**).
+
+### Partager par code
+
+Le bouton **Partager** d'une automatisation copie un code de partage (il commence par `KWF1.`) à coller sur un autre serveur. Les salons et rôles choisis n'y sont pas inclus. Sur l'autre serveur, collez le code dans **Importer un code de partage**, puis **Importer** : choisissez ses salons et rôles avant d'enregistrer. Si le code contient des actions de modération (bannir, expulser, exclure temporairement, supprimer un message), Kotbo vous en avertit : vérifiez à qui et quand elles s'appliquent avant d'activer, surtout si le code vient d'un inconnu.
 
 :::caution[Un modèle remplace tout]
 Appliquer un modèle sur une automatisation existante **remplace tout le graphe actuel**. Kotbo demande confirmation.
@@ -195,6 +221,8 @@ Dans la vue Graphe, les mêmes tests s'assemblent à la main : **Possède le rô
 ### Valeurs
 
 Les blocs de données fournissent un **Texte**, un **Nombre**, un **Booléen**, un **Texte composé** (dans lequel des valeurs du contexte viennent s'insérer), **Un rôle** ou **Un salon** du serveur, la **Fréquence du membre**, et les propriétés du membre, du message, du salon ou du serveur.
+
+Le bloc **Classements du serveur** fournit, quel que soit le déclencheur, les trois premiers du mois (messages, vocal, remerciements) et du classement d'XP, prêts à insérer dans un texte. Il reste vide quand personne n'est classé.
 
 Dans la vue Étapes, salons, rôles et textes se saisissent directement sur la carte, sans créer de bloc de donnée.
 

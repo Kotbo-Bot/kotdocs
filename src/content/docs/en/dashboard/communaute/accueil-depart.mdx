@@ -39,6 +39,8 @@ In the sidebar, open **Communication → Welcome & goodbye** ([Open Welcome & go
     <tr><td><code>{'{displayName}'}</code></td><td>Shows the nickname they use on the server.</td></tr>
     <tr><td><code>{'{server}'}</code></td><td>Shows your server's name.</td></tr>
     <tr><td><code>{'{memberCount}'}</code></td><td>Shows the total number of members.</td></tr>
+    <tr><td><code>{'{user.created}'}</code></td><td>Shows the date the member's account was created.</td></tr>
+    <tr><td><code>{'{server.human_count}'}</code></td><td>Shows the member count without bots.</td></tr>
     <tr><td><code>{'{boostCount}'}</code></td><td>Shows the current number of boosts.</td></tr>
   </tbody>
 </table>
@@ -57,6 +59,17 @@ Turn on **Enable welcome image** to attach a banner with the new member's avatar
 :::tip
 Pick a wide, readable, uncluttered image. If it contains text, check how it renders in both light and dark themes.
 :::
+
+## Adjusting the message appearance
+
+Below the message field, the **Appearance** button opens the **Welcome message appearance** window (layout, card background, texts and buttons).
+
+* **Layout**: **Message** (plain text), **Embed**, or **Components V2**, a layout that gathers text, card and buttons.
+* **Card background**: **Kotbo gradient**, **Solid light**, **Solid dark** or **Colour**. The card text adapts to the colour.
+* **Mention the member**: when off, the member is named without getting a notification.
+* **More welcome texts** (**Add a text**): one text is picked at random for each arrival, among these and the main text. The main text can stay empty to send only the card.
+* **Buttons** (**Add a button**): up to 5 buttons that open a link, with **Button text**, **Button link** and an optional **Button emoji**.
+* **Delete the welcome if the member leaves quickly**: the message is removed if the member leaves within 24 hours.
 
 ## Setting up the leave message
 

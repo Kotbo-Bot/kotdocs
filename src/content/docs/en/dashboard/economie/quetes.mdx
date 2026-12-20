@@ -26,34 +26,69 @@ There is nothing left to claim: the quest pays on the action that reaches the ta
 
 ## Creating a quest
 
-Click **New quest**. Kotbo first offers **pre-configured templates**:
+Click **New quest**. Kotbo first offers **ready-made templates**:
 
 | Template | Objective | Frequency |
 | --- | --- | --- |
 | **Daily Chatter** | Send 50 messages today | Daily |
 | **Voice Chatter** | Spend 30 minutes in voice | Daily |
 | **Reactor** | React to 20 messages | Daily |
-| **Champion** | Win 3 games this week | Weekly |
-| **Philanthropist** | Give 5 +rep this week | Weekly |
-| **Creator** | Create 3 threads this week | Weekly |
+| **Giveaway fan** | Join 3 giveaways this week | Weekly |
+| **Level 10** | Reach level 10 | Weekly |
+| **Regular** | Be active 7 days in a row | Weekly |
+| **Ambassador** | Invite 3 members this week | Weekly |
+| **Perfect day** | Complete 3 quests in a day | Daily |
 
 The **Custom** option opens the full form:
 
 <div class="step-list">
   <div class="step-item"><div><h3>Name and description</h3><p>What your members will see.</p></div></div>
-  <div class="step-item"><div><h3>Type</h3><p>Send messages, Voice minutes, React to messages, Win a game, Earn coins, Give +rep, Create threads, Reply to messages.</p></div></div>
-  <div class="step-item"><div><h3>Frequency and target</h3><p><strong>Daily</strong> or <strong>Weekly</strong>, with the number to reach.</p></div></div>
-  <div class="step-item"><div><h3>Rewards</h3><p>An amount in <strong>coins</strong> and an amount in <strong>XP</strong>.</p></div></div>
+  <div class="step-item"><div><h3>Type</h3><p>The quest trigger, sorted into groups (see below).</p></div></div>
+  <div class="step-item"><div><h3>Period and target</h3><p><strong>Daily</strong>, <strong>Weekly</strong> or <strong>Custom (hours)</strong>, with the number to reach. Tick <strong>Repeatable</strong> so the quest resets after each reward and can pay several times in the period.</p></div></div>
+  <div class="step-item"><div><h3>Conditions (optional)</h3><p>Restrict what counts, see below.</p></div></div>
+  <div class="step-item"><div><h3>Rewards</h3><p><strong>Reward (coins)</strong>, <strong>Level XP</strong> and <strong>RPG XP</strong>, plus as many extra rewards as you like.</p></div></div>
 </div>
+
+### Quest types
+
+| Group | Types |
+| --- | --- |
+| **Activity** | Send messages, Reply to messages, Voice minutes, React to messages, Create threads, Give +rep, Win a game, Earn coins |
+| **Giveaways and levels** | Join giveaways, Win giveaways, Reach a level, Earn level XP, Consecutive active days, Active days over 7 days |
+| **Community** | Invite members, Open tickets, Send suggestions |
+| **Tiers** | Complete other quests (bonus tier) |
+| **RPG game** | Monsters killed, bosses downed, raid assaults and damage, items looted, fish caught, items crafted, successful upgrades, shop and black market purchases, coins spent, adventures resolved, daily rewards, Tower floors, monsters and guardians |
+
+### Conditions
+
+Only actions that meet **all** conditions count. Text filters only apply to messages.
+
+* **Allowed channels**, **Excluded channels** and **Categories**.
+* **Required roles (any)** and **Excluded roles**.
+* **Minimum length (characters)** and **Keywords (any)**, comma-separated.
+* **Contains an attachment**, **Contains a link**, **Contains a mention**.
+* **Days of the week** and a time range (**Start hour**, **End hour**), in server time. A start after the end makes the range cross midnight.
+* **Available from** and **Available until**.
+* **Quest to finish first**: the quest stays locked (*After: …*) until the chosen quest is completed.
+
+### Multiple rewards
+
+On top of coins and XP, **Add a reward** stacks as many as you want, each with **Remove**:
+
+* **Discord role**: permanent, or for a **Duration in hours**.
+* **RPG item**: with a **Quantity**.
+* **Giveaway entry**: into a running giveaway.
+* **Custom message**: sent in a **Channel**, or by direct message if you pick none. Variables: `{user}`, `{quest}`, `{target}`.
 
 ---
 
 ## Managing existing quests
 
-Each quest card shows its **target**, its **coins** and **XP** rewards, and its number of **participations**.
+Each quest card shows its **objective**, its rewards (coins, XP, role, item…), any lock and its number of **entries**.
 
-Three actions are available:
+Four actions are available:
 
+* **Edit**: reopens the form.
 * **Disable**: the quest stops being offered without being deleted.
 * **Enable**: puts it back into circulation.
 * **Delete**: removes it permanently.

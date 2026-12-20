@@ -3,7 +3,7 @@ title: Événements & quiz
 description: Organisez des quiz, des CTF et des événements sur inscription, puis pilotez-les en direct depuis le dashboard.
 ---
 
-<p class="doc-lead">Le module <strong>Événements</strong> crée trois types d'animations : des <strong>quiz</strong>, des <strong>CTF</strong> (défis de sécurité) et des <strong>événements personnalisés</strong> avec inscription.</p>
+<p class="doc-lead">Le module <strong>Événements</strong> organise des <strong>quiz</strong>, des <strong>CTF</strong> (défis de sécurité), des <strong>événements personnalisés</strong> avec inscription, un <strong>tournoi rapide</strong>, un <strong>calendrier de l'avent</strong> et une <strong>chasse aux œufs</strong>.</p>
 
 :::note[Où la trouver]
 Section **Modération → Événements** : [Ouvrir les événements ↗](https://dash.kotbo.fr/events).
@@ -20,8 +20,10 @@ Trois indicateurs ouvrent la page : **Total événements**, **En cours** et **Pa
 | --- | --- | --- |
 | **Quiz** | Questions & Réponses | Questions à choix multiples ou réponses libres, pour tester les connaissances de votre communauté. |
 | **CTF** | Hacking & Sécurité | Défis de sécurité informatique avec flags cachés, classement en temps réel et rôles en récompense. |
-| **Tournoi** | Arbre et classement | Arbre à élimination directe ou double, ou poules suivies d'une phase finale. Inscriptions en solo ou par équipes, scores en manches, page publique de suivi et export en image. |
+| **Tournoi rapide** | Arbre et classement | Arbre à élimination directe ou double, ou poules suivies d'une phase finale. Inscriptions en solo ou par équipes, scores en manches, page publique de suivi et export en image. |
 | **Personnalisé** | Inscription & Annonce | Un événement Discord, une annonce soignée et une inscription par formulaire ou par bouton. |
+| **Calendrier de l'avent** | Une case par jour | Un panneau dans un salon : chaque membre ouvre la case du jour et gagne des pièces ou de l'XP, avec une grosse surprise à la fin. |
+| **Chasse aux œufs** | Œufs cachés dans les salons | Des œufs apparaissent au hasard dans les salons choisis : le premier à cliquer le ramasse. Œufs dorés et classement. |
 
 Un événement passe par les statuts **Brouillon**, **Publié**, **En cours**, **Terminé** et **Annulé**.
 
@@ -29,7 +31,7 @@ Un événement passe par les statuts **Brouillon**, **Publié**, **En cours**, *
 
 ## Configurer un événement
 
-La **Configuration Générale** est commune aux trois types :
+La **Configuration Générale** est commune aux événements à inscription (quiz, CTF, personnalisé, tournoi rapide) :
 
 * **Titre de l'événement** et **Description**.
 * **Salon d'Annonce** (ou *Aucun* pour ne rien annoncer).
@@ -48,6 +50,16 @@ Un événement peut se lancer tout seul :
 * **Planifié** : indiquez la **date et l'heure de lancement**.
 
 Le **Statut du déclencheur** indique ensuite s'il est *En attente*, *Déclenché* ou *Échoué*.
+
+### Inscriptions
+
+Pour un événement personnalisé :
+
+* **Places** : les inscriptions se ferment une fois ce nombre atteint (`0` : pas de limite). Avec des équipes, la limite compte des équipes.
+* **Taille des équipes** : `1` pour des inscriptions en solo. Au-delà, le capitaine invite ses coéquipiers.
+* **Rappel aux inscrits** : de 15 minutes à 24 h avant le début, Kotbo les mentionne dans le salon d'annonce. Il demande une date de début et un salon d'annonce.
+
+Les inscrits peuvent aussi se désinscrire. Republier l'annonce la remplace.
 
 ---
 
@@ -70,7 +82,43 @@ Le bouton **Ajouter un défi** crée une entrée avec :
 
 ---
 
-## Tournoi
+## Calendrier de l'avent
+
+Un panneau dans un salon : chaque membre clique **Ouvrir la case du jour** pour gagner une récompense, une fois par jour dans le fuseau du serveur. Le calendrier se termine seul après la dernière case.
+
+**Réglages du calendrier** :
+
+* **Salon du calendrier** : où le panneau est posé à la publication.
+* **Premier jour** et **Nombre de cases** (1 à 31).
+* **Récompense** : **Pièces** (versées seulement si le module Économie est actif) ou **XP de niveau**, avec le **Gain par case** et le **Gain de la dernière case**.
+* **Surprises du jour** : une ligne par case, dans l'ordre (la ligne 1 s'affiche à l'ouverture de la case 1). Une ligne vide n'affiche rien.
+* **Rôle pour toutes les cases** : remis à qui a tout ouvert. Jamais un rôle administrateur, et il doit être sous le rôle du bot.
+
+Le classement du pilotage compte les **Cases ouvertes**.
+
+---
+
+## Chasse aux œufs
+
+Des œufs apparaissent à des heures imprévisibles dans les salons choisis : le premier qui clique le ramasse. La chasse se termine seule à la date de fin.
+
+**Réglages de la chasse** :
+
+* **Début** et **Fin**, et un **Salon d'annonce** facultatif (présentation à la publication, classement final à la fin).
+* **Salons où cacher les œufs** (10 au plus), **Œufs par jour** (en moyenne) et **Durée de vie d'un œuf (minutes)** : un œuf que personne ne trouve s'envole passé ce délai.
+* **Gain par œuf**, en **Pièces** ou en **XP de niveau**.
+* **Chance d'œuf doré (%)** et **Multiplicateur de l'œuf doré**.
+* **Objectif d'œufs** (`0` : aucun) et **Rôle de l'objectif**, remis quand il est atteint.
+
+Le classement du pilotage compte les **Œufs trouvés**.
+
+---
+
+## Tournoi rapide
+
+:::tip[Besoin d'un tournoi plus complet ?]
+Pour enchaîner plusieurs phases, jouer en ronde suisse, aux points ou en salons éliminatoires, utilisez le module [Tournois](../tournois/).
+:::
 
 ### Format du tournoi
 
@@ -117,6 +165,10 @@ Le quiz se joue aussi sur le web. **Page joueurs** ouvre la page où chacun rép
 ### Pour un CTF
 
 L'onglet **Défis** compte les résolutions par défi et liste les **dernières résolutions**. L'onglet **Participants** classe les joueurs par score et par dernière résolution.
+
+### Pour un calendrier de l'avent ou une chasse aux œufs
+
+Le pilotage affiche le total des **Cases ouvertes** ou des **Œufs trouvés**, et classe les participants par cases ouvertes ou œufs trouvés.
 
 ### Pour un événement personnalisé
 

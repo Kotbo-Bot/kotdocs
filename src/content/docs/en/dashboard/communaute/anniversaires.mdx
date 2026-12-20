@@ -1,6 +1,6 @@
 ---
 title: Birthdays
-description: Celebrate members' birthdays on the day, with an announcement, a role, a gift and a monthly calendar.
+description: Celebrate members' birthdays on the day, with an announcement, a direct message, a role, gifts and a monthly calendar.
 ---
 
 import DiscordCommand from '../../../../../components/DiscordCommand.astro';
@@ -58,6 +58,10 @@ Available variables: `{user}` (member mention), `{nom}` (member nickname), `{ser
 * **Image or GIF**: an address starting with `https://`, shown under the message.
 * **Wish button**: members click **Wish a happy birthday** under the announcement, and the celebrated person sees how many wished them well.
 
+### Direct message
+
+**Send a direct message** adds a private message from the bot to the celebrated person, with a **Direct message text** (empty: a default message in the server's language). Members who closed their direct messages get nothing, without disturbing the rest of the celebration.
+
 The **Preview** shows the announcement as it will appear in the channel; **Show the group message** switches to the multi-member version. **Send a test** posts the announcement to the chosen channel, celebrating you, with this page's settings even if not saved.
 
 ---
@@ -66,6 +70,10 @@ The **Preview** shows the announcement as it will appear in the channel; **Show 
 
 * **Birthday role**: worn for 24 hours on the day. The bot refuses a role placed above its own, managed by an integration or granting the Administrator permission.
 * **Coins given** and **XP given**: paid at announcement time, if the [economy](/en/dashboard/economie/economie/) and [levels](/en/dashboard/xp/leveling/) are enabled. 0 for nothing.
+* **XP boost gift**: multiplies the member's XP for 24 hours, from 1.1 up to the limit shown. 0: no boost. It doesn't stack with a server boost: the strongest applies.
+* **Gift role**: given on the day and kept afterwards, unlike the birthday role.
+* **Gift item**: one copy of a shop item. Requires the Economy module.
+* **Member gifts**: a **Send a gift** button under the announcement lets members give their own coins to the celebrated person. They are told privately and the button shows how many gifts there are, with no message in the channel. Requires the Economy module.
 
 :::caution[Discord permission]
 To give the role, Kotbo needs the **Manage Roles** permission, and its own role must sit above the birthday role.
@@ -83,7 +91,7 @@ Choose a **Channel**, optionally a **Message text**, then **Post the message**. 
 
 ### Monthly calendar
 
-With a **Calendar channel**, the bot posts an image of the month there within five minutes, with each member's profile picture on their birthday. It redraws it every day, and when a member changes their date or consent. Only members who agree appear on it.
+With a **Calendar channel**, the bot posts an image of the month there within five minutes, with each member's profile picture on their birthday. It redraws it every day, and when a member changes their date or consent. Only members who agree appear on it. **Show preview** (then refresh) shows the image of the month as the channel will display it.
 
 ### Staff reminder
 

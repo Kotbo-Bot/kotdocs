@@ -1,0 +1,81 @@
+---
+title: Tournois
+description: Organisez des tournois à élimination, en poules, en ronde suisse ou aux points, avec inscriptions sur Discord, tableau en direct et page publique.
+---
+
+<p class="doc-lead">Le module <strong>Tournois</strong> poste un tournoi avec un bouton d'inscription, puis vous saisissez qui gagne : le tableau, le message Discord et la page publique avancent tout seuls.</p>
+
+:::note[Où la trouver]
+Section **Communauté → Tournois** (bêta) : [Ouvrir les tournois ↗](https://dash.kotbo.fr/tournaments).
+Les écritures sont réservées aux administrateurs. Pour un format simple rattaché à un événement, voir le **Tournoi rapide** des [Événements](../evenements/).
+:::
+
+---
+
+## Créer un tournoi
+
+**Nouveau tournoi** ouvre l'éditeur en mode simple. **Créer le brouillon** l'enregistre : rien n'est public tant que vous n'ouvrez pas les inscriptions.
+
+**Infos et inscriptions** :
+
+* **Titre** et **Description** (règles, jeu, récompenses : affichées dans le message Discord).
+* **Salon** où le bot poste le tournoi. Il ne change plus une fois le message posté.
+* **Début prévu** (facultatif) : place le tournoi dans le planning et dans les événements du serveur Discord.
+* **Places** : `0` pour illimité. Quand c'est complet, les membres suivants vont en **liste d'attente**.
+* **Rôles requis** : un seul suffit pour s'inscrire. Vide : tout le monde.
+* **Participants** : **Chacun pour soi** (une place par joueur) ou **Par équipes** (**Joueurs par équipe**). Sur Discord, un capitaine crée l'équipe et donne son code aux autres joueurs.
+* **Qui choisit le gagnant** : **Le staff** (vous saisissez les résultats) ou **Les membres, par vote** : le bot poste un vote par match (**Durée d'un vote**, **Votes en même temps**), idéal pour des films, des jeux ou des logos. Une égalité se règle au tirage au sort.
+* **Rôles qui saisissent les résultats** (facultatif) : ces membres utilisent le bouton **Saisir un résultat** sur Discord sans gérer le serveur.
+
+### Choisir un format
+
+**Formats prêts à l'emploi** : **Élimination directe**, **Double élimination**, **Poules puis arbre**, **Suisse puis arbre**, **Matchs aux points**, **Salons éliminatoires**, **Poules puis Or et Argent**, **Arbre et consolante**. **M'aider à choisir** pose trois questions (nombre de joueurs, duel ou à plusieurs, matchs multiples) et applique le format conseillé.
+
+Un tournoi enchaîne jusqu'à quatre **Phases**, chacune avec son format :
+
+| Format | Principe |
+| --- | --- |
+| **Élimination directe** | Une défaite élimine. Les exemptions vont aux meilleures têtes de série. Option **Petite finale pour la 3e place**. |
+| **Double élimination** | Une première défaite envoie dans le tableau des perdants, la seconde élimine. Option de revanche en grande finale. |
+| **Poules** | Chacun affronte tous les joueurs de sa poule (option aller-retour). Réglez les **Poules**. |
+| **Ronde suisse** | Chaque ronde oppose des joueurs au même bilan, sans revanche, personne n'est éliminé. **Rondes** : `0` pour autant que nécessaire. |
+| **Matchs aux points** | Salons de plusieurs joueurs, chaque manche rapporte des points selon la place (**Points par place**). |
+| **Salons éliminatoires** | Les premiers de chaque salon passent au tour suivant (**Qualifiés par salon**). |
+
+Les réglages communs sont **Matchs en** (BO) et **Finale en**. Pour chaque phase, **Joueurs de la phase** (**Pris dans** : **Inscrits**, ou le classement d'une phase plus haute, **De la place** et **À la place**) permet de fabriquer un tableau Or, un tableau Argent ou une consolante. **Personnaliser le schéma** ouvre le mode avancé ; **Revenir au mode simple** le referme.
+
+L'aperçu, avec des joueurs fictifs tant que personne n'est inscrit, suit chaque réglage et rien n'est enregistré avant le bouton. Le studio signale aussi ce qui cloche (exemptions, poules qui ne tombent pas juste, phases qui se chevauchent) et propose de corriger.
+
+---
+
+## Ouvrir les inscriptions et lancer
+
+1. **Ouvrir les inscriptions** (il faut un salon) : le bot poste le message avec son bouton **S'inscrire**. Les membres inscrits peuvent se retirer, rejoindre la liste d'attente ou créer / rejoindre une équipe.
+2. Dans l'onglet **Participants**, ajoutez des membres, des noms libres (liste collée, un nom par ligne) ou des équipes. Glissez les lignes pour fixer les têtes de série. Une place libérée avant le lancement revient au premier de la liste d'attente, prévenu en message privé. **Forfait** déclare un joueur forfait (ses adversaires gagnent les matchs restants) ; **Annuler le forfait** le rétablit.
+3. **Lancer** ferme les inscriptions et fige les têtes de série. Il faut au moins deux participants. Choisissez **Dans l'ordre de la liste** ou **Par tirage au sort**, avec en option un **Tirage au sort en direct** : les noms sortent un par un, sur la page publique et sur Discord.
+
+Le menu d'actions propose aussi **Lancer** sans passer par les inscriptions, **Rouvrir** (revient aux inscriptions, efface les résultats, les participants restent), **Modifier**, **Dupliquer**, **Annuler le tournoi** et **Supprimer**.
+
+:::caution[Après le lancement]
+Seuls le texte, le nom des phases et les rôles qui saisissent les résultats peuvent encore changer. **Affiches à la main** (avant le lancement) permet de choisir à la main les rencontres du premier tour, ce qui exclut le tirage en direct.
+:::
+
+---
+
+## Saisir les résultats
+
+Les onglets de la fiche : **Tableau**, **À jouer**, **Participants**, **Classement** et **Historique**.
+
+* Dans **Tableau**, cliquez un match pour saisir ou corriger son résultat, ou fixer son heure et son lieu. Le vainqueur avance seul. Corriger un résultat en amont rend caducs ceux qui en dépendent.
+* **À jouer** liste les matchs en attente. **Historique** garde chaque saisie, correction ou effacement.
+* **Classement** montre le classement final, puis **Vainqueur : …** à la fin.
+* **Depuis Discord** : le bouton **Saisir un résultat** du message du tournoi ouvre, pour vous seul, la liste des matchs à jouer. Il est réservé à qui gère le serveur et aux rôles choisis plus haut. **Mon match** montre à chaque joueur son adversaire et la suite, en réponse privée.
+* **Ouvrir des pronostics** (bouton staff) crée un pari du module Paris par match, tranché au premier résultat.
+
+---
+
+## Partager
+
+**Page publique** mène à une page de suivi ouverte à tous, sans compte : tableau, résultats, classement, suivi d'un joueur et tirage en direct, mise à jour toute seule. Le message Discord est lui aussi tenu à jour, avec l'image du tableau. Le bloc **Tournoi** des sites communautaires peut aussi afficher l'état du tournoi.
+
+À la publication, le tournoi est ajouté aux événements planifiés du serveur Discord (à son début prévu). Kotbo a besoin de la permission **Créer des événements** : la page vous avertit s'il ne l'a pas.

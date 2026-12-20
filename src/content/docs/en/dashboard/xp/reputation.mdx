@@ -51,7 +51,7 @@ Kotbo warns when a role was deleted, is managed by an integration or sits above 
 ### Thanks settings
 
 * **Votes per member per day**.
-* **Thank with a reaction**: reacting under a message with the **Thanks emoji** gives its author a point, within the day's votes. A refusal stays silent so the channel doesn't get cluttered.
+* **Thank with a reaction**: reacting under a message with one of the **Thanks emojis** (up to 10, server or standard) gives its author a point, within the day's votes. A refusal stays silent so the channel doesn't get cluttered.
 
 ### Rewards for the thanked member
 
@@ -62,7 +62,7 @@ Kotbo warns when a role was deleted, is managed by an integration or sits above 
 Optional. They limit who can thank, who can be thanked and where, so friends can't pass points back and forth and throwaway accounts can't farm them:
 
 * **Minimum account age** and **Minimum time on the server**;
-* **Wait before thanking the same member**;
+* **Wait before thanking the same member** (in days: `1` = the next day, `0` = no wait, within the daily vote limit);
 * **Excluded roles** and **Excluded channels**.
 
 A refused thanks comes with a clear message, except by reaction.

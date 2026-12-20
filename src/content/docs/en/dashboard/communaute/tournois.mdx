@@ -1,0 +1,81 @@
+---
+title: Tournaments
+description: Run elimination, group, Swiss or points tournaments, with Discord sign-ups, a live bracket and a public page.
+---
+
+<p class="doc-lead">The <strong>Tournaments</strong> module posts a tournament with a sign-up button, then you enter who wins: the bracket, the Discord message and the public page move on by themselves.</p>
+
+:::note[Where to find it]
+**Community → Tournaments** section (beta): [Open tournaments ↗](https://dash.kotbo.fr/tournaments).
+Changes are restricted to administrators. For a simple format tied to an event, see the **Quick tournament** of [Events](../evenements/).
+:::
+
+---
+
+## Create a tournament
+
+**New tournament** opens the editor in simple mode. **Create draft** saves it: nothing is public until you open sign-ups.
+
+**Details and sign-ups**:
+
+* **Title** and **Description** (rules, game, prizes: shown in the Discord message).
+* **Channel** where the bot posts the tournament. It can't change once the message is posted.
+* **Planned start** (optional): puts the tournament in the planning and in the Discord server events.
+* **Spots**: `0` for no limit. Once full, the next members go on the **waitlist**.
+* **Required roles**: one is enough to sign up. Empty: everyone.
+* **Entrants**: **Every player for themselves** (one spot per player) or **Teams** (**Players per team**). On Discord, a captain creates the team and shares its code with the other players.
+* **Who picks the winner**: **Staff** (you enter the results) or **Members, by vote**: the bot posts a vote for each match (**Length of a vote**, **Votes at the same time**), great for movies, games or logos. A tie is settled by a random draw.
+* **Roles that report results** (optional): these members use the **Report a result** button on Discord without managing the server.
+
+### Pick a format
+
+**Ready-made formats**: **Single elimination**, **Double elimination**, **Groups then bracket**, **Swiss then bracket**, **Points matches**, **Elimination lobbies**, **Groups then gold and silver**, **Bracket and consolation**. **Help me choose** asks three questions (number of players, head to head or several per game, several matches each) and applies the suggested format.
+
+A tournament chains up to four **Phases**, each with its own format:
+
+| Format | How it works |
+| --- | --- |
+| **Single elimination** | Lose once and you're out. Byes go to the top seeds. Optional **Third place match**. |
+| **Double elimination** | A first loss sends you to the losers bracket, a second one knocks you out. Optional reset in the grand final. |
+| **Groups** | Everyone plays everyone in their group (optional home and away). Set the **Groups**. |
+| **Swiss** | Each round pairs players with the same record, no rematches, nobody is knocked out. **Rounds**: `0` for as many as needed. |
+| **Points matches** | Lobbies of several players, each game awards points by placement (**Points per placement**). |
+| **Elimination lobbies** | The top players of each lobby move on to the next round (**Advance per lobby**). |
+
+Shared settings are **Best of** and **Final best of**. For each phase, **Players in this phase** (**Taken from**: **Sign-ups**, or the final standings of a higher phase, **From place** and **To place**) lets you build a gold bracket, a silver bracket or a consolation. **Customise the layout** opens advanced mode; **Back to simple mode** closes it.
+
+The preview, with sample players until anyone signs up, follows every setting and nothing is saved until the button. The studio also flags what is off (byes, groups that do not divide evenly, overlapping phases) and offers a fix.
+
+---
+
+## Open sign-ups and start
+
+1. **Open sign-ups** (a channel is required): the bot posts the message with its **Sign up** button. Registered members can withdraw, join the waitlist, or create / join a team.
+2. In the **Participants** tab, add members, free names (pasted list, one name per line) or teams. Drag rows to set the seeds. A spot freed before the start goes to the first person on the waitlist, who is told by direct message. **Withdraw** marks a player as withdrawn (opponents win the remaining matches); **Undo withdrawal** reverts it.
+3. **Start** closes sign-ups and locks the seeds. At least two participants are needed. Pick **In list order** or **Random draw**, optionally with a **Live draw**: names come out one by one, on the public page and on Discord.
+
+The actions menu also offers **Start** without going through sign-ups, **Reopen** (back to sign-ups, clears the results, participants stay), **Edit**, **Duplicate**, **Cancel tournament** and **Delete**.
+
+:::caution[After the start]
+Only the text, the phase names and the roles that report results can still change. **Manual pairings** (before the start) lets you pick the first-round matchups by hand, which rules out the live draw.
+:::
+
+---
+
+## Enter results
+
+The tabs of the tournament page: **Bracket**, **To play**, **Participants**, **Standings** and **History**.
+
+* In **Bracket**, click a match to enter or fix its result, or set its time and place. The winner moves on by itself. Fixing a result upstream voids the ones that depend on it.
+* **To play** lists the pending matches. **History** keeps every entry, correction or clearing.
+* **Standings** shows the final standings, then **Winner: …** at the end.
+* **From Discord**: the **Report a result** button on the tournament message opens, for you only, the list of matches to play. It is reserved to who manages the server and the roles chosen above. **My match** shows each player their opponent and what comes next, in a private reply.
+* **Open predictions** (staff button) creates a Betting module bet per match, settled at the first result.
+
+---
+
+## Share
+
+**Public page** leads to a tracking page open to everyone, no account needed: bracket, results, standings, player follow and live draw, updated automatically. The Discord message is also kept up to date, with the bracket image. The **Tournament** block of community sites can also show the tournament status.
+
+On publication, the tournament is added to the Discord server's scheduled events (at its planned start). Kotbo needs the **Create events** permission: the page warns you if it is missing.

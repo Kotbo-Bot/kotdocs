@@ -33,27 +33,62 @@ Cliquez sur **Nouvelle quête**. Kotbo propose d'abord des **modèles pré-confi
 | **Bavard du jour** | Envoyer 50 messages aujourd'hui | Quotidienne |
 | **Vocaliste** | Passer 30 minutes en vocal | Quotidienne |
 | **Réacteur** | Réagir à 20 messages | Quotidienne |
-| **Champion** | Gagner 3 parties cette semaine | Hebdomadaire |
-| **Philanthrope** | Donner 5 +rep cette semaine | Hebdomadaire |
-| **Créateur** | Créer 3 threads cette semaine | Hebdomadaire |
+| **Fan de concours** | Participer à 3 concours cette semaine | Hebdomadaire |
+| **Cap des 10** | Atteindre le niveau 10 | Hebdomadaire |
+| **Assidu** | Être actif 7 jours d'affilée | Hebdomadaire |
+| **Ambassadeur** | Inviter 3 membres cette semaine | Hebdomadaire |
+| **Journée parfaite** | Terminer 3 quêtes dans la journée | Quotidienne |
 
 L'option **Personnalisée** ouvre le formulaire complet :
 
 <div class="step-list">
   <div class="step-item"><div><h3>Nom et description</h3><p>Ce que verront vos membres.</p></div></div>
-  <div class="step-item"><div><h3>Type</h3><p>Envoyer des messages, Minutes en vocal, Réagir à des messages, Gagner un jeu, Gagner des coins, Donner des +rep, Créer des threads, Répondre à des messages.</p></div></div>
-  <div class="step-item"><div><h3>Fréquence et objectif</h3><p><strong>Quotidienne</strong> ou <strong>Hebdomadaire</strong>, avec le nombre à atteindre.</p></div></div>
-  <div class="step-item"><div><h3>Récompenses</h3><p>Un montant en <strong>coins</strong> et un montant en <strong>XP</strong>.</p></div></div>
+  <div class="step-item"><div><h3>Type</h3><p>Le déclencheur de la quête, rangé par groupes (voir ci-dessous).</p></div></div>
+  <div class="step-item"><div><h3>Période et objectif</h3><p><strong>Quotidienne</strong>, <strong>Hebdomadaire</strong> ou <strong>Personnalisée (heures)</strong>, avec le nombre à atteindre. Cochez <strong>Répétable</strong> pour que la quête reparte de zéro après chaque récompense et la verse plusieurs fois sur la période.</p></div></div>
+  <div class="step-item"><div><h3>Conditions (optionnel)</h3><p>Restreignez ce qui compte, voir plus bas.</p></div></div>
+  <div class="step-item"><div><h3>Récompenses</h3><p><strong>Récompense (coins)</strong>, <strong>XP de niveau</strong> et <strong>XP RPG</strong>, plus autant de récompenses supplémentaires que vous voulez.</p></div></div>
 </div>
+
+### Les types de quête
+
+| Groupe | Types |
+| --- | --- |
+| **Activité** | Envoyer des messages, Répondre à des messages, Minutes en vocal, Réagir à des messages, Créer des fils, Donner des +rep, Gagner un jeu, Gagner des coins |
+| **Concours et niveaux** | Participer à des concours, Gagner des concours, Atteindre un niveau, Gagner de l'XP de niveau, Jours d'activité d'affilée, Jours actifs sur 7 jours |
+| **Communauté** | Inviter des membres, Ouvrir des tickets, Envoyer des suggestions |
+| **Paliers** | Terminer d'autres quêtes (palier bonus) |
+| **Jeu RPG** | Monstres vaincus, boss vaincus, assauts et dégâts de raid, objets ramassés, poissons pêchés, objets fabriqués, améliorations réussies, achats en boutique et au marché noir, pièces dépensées, aventures résolues, récompenses quotidiennes, étages, monstres et gardiens de la Tour |
+
+### Les conditions
+
+Seules les actions qui respectent **toutes** les conditions comptent. Les filtres de texte ne s'appliquent qu'aux messages.
+
+* **Salons autorisés**, **Salons exclus** et **Catégories**.
+* **Rôles requis (un des)** et **Rôles exclus**.
+* **Longueur minimale (caractères)** et **Mots-clés (un des)**, séparés par des virgules.
+* **Contient une pièce jointe**, **Contient un lien**, **Contient une mention**.
+* **Jours de la semaine** et une plage horaire (**Heure de début**, **Heure de fin**), à l'heure du serveur. Un début après la fin fait passer la plage minuit.
+* **Disponible à partir du** et **Disponible jusqu'au**.
+* **Quête à terminer avant** : la quête reste verrouillée (*Après : …*) tant que la quête choisie n'est pas terminée.
+
+### Les récompenses multiples
+
+En plus des coins et de l'XP, **Ajouter une récompense** en empile autant que voulu, chacune avec **Retirer** :
+
+* **Rôle Discord** : permanent, ou pour une **Durée en heures**.
+* **Objet RPG** : avec une **Quantité**.
+* **Inscription à un concours** : à un concours en cours.
+* **Message personnalisé** : envoyé dans un **Salon**, ou en message privé si vous n'en choisissez pas. Variables : `{user}`, `{quest}`, `{target}`.
 
 ---
 
 ## Gérer les quêtes existantes
 
-Chaque carte de quête affiche son **objectif**, ses récompenses en **coins** et en **XP**, ainsi que son nombre de **participations**.
+Chaque carte de quête affiche son **objectif**, ses récompenses (coins, XP, rôle, objet…), son éventuel verrou et son nombre de **participations**.
 
-Trois actions sont disponibles :
+Quatre actions sont disponibles :
 
+* **Modifier** : rouvre le formulaire.
 * **Désactiver** : la quête cesse d'être proposée sans être supprimée.
 * **Activer** : la remet en circulation.
 * **Supprimer** : la retire définitivement.

@@ -57,6 +57,23 @@ The **More options** panel of a button or of the menu sets the rest:
 
 ---
 
+## Activity roles
+
+At the top of the page, the **Activity roles** block gives a role to active members and removes it from those who stop being active. Each rule chooses:
+
+* the **Role**;
+* the **Criterion**: **Messages** or **Voice hours**;
+* **At least**: the threshold to reach, **Over the last days**;
+* **Remove from inactive members**: takes the role away from those who fall back under the threshold.
+
+**Preview** shows how many members will get the role and how many will lose it, before you **Add rule**. **Delete rule** stops it. Rules are rechecked every 3 hours, with at most 25 per server.
+
+:::caution[Safeguards]
+Kotbo refuses a role it can't manage: above its own, a bot role, or one with a sensitive permission. Nothing is removed if the statistics don't cover the whole period, and nothing happens if the **Analytics** module is off.
+:::
+
+---
+
 ## Managing published menus
 
 Each published menu shows as a card, like a mini Discord preview, with its channel, its roles and the number of members per role.

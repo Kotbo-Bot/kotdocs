@@ -57,6 +57,23 @@ Le volet **Options secondaires** d'un bouton ou du menu règle le reste :
 
 ---
 
+## Rôles d'activité
+
+En haut de la page, le bloc **Rôles d'activité** donne un rôle aux membres actifs et le retire à ceux qui ne le sont plus. Chaque règle choisit :
+
+* le **Rôle** ;
+* le **Critère** : **Messages** ou **Heures en vocal** ;
+* **Au moins** : le seuil à atteindre, **Sur les derniers jours** ;
+* **Retirer aux inactifs** : retire le rôle à ceux qui repassent sous le seuil.
+
+**Aperçu** indique combien de membres recevront le rôle et combien le perdront, avant de **Ajouter la règle**. **Supprimer la règle** l'arrête. Les règles sont revérifiées toutes les 3 heures, et il y en a 25 au plus par serveur.
+
+:::caution[Garde-fous]
+Kotbo refuse un rôle qu'il ne peut pas gérer : placé au-dessus du sien, rôle de bot, ou avec une permission sensible. Rien n'est retiré si les statistiques ne couvrent pas toute la période, et rien ne se passe si le module **Analytics** est désactivé.
+:::
+
+---
+
 ## Gérer les menus publiés
 
 Chaque menu publié s'affiche en carte, comme un mini-aperçu Discord, avec son salon, ses rôles et le nombre de membres par rôle.

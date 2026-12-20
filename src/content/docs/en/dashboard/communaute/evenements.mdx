@@ -3,7 +3,7 @@ title: Events & quizzes
 description: Run quizzes, CTFs and sign-up events, then steer them live from the dashboard.
 ---
 
-<p class="doc-lead">The <strong>Events</strong> module creates three kinds of activity: <strong>quizzes</strong>, <strong>CTFs</strong> (security challenges) and <strong>custom events</strong> with sign-ups.</p>
+<p class="doc-lead">The <strong>Events</strong> module runs <strong>quizzes</strong>, <strong>CTFs</strong> (security challenges), <strong>custom events</strong> with sign-ups, a <strong>quick tournament</strong>, an <strong>advent calendar</strong> and an <strong>egg hunt</strong>.</p>
 
 :::note[Where to find it]
 The **Moderation → Events** section: [Open events ↗](https://dash.kotbo.fr/events).
@@ -20,8 +20,10 @@ Three indicators open the page: **Total Events**, **Ongoing** and **Participatio
 | --- | --- | --- |
 | **Quiz** | Questions & Answers | Multiple-choice or free-text questions, to test your community's knowledge. |
 | **CTF** | Hacking & Security | Computer-security challenges with hidden flags, a real-time leaderboard and roles as rewards. |
-| **Tournament** | Bracket and standings | Single or double elimination bracket, or groups followed by playoffs. Solo or team sign-ups, scores in sets, a public tracking page and image export. |
+| **Quick tournament** | Bracket and standings | Single or double elimination bracket, or groups followed by playoffs. Solo or team sign-ups, scores in sets, a public tracking page and image export. |
 | **Custom** | Registration & Announcement | A Discord event, a polished announcement and sign-ups by form or by button. |
+| **Advent calendar** | One box a day | A panel in a channel: each member opens today's box and earns coins or XP, with a big surprise at the end. |
+| **Egg hunt** | Eggs hidden in channels | Eggs pop up at random in the chosen channels: the first to click picks it up. Golden eggs and a leaderboard. |
 
 An event moves through the **Draft**, **Published**, **Ongoing**, **Completed** and **Cancelled** statuses.
 
@@ -29,7 +31,7 @@ An event moves through the **Draft**, **Published**, **Ongoing**, **Completed** 
 
 ## Configuring an event
 
-The **General Configuration** is shared by all three types:
+The **General Configuration** is shared by the events with sign-ups (quiz, CTF, custom, quick tournament):
 
 * **Event title** and **Description**.
 * **Announcement Channel** (or *None* to announce nothing).
@@ -48,6 +50,16 @@ An event can launch by itself:
 * **Scheduled**: set the **launch date and time**.
 
 The **Trigger Status** then reports *Pending*, *Triggered* or *Failed*.
+
+### Sign-ups
+
+For a custom event:
+
+* **Spots**: sign-ups close once this number is reached (`0`: no limit). With teams, the limit counts teams.
+* **Team size**: `1` for solo sign-ups. Above that, the captain invites teammates.
+* **Reminder for attendees**: from 15 minutes to 24 h before the start, Kotbo mentions them in the announcement channel. It needs a start date and an announcement channel.
+
+Attendees can also withdraw their sign-up. Reposting the announcement replaces it.
 
 ---
 
@@ -70,7 +82,43 @@ The **Add a challenge** button creates an entry with:
 
 ---
 
-## Tournament
+## Advent calendar
+
+A panel in a channel: each member clicks **Open today's box** to win a reward, once a day in the server's timezone. The calendar ends on its own after the last box.
+
+**Calendar settings**:
+
+* **Calendar channel**: where the panel is posted on publish.
+* **First day** and **Number of boxes** (1 to 31).
+* **Reward**: **Coins** (only paid when the Economy module is on) or **Level XP**, with the **Reward per box** and the **Last box reward**.
+* **Daily surprises**: one line per box, in order (line 1 shows when box 1 is opened). An empty line shows nothing.
+* **Role for opening every box**: given to whoever opened them all. Never an admin role, and it must sit below the bot's role.
+
+The ranking in the control room counts **Boxes opened**.
+
+---
+
+## Egg hunt
+
+Eggs pop up at unpredictable times in the chosen channels: the first member to click picks one up. The hunt ends on its own at the end date.
+
+**Hunt settings**:
+
+* **Start** and **End**, and an optional **Announcement channel** (introduction on publish, final leaderboard at the end).
+* **Channels to hide eggs in** (10 at most), **Eggs per day** (on average) and **Egg lifetime (minutes)**: an egg nobody finds flies away after this delay.
+* **Reward per egg**, in **Coins** or **Level XP**.
+* **Golden egg chance (%)** and **Golden egg multiplier**.
+* **Egg goal** (`0`: none) and **Goal role**, given when it is reached.
+
+The ranking in the control room counts **Eggs found**.
+
+---
+
+## Quick tournament
+
+:::tip[Need a fuller tournament?]
+To chain several phases, or play Swiss, points matches or elimination lobbies, use the [Tournaments](../tournois/) module.
+:::
 
 ### Tournament format
 
@@ -117,6 +165,10 @@ The quiz can also be played on the web. **Player page** opens the page where eve
 ### For a CTF
 
 The **Challenges** tab counts solves per challenge and lists the **latest solves**. The **Participants** tab ranks players by score and by last solve.
+
+### For an advent calendar or an egg hunt
+
+The control room shows the total **Boxes opened** or **Eggs found**, and ranks participants by boxes opened or eggs found.
 
 ### For a custom event
 

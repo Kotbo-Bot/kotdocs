@@ -28,10 +28,29 @@ La page compte trois onglets : **Concours**, **Modèles** et **Configuration**.
 
 L'**aperçu de l'annonce** montre le message tel qu'il sortira : votre serveur et votre nom d'organisateur, un lot et des participants fictifs. Discord affiche la fin sous forme de compte à rebours qui se met à jour tout seul.
 
+### Les conditions de participation du concours
+
+Sous l'aperçu, le bloc **Conditions de participation** ajoute des conditions propres à ce concours, en plus des règles du serveur (onglet Configuration). Sans condition, le concours est ouvert à tous. Cliquez sur **Ajouter une condition**, choisissez le **Type de condition** et renseignez ses champs :
+
+| Famille | Types proposés |
+| --- | --- |
+| Rôles | **Avoir tous ces rôles**, **Avoir au moins un de ces rôles**, **Ne pas avoir ces rôles** |
+| Profil | **Ancienneté du compte Discord**, **Ancienneté sur le serveur**, **Boost du serveur** (réservé aux boosters, ou boosters exclus), **Avoir une photo de profil**, **Avoir une bannière**, **Porter le tag du serveur**, **Pseudo contenant un texte**, **Statut contenant un texte** |
+| Activité | **Messages envoyés**, **Minutes en vocal**, **Membres invités (encore présents)**, sur une **Période** : Au total, 7 derniers jours, 30 derniers jours ou Depuis le lancement |
+| Progression | **Niveau**, **XP**, **Pièces**, **Réputation** (champ **Minimum**) |
+| Externe | **Avoir voté sur Top.gg**, **Membre d'un autre serveur** (**ID de l'autre serveur** ; Kotbo doit y être présent pour vérifier) |
+
+Toutes les conditions sont obligatoires. Pour qu'**une seule** suffise, donnez le même nom au champ **Groupe « au moins une »** à plusieurs conditions. Une condition incomplète n'est pas enregistrée.
+
+Les conditions s'affichent dans l'annonce. Sous un concours qui en a, un bouton **Vérifier mes conditions** permet à chacun de tester son éligibilité sans s'inscrire : la réponse, visible de lui seul, liste toutes les conditions manquantes. Un membre qui clique sur **Rejoindre** sans les remplir reçoit la même liste.
+
+Les modèles de concours portent aussi les conditions.
+
 ### Les options supplémentaires
 
 Repliées sous **Options supplémentaires**, rarement nécessaires :
 
+* **Créer un événement planifié Discord** : il démarre à l'heure du tirage et disparaît à la clôture. Le bot a besoin de la permission « Créer des événements ».
 * **Tirage strictement égalitaire** : ce concours ignore les rôles avantagés et le bonus de clan, sans rien changer aux réglages du serveur.
 * **Ce giveaway donne aussi des récompenses du module RPG** : pièces, XP RPG ou objet, en plus du lot. La plupart des concours mettent en jeu un lot remis à la main, sans rien toucher à l'économie du serveur.
 * **Exiger la validation du staff avant de remettre le gain**.
@@ -87,7 +106,7 @@ Les règles de participation valent pour **tous** les concours du serveur. L'app
 
 Définit qui peut lancer, clôturer, relancer et supprimer un concours. Ces rôles s'ajoutent aux administrateurs et aux membres ayant **Gérer les messages**, et obtiennent la commande `/giveaway` sur Discord.
 
-Elle porte trois sous-commandes : `/giveaway lancer`, qui accepte le lot, les gagnants, la durée, un modèle, la description, le salon, les récompenses RPG et la validation ; `/giveaway cloturer` et `/giveaway relancer`, qui réclament l'**id** du concours - celui que porte le pied de page de l'annonce.
+Elle porte trois sous-commandes : `/giveaway lancer`, qui accepte le lot, les gagnants, la durée, un modèle, la description, le salon, les récompenses RPG, la validation, l'événement Discord et des conditions rapides (`role`, `niveau`, `messages_min`, `anciennete_compte`, `anciennete_membre`, `vote_topgg`) ; `/giveaway cloturer` et `/giveaway relancer`, qui réclament l'**id** du concours - celui que porte le pied de page de l'annonce.
 
 :::note[Discord traduit cette commande]
 `/giveaway` est l'une des rares commandes localisées : un client réglé en anglais affiche `start`, `end`, `reroll` et des options nommées `prize`, `winners`, `duration`… Les noms français ci-dessus sont ceux d'un client en français.

@@ -36,8 +36,34 @@ The **New automation** button offers to start from a **ready-made template** or 
 | **Block invitations** | Time out anyone posting an invitation link to another server. |
 | **Level reward** | Congratulate a member publicly when they level up. |
 | **Ticket greeting** | Post the guidelines as soon as a support ticket opens. |
+| **Celebrate a reputation milestone** | Announce in a channel the member who reaches 50 reputation points (threshold adjustable). |
+| **Notify the thanked member** | Privately tell them who thanked them, why, and their new total. |
+| **Emoji reaction role** and **Reaction role removal** | Grant a role to whoever reacts to a given message, and take it back when the reaction is removed. Set both on the same message and role. |
+| **Ephemeral messages** | Delete every message of a channel one hour after it is sent. |
+| **Keyword reply** | Reply when a message contains a phrase, at most once a minute per channel. |
+| **Two-step welcome** | Welcome on arrival, then a private message the next day pointing to the rules and introductions. |
+| **Newcomer role** | Grant a "Newcomer" role on arrival, removed after 7 days. |
+| **Boost thanks** | Publicly thank whoever boosts the server, grant them a role and 500 coins. |
+| **Inactive member nudge** | A friendly private message to anyone who has written nothing for 30 days. |
+| **One year on the server** | Celebrate the join anniversary with a message and a veteran role. |
+| **Anti-flood** | Time out for 10 minutes whoever posts 50 messages within the hour, and flag it in the logs. |
+| **Suspicious account** | Note on the profile and flag in the logs a member with a high risk score. |
+| **Warning escalation** | Time out for 24 hours at the third warning, then start over. |
+| **Distress reported** | When AegisAI spots a distress message, open a support ticket. |
+| **Heated channel** | When AegisAI spots a conflict escalation, put the channel in slow mode for 15 minutes. |
+| **Automatic thread** | Open a thread under every message of a channel. |
+| **Introductions channel** | React to every introduction and grant an "Introduced" role. |
+| **Weekly reminder** | Every Monday at 9 am, post a reminder in a channel. |
+| **Sign-up post with buttons** and **Sign-up by button** | Every Monday at 6 pm, a post with "Sign up" and "Unsubscribe" buttons; the second template grants or removes the sign-up role. |
+| **Night closing** and **Morning reopening** | Lock a channel at 11 pm, unlock it at 8 am. |
+| **Poorly rated ticket** | Flag to the staff in the logs a ticket rated 2 stars or less. |
+| **Suggestion approved** | Notify the author by private message and give them 100 coins. |
 
-Templates are ready to use - you only pick the channels and roles.
+Templates are ready to use - you only pick the channels and roles. The **Ready-made templates** button in the editor opens the same library (**Apply this template**).
+
+### Sharing by code
+
+An automation's **Share** button copies a share code (starting with `KWF1.`) to paste on another server. The channels and roles you picked are not included. On the other server, paste the code into **Import a share code**, then click **Import**: pick its channels and roles before saving. If the code contains moderation actions (ban, kick, time out, delete a message), Kotbo warns you: check who they apply to and when before enabling it, especially if the code comes from someone you don't know.
 
 :::caution[A template replaces everything]
 Applying a template to an existing automation **replaces the whole current graph**. Kotbo asks for confirmation.
@@ -197,6 +223,8 @@ In the Steps view, conditions are offered as sentences, and only those the trigg
 In the Graph view the same tests are assembled by hand: **Possède le rôle**, **Salon est**, **Texte contient**, **Texte est égal à**, **Comparer** two numbers, **Calcul**, **Concaténer**, **ET / OU**, **NON**, plus the length of a text or the size of a list.
 
 ### Values
+
+The **Classements du serveur** block (named in French in the editor) provides, whatever the trigger, the top three of the month (messages, voice, thanks) and of the XP ranking, ready to insert in a text. It stays empty when nobody is ranked.
 
 The data blocks provide a **Texte**, a **Nombre**, a **Booléen**, a **Texte composé** (in which context values are inserted), **Un rôle** or **Un salon** from the server, the **Fréquence du membre**, and the properties of the member, the message, the channel or the server.
 

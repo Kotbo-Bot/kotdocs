@@ -1,0 +1,101 @@
+---
+title: Loterie
+description: Organisez des loteries où les membres achètent des tickets, puis laissez le bot tirer les gagnants et remettre les lots.
+---
+
+<p class="doc-lead">Le module <strong>Loterie</strong> publie une annonce avec des boutons d'achat : les membres prennent des tickets (gratuits, payés en pièces ou en objets, ou payés hors Discord), et Kotbo tire les gagnants à l'heure prévue.</p>
+
+:::note[Où la trouver]
+Section **Communauté → Loterie** : [Ouvrir la loterie ↗](https://dash.kotbo.fr/lotteries).
+Les écritures sont réservées aux administrateurs. Les offres en pièces ou en objets demandent que le module **Économie** soit actif (les objets, que le RPG le soit aussi).
+:::
+
+La page propose les onglets **En cours**, **Historique** et **Bilan**, et un encadré **État** : loteries ouvertes, brouillons, tickets en jeu, lots à remettre, demandes en attente.
+
+---
+
+## Créer une loterie
+
+**Nouvelle loterie** ouvre l'éditeur. Chaque ticket donne une chance de gagner, et un membre gagne au plus un lot.
+
+* **Titre** et **Description**, repris dans l'annonce.
+* **Salon** : où le bot poste l'annonce avec ses boutons.
+* **Date du tirage** : le bot tire seul à cette heure. Elle doit être à 5 minutes au moins et 90 jours au plus (7 jours par défaut).
+* **Tickets max par membre** (`0` : illimité) et **Tickets max dans la loterie** (vide : illimité). Une fois le plafond atteint, plus aucun ticket n'est vendu.
+* **Rôles requis** : un seul suffit pour participer. Aucun rôle : ouverte à tous.
+* **Salon des demandes** (voir plus bas) et **Roue animée à l'annonce**.
+
+### Offres de tickets
+
+**Ajouter une offre** (5 au plus). Chaque offre devient un bouton :
+
+| Offre | Ce que paie le membre |
+| --- | --- |
+| Pièces | Un montant de pièces contre des tickets. |
+| **Objet** | Un objet de l'inventaire RPG contre des tickets. |
+| **Gratuit** | Rien : une seule fois par membre, une seule offre de ce type. |
+| **Billet libre** | Un paiement hors de Discord, décrit dans **Billet d'entrée** (ex. : « 5 diamants Minecraft »). |
+
+Pour un billet libre, le membre envoie une demande. Le bot la poste dans le **Salon des demandes** avec des boutons pour l'accepter ou la refuser (réservés à qui gère le serveur), et la page affiche aussi **Demandes en attente** avec **Accepter** et **Refuser**. Les tickets ne comptent qu'une fois la demande acceptée ; celles restées en attente au tirage sont refusées.
+
+### Lots
+
+**Ajouter un lot** (10 au plus). Le premier gagnant tiré reçoit le lot 1, le suivant le lot 2, etc. Un lot est en **Pièces**, en **Objet**, en **Rôle** ou en **Lot libre** (le bot annonce le gagnant, vous remettez le lot vous-même).
+
+### Apparence
+
+**Apparence des boutons et de l'annonce** règle la **Couleur de l'annonce**, l'**Image** (adresse `https://`), le **Texte**, l'**Emoji** et la **Couleur** de chaque bouton, et le bouton **Mes tickets**. Un **Aperçu sur Discord** s'affiche à côté.
+
+**Enregistrer** crée un brouillon : **Créer le brouillon**.
+
+---
+
+## Publier
+
+Le bouton **Publier** demande un salon, au moins une offre, au moins un lot et une échéance suffisamment lointaine, puis poste l'annonce.
+
+:::caution[Figée à la publication]
+Une fois ouverte, les offres, les lots, le salon et les plafonds ne changent plus, car des membres ont payé en les lisant. Le titre, la description, la date du tirage, le salon des demandes, la roue et l'apparence restent modifiables.
+:::
+
+À la publication, la loterie est aussi ajoutée aux événements planifiés du serveur Discord, à l'heure du tirage. Kotbo a besoin de la permission **Créer des événements** : la page vous avertit s'il ne l'a pas. Le nombre de membres intéressés s'affiche sur la carte.
+
+---
+
+## Suivre et tirer
+
+Chaque carte montre le temps restant, les demandes en attente et le remplissage du plafond. Actions : **Modifier**, **Dupliquer**, **Tirer maintenant**, **Annuler la loterie**, **Supprimer** (brouillons), **Statistiques** et **Voir sur Discord**.
+
+* **Tirer maintenant** lance le tirage tout de suite.
+* **Annuler la loterie** rembourse ce qui a été payé. Les billets libres payés hors de Discord, et les objets supprimés depuis, ne peuvent pas être rendus automatiquement : la page vous les signale pour les rembourser à la main.
+* **Fiche d'un participant** : cherchez un membre pour voir ses tickets et ses achats (comptés, en attente, refusés, remboursés).
+
+---
+
+## Le tirage et les lots
+
+Au tirage, le bot choisit un gagnant par rang, annonce les résultats (avec une roue animée si l'option est cochée) et remet les lots :
+
+* les membres partis du serveur sont écartés ;
+* les pièces et les objets sont remis directement ; un rôle passe par Discord ;
+* si un lot n'a pas pu être remis (le gagnant est parti, le bot ne peut pas donner le rôle, l'objet a été supprimé, erreur), la page l'indique et le bot réessaie seul. **Relancer les lots** force une nouvelle tentative ;
+* un lot libre reste **À remettre** jusqu'à **Marquer remis** ;
+* **Nouveau tirage** retire un autre gagnant pour ce rang seulement : les autres gagnants restent, et le gagnant remplacé ne peut pas le regagner.
+
+:::tip[Rôle impossible à donner]
+Si la page signale « Rôles que le bot ne peut pas donner », placez le rôle de Kotbo au-dessus de ces rôles dans les paramètres du serveur, ou choisissez un autre lot.
+:::
+
+---
+
+## Statistiques et bilan
+
+**Statistiques** détaille une loterie : achats, pièces encaissées, tickets vendus par jour et par heure, pic de ventes, offres les plus choisies, plus gros acheteurs et objets encaissés.
+
+L'onglet **Bilan** résume les dernières loteries tirées : combien elles ont retiré ou ajouté de pièces à l'économie, les tickets vendus par loterie et les habitués.
+
+---
+
+## Page publique
+
+**Page publique** et **Copier le lien** mènent à une page visible sans compte : les loteries en cours (lots, tickets en jeu, participants, échéance) et les résultats des dernières loteries tirées. Les tickets s'achètent avec les boutons de l'annonce, sur Discord.

@@ -40,6 +40,8 @@ Dans la barre latérale, ouvrez **Communication → Bienvenue et départs** ([Ou
     <tr><td><code>{'{server}'}</code></td><td>Affiche le nom de votre serveur.</td></tr>
     <tr><td><code>{'{memberCount}'}</code></td><td>Affiche le nombre total de membres.</td></tr>
     <tr><td><code>{'{boostCount}'}</code></td><td>Affiche le nombre de boosts actuel.</td></tr>
+    <tr><td><code>{'{user.created}'}</code></td><td>Affiche la date de création du compte du membre.</td></tr>
+    <tr><td><code>{'{server.human_count}'}</code></td><td>Affiche le nombre de membres sans les bots.</td></tr>
   </tbody>
 </table>
 
@@ -57,6 +59,17 @@ Activez **Activer l'image de bienvenue** pour joindre un bandeau avec l'avatar d
 :::tip
 Choisissez une image large, lisible et peu chargée. Testez son rendu en thème clair et sombre si elle contient du texte.
 :::
+
+## Régler l'apparence du message
+
+Sous le champ du message, le bouton **Apparence** ouvre la fenêtre **Apparence du message de bienvenue** (mise en page, fond de la carte, textes et boutons).
+
+* **Mise en page** : **Message** (texte simple), **Embed**, ou **Components V2**, une mise en page qui réunit texte, carte et boutons.
+* **Fond de la carte** : **Dégradé Kotbo**, **Uni clair**, **Uni sombre** ou **Couleur**. Le texte de la carte s'adapte à la couleur.
+* **Mentionner le membre** : désactivé, le membre est cité sans recevoir de notification.
+* **Autres textes de bienvenue** (**Ajouter un texte**) : un texte est tiré au hasard à chaque arrivée, parmi ceux-ci et le texte principal. Le texte principal peut rester vide pour n'envoyer que la carte.
+* **Boutons** (**Ajouter un bouton**) : jusqu'à 5 boutons qui ouvrent un lien, avec **Texte du bouton**, **Lien du bouton** et un **Emoji du bouton** facultatif.
+* **Supprimer la bienvenue si le membre repart vite** : le message est retiré si le membre quitte le serveur dans les 24 heures.
 
 ## Configurer le message de départ
 
