@@ -36,6 +36,21 @@ Le planning, les réunions, l'annuaire et les évaluations se pilotent depuis la
 
 ---
 
+## Service et panneaux du staff
+
+* `/service prendre`, `/service quitter` : passer **En service** ou **Hors service** ; `/service liste` montre qui est en service, et `/service rôle` choisit le rôle « En service » (administrateur).
+* `/panneau-staff` (permission **Gérer le serveur**) publie un panneau : `rôles` (boutons pour prendre ou retirer jusqu'à 5 rôles en libre-service), `service` (boutons En service / Hors service) ou `commandes` (rappel des commandes de modération). Un rôle libre-service ne doit pas être géré par une intégration, être au-dessus du bot ni porter de permission sensible.
+
+Les panneaux de **liste du staff** se créent dans le dashboard : voir [Rôles du staff](/dashboard/staff/hierarchie/).
+
+---
+
+## Convoquer un membre
+
+`/convoquer` (permission **Modérer les membres**) convoque un membre : il reçoit un message à accuser, un fil d'échange avec propositions de créneau et un salon vocal d'attente. Choisissez la raison, un délai de réponse (1 à 336 h) et l'action à l'échéance sans réponse : prévenir le modérateur, avertir, mettre en sourdine 24 h, ou rien.
+
+---
+
 ## Évaluations
 
 * `/evaluations me` : Votre propre évaluation.

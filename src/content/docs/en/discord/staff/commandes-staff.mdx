@@ -40,6 +40,21 @@ None of the commands below is localised: they are typed the same in both languag
 
 ---
 
+## Duty and staff panels
+
+* `/duty start`, `/duty end`: go **On duty** or **Off duty**; `/duty list` shows who is on duty, and `/duty role` picks the "On duty" role (administrator).
+* `/staff-panel` (**Manage Server** permission) publishes a panel: `roles` (buttons to take or drop up to 5 self-service roles), `duty` (On duty / Off duty buttons) or `commands` (a reminder of the moderation commands). A self-service role must not be managed by an integration, sit above the bot or carry a sensitive permission.
+
+**Staff list** panels are created in the dashboard: see [Staff roles](/en/dashboard/staff/hierarchie/).
+
+---
+
+## Summoning a member
+
+`/summon` (**Moderate Members** permission) summons a member: they get a message to acknowledge, a discussion thread with slot proposals and a waiting voice channel. Pick the reason, a reply deadline (1 to 336 h) and the action if no answer comes: alert the moderator, warn, time out for 24 h, or nothing.
+
+---
+
 ## Evaluations
 
 * `/evaluations me`: Your own evaluation.

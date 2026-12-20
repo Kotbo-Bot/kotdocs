@@ -21,13 +21,16 @@ L'annuaire est un tableau : membre, grade, **Hiérarchies**, **Avertissements** 
 * **Chercher un membre du staff** filtre par nom.
 * Le filtre bascule entre **Tous**, **Actifs**, **Suspendus**, **Tuteurs** et **Avertis**, avec leurs compteurs.
 * **Trier par** **Grade**, **Nom**, **Ancienneté** ou **Activité**.
+* **Liste unique** ou **Grouper par pôle** (sections repliables). Groupé par pôle, **Une fois par personne** affiche chaque membre une seule fois, **Dans chaque pôle** le répète dans chaque pôle où il a un grade.
+
+Les membres d'un pôle qui n'est pas du staff (bénévoles, adhérents) portent le badge **Hors staff** : voir [Rôles du staff](/dashboard/staff/hierarchie/).
 
 ### Ajouter un membre
 
 <div class="step-list">
   <div class="step-item"><div><h3>Cliquez sur Ajouter un membre</h3><p>Le formulaire s'ouvre.</p></div></div>
   <div class="step-item"><div><h3>Désignez l'utilisateur Discord</h3><p>Le champ accepte une mention, un pseudo ou un identifiant Discord ; l'ID se remplit automatiquement.</p></div></div>
-  <div class="step-item"><div><h3>Choisissez le grade global</h3><p>Et, si besoin, cochez <strong>Créer un tutorat</strong> pour lancer immédiatement une période de test encadrée.</p></div></div>
+  <div class="step-item"><div><h3>Choisissez le grade</h3><p>Il est proposé d'après les rôles Discord du membre, sinon le plus bas. <strong>Autres pôles (facultatif)</strong> lui donne un grade dans d'autres pôles dès l'ajout. Cochez <strong>Créer un tutorat</strong> pour lancer immédiatement une période de test encadrée.</p></div></div>
 </div>
 
 ### Importer depuis Discord
@@ -42,7 +45,7 @@ Le bouton **Importer** ajoute d'un coup tous les porteurs d'un rôle Discord dan
 | --- | --- |
 | **Avertir** | Un avertissement interne, qui compte pour la rétrogradation automatique. |
 | **Désigner comme tuteur** / **Retirer le statut de tuteur** | Rend le membre éligible à l'encadrement d'un apprenti. |
-| **Gérer les hiérarchies** | Associe le membre à des hiérarchies secondaires, chacune avec son propre grade. |
+| **Gérer les hiérarchies** | Associe le membre à des hiérarchies secondaires, chacune avec son propre grade (un seul par pôle). Un membre en cumul garde tous ses rôles Discord. |
 | **Suspendre** / **Réintégrer** | Garde le grade et l'historique, mais coupe les permissions staff. Réversible à tout moment. |
 | **Mettre en liste noire** | Retire du staff et bloque tout retour (voir [Discipline](/dashboard/staff/discipline/)). |
 | **Démettre** | Retire le membre du staff. |
@@ -55,13 +58,15 @@ La suspension est faite pour les absences longues ou les situations en cours d'e
 
 ### Le dossier d'un membre du staff
 
-Cliquer sur un membre ouvre son dossier habituel, avec un onglet **Staff** en plus : entrée dans le staff et grade actuel, **En bref** (messages, vocal, sanctions données, score de progression, rythme sur 7 jours, ancienneté), **Hiérarchies**, **Parcours** et **Discipline**, qui rappelle les seuils de rétrogradation et de liste noire. Les boutons **Promouvoir**, **Rétrograder** et **Avertir** y sont aussi.
+Cliquer sur un membre ouvre son dossier habituel, avec un onglet **Staff** en plus : entrée dans le staff et grade actuel, **En bref** (messages, vocal, sanctions données, score de progression, rythme sur 7 jours, ancienneté), **Hiérarchies**, **Habilitations (général et pôles)** (informatives, voir [Rôles du staff](/dashboard/staff/hierarchie/#les-niveaux-dhabilitation)), **Parcours** et **Discipline**, qui rappelle les seuils de rétrogradation et de liste noire. Les boutons **Promouvoir**, **Rétrograder** et **Avertir** y sont aussi.
 
 ---
 
 ## Onglet Organigramme
 
 L'organigramme dessine l'équipe, avec le **Responsable staff global**, les responsables de chaque pôle et leurs membres. Tant qu'aucune hiérarchie n'existe, Kotbo invite à en créer et à y assigner des rôles.
+
+Le sélecteur **Mode** choisit entre **Organigramme** (ci-dessous) et **Canvas libre** (voir [Le canvas libre](#le-canvas-libre)).
 
 * **Organisation** : **Hiérarchie** (les pôles imbriqués), **Par pôle** ou **Par grade**.
 * **Affichage** : **Arbre**, **Horizontal** ou **Plan** (une liste indentée, plus lisible sur téléphone).
@@ -81,6 +86,16 @@ Chaque bloc a aussi un menu (**Placer avant**, **Placer après**, **Rattacher à
 ### Exporter
 
 **Exporter** produit une **Image PNG** (à partager sur Discord), une **Image SVG** (nette à toutes les tailles) ou un **Tableau Excel** (une ligne par membre, avec son pôle, son pôle parent, son grade et son identifiant Discord).
+
+### Le canvas libre
+
+En mode **Canvas libre**, vous placez les pôles où vous voulez, comme sur un tableau blanc :
+
+* **Ajouter un pôle** crée un pôle (nommez-le puis **Créer**), et **Ajouter un sous-pôle** en crée un sous une carte existante ;
+* **Ajouter un cadre** dessine un cadre nommé, redimensionnable, pour regrouper visuellement des pôles ;
+* **Relier** trace un trait d'un pôle à un autre (cliquez le pôle de départ, puis celui d'arrivée). Trois styles : **Rattachement (parent réel)**, **Pointillé (échange sans autorité)** et **Trait ocre (dépendance limitée)**.
+
+Seul le rattachement change la vraie hiérarchie (le parent du pôle, que **Détacher du parent** retire) ; les autres traits et les cadres sont décoratifs. Une **Légende** rappelle les styles. Sans le droit de modifier l'équipe, le canvas reste consultable mais pas modifiable.
 
 ---
 

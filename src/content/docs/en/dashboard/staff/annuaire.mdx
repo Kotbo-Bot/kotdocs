@@ -21,13 +21,16 @@ The directory is a table: member, grade, **Hierarchies**, **Warnings** (with a g
 * **Search a staff member** filters by name.
 * The filter switches between **All**, **Active**, **Suspended**, **Tutors** and **Warned**, with their counters.
 * **Sort by** **Grade**, **Name**, **Tenure** or **Activity**.
+* **Single list** or **Group by team** (collapsible sections). Grouped by team, **Once per person** shows each member a single time, **In every team** repeats them in each team where they hold a grade.
+
+Members of a team that is not part of the staff (volunteers, members) carry the **Not staff** badge: see [Staff roles](/en/dashboard/staff/hierarchie/).
 
 ### Adding a member
 
 <div class="step-list">
   <div class="step-item"><div><h3>Click Add a member</h3><p>The form opens.</p></div></div>
   <div class="step-item"><div><h3>Point to the Discord user</h3><p>The field accepts a mention, a username or a Discord ID; the ID fills in automatically.</p></div></div>
-  <div class="step-item"><div><h3>Pick the global grade</h3><p>And, if needed, tick <strong>Create a tutoring</strong> to start a supervised trial period right away.</p></div></div>
+  <div class="step-item"><div><h3>Pick the grade</h3><p>It is suggested from the member's Discord roles, otherwise the lowest one. <strong>Other departments (optional)</strong> gives them a grade in other teams right from the start. Tick <strong>Create a tutoring</strong> to start a supervised trial period right away.</p></div></div>
 </div>
 
 ### Importing from Discord
@@ -42,7 +45,7 @@ The **Import** button adds every holder of a Discord role to a hierarchy at once
 | --- | --- |
 | **Warn** | An internal warning, which counts towards automatic demotion. |
 | **Designate as Tutor** / **Remove tutor status** | Makes the member eligible to supervise an apprentice. |
-| **Manage hierarchies** | Links the member to secondary hierarchies, each with its own grade. |
+| **Manage hierarchies** | Links the member to secondary hierarchies, each with its own grade (one per team). A member holding several keeps all their Discord roles. |
 | **Suspend** / **Reinstate** | Keeps the grade and history, but cuts staff permissions. Reversible at any time. |
 | **Blacklist** | Removes from staff and blocks any return (see [Discipline](/en/dashboard/staff/discipline/)). |
 | **Dismiss** | Removes the member from staff. |
@@ -55,13 +58,15 @@ Suspension is meant for long absences or situations under review: the member kee
 
 ### A staff member's case file
 
-Clicking a member opens their usual case file, with an extra **Staff** tab: when they joined the staff and their current grade, **At a glance** (messages, voice, sanctions issued, progression score, 7-day pace, tenure), **Hierarchies**, **History** and **Discipline**, which recalls the demotion and blacklist thresholds. The **Promote**, **Demote** and **Warn** buttons are there too.
+Clicking a member opens their usual case file, with an extra **Staff** tab: when they joined the staff and their current grade, **At a glance** (messages, voice, sanctions issued, progression score, 7-day pace, tenure), **Hierarchies**, **Clearances (general and departments)** (for information only, see [Staff roles](/en/dashboard/staff/hierarchie/#clearance-levels)), **History** and **Discipline**, which recalls the demotion and blacklist thresholds. The **Promote**, **Demote** and **Warn** buttons are there too.
 
 ---
 
 ## Org chart tab
 
 The org chart draws the team, with the **Global Staff Head**, each team's leads and their members. While no hierarchy exists, Kotbo invites you to create one and assign roles to it.
+
+The **Mode** selector switches between **Org chart** (below) and **Free canvas** (see [The free canvas](#the-free-canvas)).
 
 * **Organization**: **Hierarchy** (nested teams), **By team** or **By grade**.
 * **Display**: **Tree**, **Horizontal** or **Outline** (an indented list, easier to read on a phone).
@@ -81,6 +86,16 @@ Each block also has a menu (**Place before**, **Place after**, **Attach to a tea
 ### Export
 
 **Export** produces a **PNG image** (to share on Discord), an **SVG image** (sharp at any size) or an **Excel sheet** (one row per member, with their team, parent team, grade and Discord ID).
+
+### The free canvas
+
+In **Free canvas** mode, you place teams wherever you like, as on a whiteboard:
+
+* **Add a team** creates a team (name it then **Create**), and **Add a sub-team** creates one under an existing card;
+* **Add a frame** draws a named, resizable frame to visually group teams;
+* **Connect** draws a line from one team to another (click the starting team, then the target). Three styles: **Attachment (real parent)**, **Dotted (exchange, no authority)** and **Ochre line (limited dependency)**.
+
+Only the attachment changes the real hierarchy (the team's parent, which **Detach from parent** removes); the other lines and the frames are decorative. A **Legend** recalls the styles. Without the right to edit the team, the canvas can be viewed but not changed.
 
 ---
 

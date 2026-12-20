@@ -26,8 +26,8 @@ Applications come from two sources: a [Kotbo form](/en/dashboard/communaute/form
 | Status | Meaning |
 | --- | --- |
 | <span class="dash-badge warn">Pending</span> | Received, not yet handled. |
-| <span class="dash-badge active">Oral Interview</span> | Shortlisted for an interview. |
-| <span class="dash-badge active">Approved</span> | Accepted, staff profile created. |
+| <span class="dash-badge active">In progress</span> | Accepted into the process: it moves forward step by step. |
+| <span class="dash-badge active">Approved</span> | Accepted, profile created in the directory. |
 | <span class="dash-badge kick">Rejected</span> | Turned down by the staff. |
 | <span class="dash-badge kick">Auto-rejected</span> | Filtered out automatically. |
 
@@ -35,21 +35,36 @@ The **Management notes** field lets you add an internal observation on each appl
 
 An **Auto-rejected** application can be taken back with **Accept anyway**.
 
-### Moving to an oral
+### Moving an application forward
 
-The **Move to Oral** button creates a dedicated ticket channel and sends the applicant a direct message. Kotbo pre-fills the **applicant's Discord ID** if they provided a valid one: that ID is what assigns them to the ticket.
+On a **Pending** application, **Move forward** asks for the **candidate's Discord ID** (pre-filled if they provided a valid one) then moves it into the process defined by its form. If the form has no step, it is accepted right away.
 
-### Concluding the interview
+An **In progress** application shows its step (*Oral interview (1/2)*, for example):
 
-**Passed** opens the onboarding form:
+* **Step passed** moves to the next step, and the applicant is informed;
+* on the last step, the button becomes **Accept**;
+* **Failed** rejects the profile, with the **Reason for the failure**, and applies a **one-month** wait before any new application.
 
-* **Assign a tutor**: only tutors of level ≥ 2 are offered.
-* **Onboarding hierarchy** and **Starting hierarchy grade** (both optional).
-* **Interview notes**.
+When a step is set up with a ticket, Kotbo creates the applicant's ticket channel on arriving at that step: that is where the interview takes place (once per application).
 
-The **Validate & Onboard** button creates the *Staff Helper Test* profile and starts the [tutoring](/en/dashboard/staff/tutorat/) track.
+### Accepting
 
-**Failed** rejects the profile and applies a **one-month** wait before any new application.
+**Accept** (last step) opens **Accept the application**:
+
+* **Onboarding hierarchy** and **Starting hierarchy grade** (both optional): by default, the grade set on the form;
+* interview **Notes**.
+
+**Approve & onboard** adds the person to the [directory](/en/dashboard/staff/annuaire/) with their grade, Discord roles and, depending on the team, their trial period: the [tutoring](/en/dashboard/staff/tutorat/) track starts. In a team that is not part of the staff (volunteers), they get their grade without a staff role or a default trial period.
+
+### Setting a form's process
+
+The process is set on the [form](/en/dashboard/communaute/formulaires/#recruitment-forms) linked to recruitment, in the **Process** block:
+
+* **Add a step** (10 at most): a **Step name**, and **Open a ticket** to welcome the applicant there;
+* **Grade on acceptance**: by default **Lowest in the team**;
+* **Trial period (days)**: 0 to 365; on **Auto**, 14 days in a staff team and none outside the staff.
+
+With no step, accepting hires right away.
 
 ### Rejecting
 

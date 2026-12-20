@@ -29,19 +29,39 @@ Le volet **Mes calendriers** affiche ou masque chaque calque. Ceux de l'équipe 
 | **Alertes de couverture** | Les jours où trop de membres du staff sont absents en même temps. |
 | **Présence en vocal** | Le temps passé en vocal par le staff. |
 
-Le groupe **Serveur** ajoute, en lecture seule, ce que le serveur a déjà de daté : **Événements du serveur**, **Fins de giveaways**, **Publications planifiées**, **Fins de périodes de test** et **Fins de sanctions**. Chaque élément renvoie vers sa page pour le modifier.
+Le groupe **Serveur** ajoute, en lecture seule, ce que le serveur a déjà de daté : **Événements du serveur**, **Fins de giveaways**, **Tournois**, **Tirages de loteries**, **Boosts d'XP**, **Publications planifiées**, **Fins de périodes de test** et **Fins de sanctions**. Chaque élément renvoie vers sa page pour le modifier.
 
 Le panneau **Personnes** filtre l'agenda sur un ou plusieurs membres, avec les raccourcis **Moi seulement**, **Aucun** et **Tous**. **Rechercher** trouve un élément sur la période affichée.
 
-L'agenda s'affiche par jour, semaine, mois ou en liste **Agenda** ; sur téléphone, par jour, deux jours ou en liste. Au clavier : ← → pour naviguer, **T** pour aujourd'hui, **D**, **W**, **M** ou **A** pour changer de vue.
+Le sélecteur du haut choisit la vue : **Semaine**, **Équipe**, **Liste** ou **Mois**. **Afficher** ouvre le volet des calendriers et des personnes, **Partager** les [options de partage](#partager-le-planning), et **Nouveau** crée un événement. Au clavier : ← → pour changer de période, **N** pour un nouvel événement.
+
+La vue **Équipe** est la frise d'une journée : une ligne par membre, pour voir d'un coup d'œil qui est disponible, absent ou en réunion, et poser un créneau pour quelqu'un. Sur téléphone, l'écran propose le jour, l'équipe et la liste.
 
 À la souris, une réunion, un appel ou une tâche se déplace d'un créneau ou d'un jour à l'autre, et s'allonge par son bord bas. Au doigt, un balayage horizontal change de période.
 
 La vue **Ma journée** affiche vos échéances du jour et, quand il n'y a rien, la mention *Ta journée est libre !*.
 
+### À poser et à valider
+
+Le volet latéral rassemble ce qu'il reste à traiter :
+
+* **À poser** : les tâches pas encore planifiées. Glissez-en une sur la grille pour lui donner un créneau, ou saisissez **+ Ajouter une tâche**.
+* **À valider** : les absences en attente (celles que vous pouvez décider), avec **Voir sur le planning**, **Valider** et **Refuser**. Sur la grille, une absence à valider apparaît en transparence.
+
+Quand vous déplacez un élément, l'effet se voit tout de suite et un bouton **Annuler** reste affiché quelques secondes avant l'enregistrement.
+
+### Partager le planning
+
+**Partager** propose :
+
+* **Image de la semaine** : un PNG prêt à poster sur Discord, avec un aperçu ;
+* **Récap d'aujourd'hui** : un texte à coller (rendez-vous et absents) ;
+* **Suivre dans mon agenda** : l'abonnement décrit ci-dessous ;
+* **Absences et notes** : un fichier CSV ou JSON à télécharger (les notes ne sont incluses que pour qui a le droit de modérer l'annuaire du staff).
+
 ### S'abonner depuis un autre agenda
 
-**S'abonner depuis un autre agenda** donne un lien iCal personnel : vos réunions, appels, tâches et absences apparaissent dans Google Agenda, Outlook ou le calendrier de votre téléphone, et s'y mettent à jour tout seuls. Dans Google Agenda : **Autres agendas**, **+**, puis **À partir de l'URL**. Dans Outlook : **Ajouter un calendrier**, puis **S'abonner à partir du web**.
+**S'abonner depuis un autre agenda** (ou **Suivre dans mon agenda**) donne un lien iCal personnel : vos réunions, appels, tâches et absences apparaissent dans Google Agenda, Outlook ou le calendrier de votre téléphone, et s'y mettent à jour tout seuls. Dans Google Agenda : **Autres agendas**, **+**, puis **À partir de l'URL**. Dans Outlook : **Ajouter un calendrier**, puis **S'abonner à partir du web**.
 
 :::caution[Ce lien est personnel]
 Quiconque a le lien voit votre planning. Ne le partagez pas.
@@ -70,6 +90,10 @@ La **Répétition** crée la série d'un coup : **Chaque semaine**, **Toutes les
 
 Le type **Événement du serveur** crée, lui, l'événement Discord visible par tout le serveur ; l'annonce et l'inscription se règlent ensuite dans [Événements](/dashboard/communaute/evenements/).
 
+### Le bandeau de la prochaine réunion
+
+Au-dessus de l'agenda, un bandeau annonce votre prochaine réunion (dans les 14 jours). Vous y répondez **Je viens** ou **Absent**, et vous pouvez vous la faire rappeler : **Me le rappeler plus tard** propose **Dans 15 min**, **Dans 1 h**, **Dans 3 h**, **Dans 1 jour** ou **15 min avant la réunion** (jamais après le début).
+
 ### Répondre à une réunion
 
 Sur la fiche d'une réunion où vous êtes attendu, **Tu viens ?** propose **Je viens**, **Je m'excuse** (avec une raison) ou **Absent**. La réponse compte dans la liste des présences, comme celle donnée depuis les boutons Discord.
@@ -84,6 +108,12 @@ Cliquez sur une réunion de l'agenda pour ouvrir sa fiche. Elle passe par les st
 ### Supprimer une réunion
 
 La suppression est définitive. Kotbo demande ensuite s'il faut aussi nettoyer Discord : **Supprimer l'événement Discord**, **Supprimer le message d'annonce** et **Supprimer les notifications internes**.
+
+### Les sondages de date
+
+Pour trouver un créneau sans échanger dix messages, **Sondage de date** (barre du haut) ouvre **Sondages de date**. **Nouveau sondage** demande le **Sujet de la réunion ou de l'appel**, le **Type** (**Réunion** ou **Appel**), la **Durée (min)** (15 à 480) et au moins deux **Créneaux proposés** à venir (20 au plus), ajoutés un à un avec **Ajouter**. **Prévenir en MP** choisit les invités, qui sont notifiés.
+
+Chaque invité répond **Dispo**, **Si besoin** ou **Pas dispo** à chaque créneau. La liste indique pour chaque créneau le nombre de réponses (*N dispo · N si besoin*) et marque le **meilleur créneau** ; un « dispo » pèse deux fois un « si besoin ». **Choisir** clôt le sondage et crée la réunion ou l'appel au créneau retenu, avec les personnes disponibles pour invités. Le créateur ou un gestionnaire peut **Supprimer le sondage**.
 
 ---
 

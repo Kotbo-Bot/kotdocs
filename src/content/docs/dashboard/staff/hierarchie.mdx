@@ -20,7 +20,14 @@ Le bouton **Nouvelle hiérarchie** ouvre un formulaire :
 * **Description** : à quoi sert cette branche.
 * **Couleur (Hex)** et **Emoji / icône**, pour la distinguer visuellement.
 * **Rôle Discord responsable** et **Membre responsable**.
-* **Hiérarchie supérieure** : permet d'imbriquer les branches et de construire l'organigramme.
+* **Hiérarchie supérieure** : permet d'imbriquer les branches et de construire l'organigramme. Une branche rattachée à une autre est un **sous-pôle**, sur autant de niveaux que vous voulez.
+* **Ce pôle fait partie du staff** : désactivez-le pour un pôle de bénévoles ou d'adhérents. Ses membres sont gérés dans l'annuaire (avec le badge **Hors staff**) sans rôle staff, sans accès au dashboard et sans immunité. Un tel pôle demande son propre grade : sans grade, on ne peut pas y recruter.
+* **Rôle Discord du pôle** : un rôle donné automatiquement à tous les membres actifs du pôle, pour simplifier les permissions Discord. **Créer un rôle Discord** le crée pour vous.
+* **Séparateur de rôles** : un rôle placé juste au-dessus du grade le plus haut du pôle, pour ranger la liste des rôles. Choisissez **Aucun séparateur**, un style suggéré (Kotbo crée et nomme le rôle) ou **Utiliser un rôle existant** (jamais renommé). **Recaler les séparateurs** les remet à leur place. Le rôle du bot doit rester au-dessus de ces grades.
+
+:::note[Responsable de pôle]
+Le **Membre responsable** d'un pôle ne gère que ce pôle et ses sous-pôles. Les administrateurs ne sont pas limités.
+:::
 
 :::caution[Supprimer une hiérarchie]
 Les rôles qui lui étaient associés ne sont pas supprimés : ils sont **détachés** et rejoignent la liste *Rôles hors hiérarchie*.
@@ -36,6 +43,7 @@ Le bouton **Nouveau Rôle** associe un grade staff à un rôle Discord.
   <div class="step-item"><div><h3>Choisissez le rôle Discord</h3><p>Le champ de recherche filtre les rôles du serveur. Vous pouvez aussi créer un <strong>rôle personnalisé</strong>, sans équivalent Discord.</p></div></div>
   <div class="step-item"><div><h3>Rattachez-le à une hiérarchie</h3><p>Ou laissez-le hors hiérarchie s'il est global.</p></div></div>
   <div class="step-item"><div><h3>Donnez-lui un poids</h3><p>Le <strong>Poids / Niveau du rôle</strong> décide de sa place dans l'ordre. C'est ce qui permet à Kotbo de savoir ce qu'est une promotion.</p></div></div>
+  <div class="step-item"><div><h3>Accordez une habilitation (facultatif)</h3><p><strong>Habilitation accordée</strong> donne un niveau à qui porte ce grade, dans sa hiérarchie. C'est informatif (voir ci-dessous).</p></div></div>
   <div class="step-item"><div><h3>Marquez le chef si besoin</h3><p>L'option <strong>Chef de hiérarchie</strong> ajoute le badge <strong>Chef</strong> et fait remonter le rôle en tête de l'organigramme.</p></div></div>
 </div>
 
@@ -43,7 +51,7 @@ Le bouton **Nouveau Rôle** associe un grade staff à un rôle Discord.
 
 ## Ordonner les rôles
 
-En tête d'onglet, l'**Échelle de promotion** aligne les grades de gauche à droite : **Promouvoir** fait monter d'un cran vers la droite. Chaque hiérarchie a ensuite sa carte, avec ses grades et leurs titulaires.
+En tête d'onglet, l'**Échelle de promotion** aligne les grades de gauche à droite, pôle par pôle (on ne passe pas d'un pôle à l'autre en promouvant) : **Promouvoir** fait monter d'un cran vers la droite. Chaque hiérarchie a ensuite sa carte, avec ses grades et leurs titulaires.
 
 Les rôles se réorganisent par glisser-déposer à l'intérieur de leur hiérarchie. Kotbo enregistre l'ordre au fil de la manipulation et l'indique par un message *Sauvegarde de l'ordre…*.
 
@@ -59,6 +67,14 @@ Avant de supprimer un grade ou une hiérarchie, Kotbo chiffre ce qu'elle touche 
 
 ---
 
+## Les niveaux d'habilitation
+
+Le bouton **Habilitations** ouvre **Niveaux d'habilitation** : vous créez vos propres niveaux (*N3*, *Confidentiel*…), chacun avec un **Nom du niveau** et un **Rang** (plus il est grand, plus le niveau est élevé). Ils sont **informatifs : ils n'ouvrent aucun accès**, ni sur Discord ni dans le dashboard.
+
+On les attribue depuis la fiche d'un membre (carte **Habilitations (général et pôles)**) : un **Niveau général** et, au besoin, un niveau par pôle avec **Ajouter un accès**. Un niveau choisi à la main remplace celui qui vient du grade.
+
+---
+
 ## Les rôles Discord communs
 
 Trois rôles s'appliquent à tout le staff, quel que soit le grade :
@@ -71,7 +87,7 @@ Trois rôles s'appliquent à tout le staff, quel que soit le grade :
 
 ## Les panneaux « liste du staff »
 
-Un panneau est un message Discord qui liste le staff grade par grade (un titre par grade, puis les membres). Il se met à jour tout seul, en 10 minutes au plus, quand quelqu'un est promu, rétrogradé ou quitte l'équipe.
+Un panneau est un message Discord qui liste le staff grade par grade, du plus haut au plus bas (un titre par grade, puis les membres ; les membres suspendus n'y figurent pas). Il se met à jour tout seul, en 10 minutes au plus, quand quelqu'un est promu, rétrogradé ou quitte l'équipe.
 
 **Nouveau panneau** demande un **Titre** (*L'équipe* par défaut), un **Salon** et la **Hiérarchie** à afficher, ou **Tout le staff (grades principaux)**. Puis **Publier**. Supprimer un panneau retire le message Discord.
 

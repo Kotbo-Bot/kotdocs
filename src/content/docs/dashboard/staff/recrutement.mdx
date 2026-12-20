@@ -26,8 +26,8 @@ Les candidatures arrivent de deux sources : un [formulaire Kotbo](/dashboard/com
 | Statut | Signification |
 | --- | --- |
 | <span class="dash-badge warn">En attente</span> | Reçue, pas encore traitée. |
-| <span class="dash-badge active">Entretien Oral</span> | Retenue pour un entretien. |
-| <span class="dash-badge active">Validé</span> | Acceptée, profil staff créé. |
+| <span class="dash-badge active">En cours</span> | Acceptée pour le parcours : elle avance étape par étape. |
+| <span class="dash-badge active">Validé</span> | Acceptée, profil créé dans l'annuaire. |
 | <span class="dash-badge kick">Refusé</span> | Refusée par le staff. |
 | <span class="dash-badge kick">Auto-Refusé</span> | Écartée automatiquement. |
 
@@ -35,21 +35,36 @@ Le champ **Notes de gestion** permet d'ajouter une observation interne sur chaqu
 
 Une candidature **Auto-Refusée** peut être reprise avec **Accepter quand même**.
 
-### Passer à l'oral
+### Faire avancer une candidature
 
-Le bouton **Passer oral** crée un salon de ticket dédié et envoie un message privé au candidat. Kotbo pré-remplit l'**ID Discord du candidat** s'il en a fourni un valide : c'est cet identifiant qui l'assigne au ticket.
+Sur une candidature **En attente**, **Faire avancer** demande l'**ID Discord du candidat** (pré-rempli s'il en a fourni un valide) puis la fait entrer dans le parcours défini par son formulaire. Si le formulaire n'a pas d'étape, elle est acceptée directement.
 
-### Conclure l'entretien
+Une candidature **En cours** affiche son étape (*Entretien oral (1/2)*, par exemple) :
 
-**Concluant** ouvre le formulaire d'intégration :
+* **Étape validée** passe à l'étape suivante, et le candidat en est informé ;
+* sur la dernière étape, le bouton devient **Accepter** ;
+* **Échec** rejette le profil, avec la **Raison de l'échec**, et applique une attente d'**un mois** avant toute nouvelle candidature.
 
-* **Assigner un tuteur** : seuls les tuteurs de niveau ≥ 2 sont proposés.
-* **Hiérarchie d'intégration** et **Grade hiérarchique de départ** (optionnels).
-* **Notes d'entretien**.
+Quand une étape est configurée avec un ticket, Kotbo crée le salon de ticket du candidat en arrivant à cette étape : c'est là que se tient l'entretien (une seule fois par candidature).
 
-Le bouton **Valider et intégrer** crée le profil *Staff Helper Test* et lance le suivi de [tutorat](/dashboard/staff/tutorat/).
+### Accepter
 
-**Échoué** rejette le profil et applique une attente d'**un mois** avant toute nouvelle candidature.
+**Accepter** (dernière étape) ouvre **Accepter la candidature** :
+
+* **Hiérarchie d'intégration** et **Grade hiérarchique de départ** (optionnels) : par défaut, le grade prévu par le formulaire ;
+* **Notes** d'entretien.
+
+**Valider et intégrer** ajoute la personne à l'[annuaire](/dashboard/staff/annuaire/) avec son grade, ses rôles Discord et, selon le pôle, sa période d'essai : le suivi de [tutorat](/dashboard/staff/tutorat/) démarre. Dans un pôle qui n'est pas du staff (bénévoles), elle reçoit son grade sans rôle staff ni période d'essai par défaut.
+
+### Définir le parcours d'un formulaire
+
+Le parcours se règle sur le [formulaire](/dashboard/communaute/formulaires/#formulaires-de-recrutement) relié au recrutement, dans le bloc **Parcours** :
+
+* **Ajouter une étape** (10 au plus) : un **Nom de l'étape**, et **Ouvrir un ticket** pour y accueillir le candidat ;
+* **Grade à l'acceptation** : par défaut **Le plus bas du pôle** ;
+* **Période d'essai (jours)** : de 0 à 365 ; en **Auto**, 14 jours dans un pôle staff et aucune hors staff.
+
+Sans étape, accepter recrute directement.
 
 ### Refuser
 

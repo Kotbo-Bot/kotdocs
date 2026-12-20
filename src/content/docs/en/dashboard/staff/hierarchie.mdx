@@ -20,7 +20,14 @@ The **New Hierarchy** button opens a form:
 * **Description**: what this branch is for.
 * **Color (Hex)** and **Emoji / Icon**, to tell it apart visually.
 * **Responsible Discord Role** and **Responsible Member**.
-* **Parent hierarchy**: lets you nest branches and build the org chart.
+* **Parent hierarchy**: lets you nest branches and build the org chart. A branch attached to another is a **sub-team**, over as many levels as you like.
+* **This team is part of the staff**: turn it off for a team of volunteers or members. Its members are managed in the directory (with the **Not staff** badge) without a staff role, dashboard access or immunity. Such a team needs its own grade: without one, nobody can be recruited into it.
+* **Pole Discord Role**: a role given automatically to every active member of the team, to simplify Discord permissions. **Create a Discord role** creates it for you.
+* **Role separator**: a role placed right above the team's highest grade, to tidy the role list. Pick **No separator**, a suggested style (Kotbo creates and names the role) or **Use an existing role** (never renamed). **Realign separators** puts them back in place. The bot's role must stay above those grades.
+
+:::note[Team lead]
+A team's **Responsible Member** only manages that team and its sub-teams. Administrators are not limited.
+:::
 
 :::caution[Deleting a hierarchy]
 The roles attached to it are not deleted: they are **detached** and move to the *Roles Outside Hierarchy* list.
@@ -36,6 +43,7 @@ The **New Role** button pairs a staff grade with a Discord role.
   <div class="step-item"><div><h3>Pick the Discord role</h3><p>The search field filters the server's roles. You can also create a <strong>custom role</strong> with no Discord counterpart.</p></div></div>
   <div class="step-item"><div><h3>Attach it to a hierarchy</h3><p>Or leave it outside if it is global.</p></div></div>
   <div class="step-item"><div><h3>Give it a weight</h3><p>The <strong>Role weight / level</strong> decides its place in the order. That is how Kotbo knows what a promotion is.</p></div></div>
+  <div class="step-item"><div><h3>Grant a clearance (optional)</h3><p><strong>Granted clearance</strong> gives a level to whoever holds this grade, within its hierarchy. It is for information only (see below).</p></div></div>
   <div class="step-item"><div><h3>Mark the chief if needed</h3><p>The <strong>Hierarchy chief</strong> option adds the <strong>Chief</strong> badge and pushes the role to the top of the org chart.</p></div></div>
 </div>
 
@@ -43,7 +51,7 @@ The **New Role** button pairs a staff grade with a Discord role.
 
 ## Ordering the roles
 
-At the top of the tab, the **Promotion ladder** lines grades up from left to right: **Promote** moves one step to the right. Each hierarchy then has its own card, with its grades and their holders.
+At the top of the tab, the **Promotion ladder** lines grades up from left to right, team by team (promoting never moves someone from one team to another): **Promote** moves one step to the right. Each hierarchy then has its own card, with its grades and their holders.
 
 Roles can be rearranged by drag and drop within their hierarchy. Kotbo saves the order as you go and says so with a *Saving order…* message.
 
@@ -59,6 +67,14 @@ Before deleting a grade or a hierarchy, Kotbo spells out what it affects: member
 
 ---
 
+## Clearance levels
+
+The **Clearances** button opens **Clearance levels**: you create your own levels (*N3*, *Confidential*…), each with a **Level name** and a **Rank** (the higher, the higher the level). They are **for information only: they grant no access**, on Discord or in the dashboard.
+
+They are assigned from a member's profile (**Clearances (general and departments)** card): a **General level** and, if needed, one level per team with **Add access**. A level picked by hand replaces the one that comes from the grade.
+
+---
+
 ## Shared Discord roles
 
 Three roles apply to the whole staff, whatever the grade:
@@ -71,7 +87,7 @@ Three roles apply to the whole staff, whatever the grade:
 
 ## "Staff list" panels
 
-A panel is a Discord message listing the staff grade by grade (one heading per grade, then the members). It updates itself within 10 minutes when someone is promoted, demoted or leaves the team.
+A panel is a Discord message listing the staff grade by grade, from highest to lowest (one heading per grade, then the members; suspended members are left out). It updates itself within 10 minutes when someone is promoted, demoted or leaves the team.
 
 **New panel** asks for a **Title** (*The team* by default), a **Channel** and the **Hierarchy** to show, or **Whole staff (main grades)**. Then **Publish**. Deleting a panel removes the Discord message.
 
