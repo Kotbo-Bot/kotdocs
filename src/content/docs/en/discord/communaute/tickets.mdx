@@ -3,6 +3,8 @@ title: Using Tickets on Discord
 description: See how members open a ticket and how staff interact with it directly on Discord.
 ---
 
+import DiscordCommand from '../../../../../components/DiscordCommand.astro';
+
 <p class="doc-lead">On Discord, the <strong>Tickets</strong> module gives members a smooth, secure way to reach the server's support team in private.</p>
 
 :::tip[Dashboard configuration]
@@ -45,6 +47,46 @@ Once the request is resolved:
 * The member or the staff clicks the **Close** button.
 * The bot asks for a justification (a closing reason).
 * The Discord channel is locked, archived or deleted after a short safety delay.
+
+---
+
+## The /ticket and /kb commands
+
+Inside a ticket, the `/ticket` subcommands complement the buttons. Only `/ticket open` and `/ticket close` (for the ticket's author) are open to members; the others are reserved for the ticket's staff. Replies are visible to you alone.
+
+| Command | Effect |
+| --- | --- |
+| `/ticket open` | Opens a ticket, including from your direct messages with the bot (`serveur` option). |
+| `/ticket claim`, `info`, `close`, `reopen` | Claim, show the summary, close, reopen. |
+| `/ticket delete`, `archive`, `unarchive` | Delete, archive (the channel becomes read-only), unarchive. |
+| `/ticket lock`, `unlock` | Protect the ticket against deletion (`duree`, `raison` options), or lift the protection. |
+| `/ticket rename`, `add`, `remove` | Rename the channel, add or remove a participant (`cible` option). |
+| `/ticket close-request` | Asks the author to confirm it is sorted, with a delay after which the ticket is closed automatically (1 to 168 h). A message from the author cancels the request. |
+| `/ticket pause`, `resume` | Suspends (1 h to 30 days, or indefinitely) or restores the inactivity reminder, the staff reminder and the automatic closing. |
+| `/ticket note` | Internal note the author never sees. With no text it is shown; with `-` it is erased. |
+| `/ticket move` | Transfers the ticket to another type (`type` option, optional reason), like **Transfer** in the dashboard. |
+| `/ticket rate` | Sends the satisfaction survey to the author. |
+| `/ticket issue` | Creates a GitHub issue from the ticket ([Plus plan](/en/dashboard/communaute/tickets/#github)). |
+| `/ticket summarize`, `draft`, `translate` | AI assistance: summary, reply draft, translation ([Plus plan](/en/dashboard/communaute/tickets/#ai-assistance)). Nothing is sent to the author. |
+
+<DiscordCommand command="/ticket close-request raison:Is the problem solved?" />
+
+<DiscordCommand command="/kb article:How to get a refund" />
+
+`/kb` posts an article of the [knowledge base](/en/dashboard/communaute/tickets/#knowledge-base) in the channel: type the start of its title and pick it from the list (staff only).
+
+---
+
+## Before opening: questions, hours and articles
+
+Before creating the channel, Kotbo can:
+
+* ask the **ticket type's questions**, some of which only show depending on an earlier answer;
+* suggest an **article** that may already answer the request: the member reads it, then chooses to settle for it or open anyway;
+* warn, or even refuse, outside the **support hours**, with the next opening shown in the member's own time;
+* wait for the **approval of several staff members** (up to 3) before creating the channel.
+
+The ticket can then be handed automatically to the least busy staff member.
 
 ---
 

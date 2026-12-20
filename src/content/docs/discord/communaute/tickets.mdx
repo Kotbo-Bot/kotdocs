@@ -3,6 +3,8 @@ title: Utilisation des Tickets sur Discord
 description: Découvrez comment les membres ouvrent un ticket et comment le staff interagit directement sur Discord.
 ---
 
+import DiscordCommand from '../../../../components/DiscordCommand.astro';
+
 <p class="doc-lead">Sur Discord, le module <strong>Tickets</strong> offre une interface fluide et sécurisée pour permettre aux membres d'entrer en relation privée avec l'équipe de support du serveur.</p>
 
 :::tip[Configuration du Dashboard]
@@ -45,6 +47,46 @@ Quand la demande est résolue :
 * Le membre ou le staff clique sur le bouton **Fermer** (`Close`).
 * Le bot demande une justification (motif de fermeture).
 * Le salon Discord est verrouillé, archivé ou supprimé après un court délai de sécurité.
+
+---
+
+## Les commandes /ticket et /kb
+
+Dans un ticket, les sous-commandes de `/ticket` complètent les boutons. Seuls `/ticket open` et `/ticket close` (pour l'auteur du ticket) sont ouverts aux membres ; les autres sont réservées au staff du ticket. Leurs réponses restent visibles de vous seul.
+
+| Commande | Effet |
+| --- | --- |
+| `/ticket open` | Ouvre un ticket, y compris depuis vos messages privés avec le bot (option `serveur`). |
+| `/ticket claim`, `info`, `close`, `reopen` | Prendre en charge, afficher la fiche, fermer, rouvrir. |
+| `/ticket delete`, `archive`, `unarchive` | Supprimer, archiver (le salon passe en lecture seule), désarchiver. |
+| `/ticket lock`, `unlock` | Protéger le ticket contre la suppression (options `duree`, `raison`), ou lever la protection. |
+| `/ticket rename`, `add`, `remove` | Renommer le salon, ajouter ou retirer un participant (option `cible`). |
+| `/ticket close-request` | Demande à l'auteur de confirmer que c'est réglé, avec un délai après lequel le ticket est fermé d'office (1 à 168 h). Un message de l'auteur annule la demande. |
+| `/ticket pause`, `resume` | Suspend (1 h à 30 jours, ou sans limite) ou rétablit la relance d'inactivité, le rappel au staff et la fermeture d'office. |
+| `/ticket note` | Note interne que l'auteur ne voit jamais. Sans texte, elle s'affiche ; avec `-`, elle s'efface. |
+| `/ticket move` | Transfère le ticket vers un autre type (option `type`, motif facultatif), comme **Transférer** dans le dashboard. |
+| `/ticket rate` | Envoie le sondage de satisfaction à l'auteur. |
+| `/ticket issue` | Crée une issue GitHub depuis le ticket ([offre Plus](/dashboard/communaute/tickets/#github)). |
+| `/ticket summarize`, `draft`, `translate` | Assistance IA : résumé, brouillon de réponse, traduction ([offre Plus](/dashboard/communaute/tickets/#assistance-ia)). Rien n'est envoyé à l'auteur. |
+
+<DiscordCommand command="/ticket close-request raison:Le problème est-il réglé ?" />
+
+<DiscordCommand command="/kb article:Comment obtenir un remboursement" />
+
+`/kb` poste dans le salon un article de la [base de connaissances](/dashboard/communaute/tickets/#base-de-connaissances) : tapez le début de son titre et choisissez-le dans la liste (réservé au staff).
+
+---
+
+## Avant l'ouverture : questions, horaires et articles
+
+Avant de créer le salon, Kotbo peut :
+
+* poser les **questions du type de ticket**, dont certaines ne s'affichent que selon une réponse précédente ;
+* proposer un **article** qui répond peut-être déjà à la demande : le membre le lit, puis choisit de s'en contenter ou d'ouvrir quand même ;
+* prévenir, voire refuser l'ouverture, **hors des horaires du support**, avec la prochaine ouverture à l'heure du membre ;
+* attendre l'**accord de plusieurs membres du staff** (jusqu'à 3) avant de créer le salon.
+
+Le ticket peut ensuite être confié automatiquement au membre du staff le moins chargé.
 
 ---
 

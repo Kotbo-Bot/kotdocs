@@ -14,7 +14,7 @@ Section **Équipe → Tickets** : [Ouvrir les tickets ↗](https://dash.kotbo.fr
 Les onglets de gestion et de configuration sont réservés aux administrateurs et aux rôles d'accès configurés.
 :::
 
-La page compte sept onglets : **Tickets**, **Performance**, **Transcriptions**, **Satisfaction**, **Réponses types**, **Liste noire** et **Configuration**.
+La page compte sept onglets : **Tickets**, **Performance**, **Transcriptions**, **Satisfaction**, **Réponses**, **Liste noire** et **Configuration**.
 
 ---
 
@@ -66,6 +66,7 @@ En dessous, la fiche du membre résume son ancienneté, ses rôles, son **Casier
 | **Archiver** / **Désarchiver** | Un ticket archivé **garde son salon**, qui passe en lecture seule. |
 | **Verrouiller** / **Déverrouiller** | Protège le ticket contre la suppression (voir ci-dessous). |
 | **Renommer** | Change le nom du salon Discord. |
+| **Transférer** | Envoie le ticket à une autre équipe : voir [Transférer un ticket](#transférer-un-ticket). Absent pour un ticket en message privé. |
 | **Restaurer** | Recrée le salon d'un ticket supprimé, avec tout l'historique des messages, noms et avatars d'origine. Trois restaurations au plus par ticket ; les pièces jointes d'origine ne sont pas restaurées. |
 | **Supprimer** | Supprime le salon sur Discord et génère une transcription. |
 | **Transférer à la cellule de suivi** | Réservé à la [cellule de suivi](/dashboard/staff/suivi-confidentiel/) : crée un dossier confidentiel avec le motif et la description du ticket, puis ferme le ticket s'il est encore ouvert. |
@@ -76,11 +77,15 @@ En dessous, la fiche du membre résume son ancienneté, ses rôles, son **Casier
 
 Le ticket affiche alors **Protégé contre la suppression**, avec l'auteur et l'échéance du verrou.
 
+### Transférer un ticket
+
+**Transférer** (ticket ouvert ou pris en charge) ouvre **Transférer le ticket** : choisissez la **Catégorie d'arrivée** (un autre type de ticket) et, si vous voulez, un **Motif (facultatif)** montré à la nouvelle équipe. Le salon change de catégorie, l'équipe d'arrivée obtient l'accès et celle d'origine le perd, et la prise en charge est libérée : si l'attribution automatique est active, le ticket est reconfié au membre le moins chargé de la nouvelle équipe. Sur Discord, la même chose se fait avec `/ticket move`.
+
 ### Valider une demande
 
 Avec la validation préalable, une demande n'ouvre aucun salon tant qu'elle n'est pas acceptée. Elle apparaît dans la file **À valider** :
 
-* **Valider la demande** crée le ticket ;
+* **Valider la demande** crée le ticket, une fois le nombre d'**Accords nécessaires** atteint (voir [Validation et verrouillage](#validation-et-verrouillage)) ;
 * **Refuser** demande un **Motif communiqué au membre**, qui reçoit le refus en message privé.
 
 La même décision peut se prendre depuis la carte publiée dans le salon de validation sur Discord.
@@ -91,7 +96,7 @@ La même décision peut se prendre depuis la carte publiée dans le salon de val
 
 L'onglet donne les délais du support en **médiane**, avec le 90e centile pour repérer les tickets oubliés, sur la **Période** choisie. **Comparer à la période d'avant** superpose la période précédente.
 
-* Le bloc **En cours** compte les tickets sans personne attitrée et ceux qui attendent une réponse du staff.
+* Le bloc **À traiter maintenant** résume la file (sans responsable, en attente du staff, hors délai) avec **Voir la file**. Le bloc **En cours** compte les tickets sans personne attitrée et ceux qui attendent une réponse du staff.
 * **Par membre du staff** : tickets pris en charge, délais médians et satisfaction de chacun.
 * **Par type** et **Par étiquette** : où se concentrent les demandes.
 * **Notes reçues** : la répartition des notes de satisfaction.
@@ -105,7 +110,7 @@ L'onglet reprend l'ancienne page **Transcriptions**, dont l'adresse `/transcript
 * un ticket est transcrit quand on le **supprime**, et de nouveau quand on l'**archive**, pour que l'archive reflète son dernier état ;
 * la commande `/transcript` et l'import de messages comme preuves dans un [rapport de sanction](/dashboard/moderation/sanctions/) produisent les transcriptions de salons.
 
-La colonne **Type** distingue les deux : **Ticket** ou `/transcript`. **Consulter** ouvre la transcription complète dans un nouvel onglet.
+La colonne **Type** distingue les deux : **Ticket** ou `/transcript`. **Rechercher un salon ou un message** cherche aussi dans le texte des messages (3 caractères au moins, sur les 300 transcriptions les plus récentes) ; un clic sur un résultat ouvre la transcription à ce message. Le filtre de type sépare **Tickets** et `/transcript`. **Consulter** ouvre la transcription dans un lecteur intégré, avec sa propre recherche, un bouton **Ouvrir dans un nouvel onglet** et **Copier le lien**.
 
 La suppression est réservée à qui gère les réglages du serveur. Une confirmation la précède : la transcription disparaît du tableau de bord et son lien ne marchera plus.
 
@@ -127,7 +132,9 @@ La question de commentaire et la republication des avis sur Discord se règlent 
 
 ---
 
-## Réponses types (onglet Réponses types)
+## Réponses types et articles (onglet Réponses)
+
+L'onglet **Réponses** a deux vues, **Réponses types** et **Articles** (la [base de connaissances](#base-de-connaissances)).
 
 Une **réponse type** met à un clic une réponse que le staff réécrit ticket après ticket, et lui attache ce qui suit d'habitude.
 
@@ -194,6 +201,8 @@ Les réglages sont regroupés en sections dépliables.
 * **Salon de relais des messages privés (mode MP)** : où arrivent les messages des tickets ouverts en message privé.
 * **Autoriser la sur-revendication** : un membre du staff peut reprendre un ticket déjà revendiqué ; **Qui peut sur-revendiquer ?** l'ouvre à *Tout le staff* ou au *Grade supérieur ou égal*.
 * **Prise en charge automatique** : dès qu'un membre du staff écrit dans un ticket ouvert, il en devient le référent.
+* **Attribuer automatiquement les nouveaux tickets** : le ticket va au membre du staff qui en a le moins en cours. Les membres en absence (module [Absences](/dashboard/staff/planning/#déclarer-une-absence)), l'auteur du ticket et ceux qui ont atteint la charge maximale (voir [Quotas](#quotas)) sont ignorés ; sans candidat, le ticket reste libre. Le même choix rejoue après un [transfert](#transférer-un-ticket).
+* **Autres rôles staff de base**, **Rôles de supervision** (voient et gèrent tous les tickets) et **Rôles mentionnés à l'ouverture**, pour répartir le travail entre plusieurs équipes.
 
 Un salon ou un rôle introuvable sur le serveur est signalé : le module ne fonctionne pas tant qu'il pointe dessus.
 
@@ -209,6 +218,7 @@ Le message envoyé à l'ouverture du ticket, avec ses variables (`{type_label}`,
 
 * **Verrouiller jusqu'à la prise en charge** : le salon reste visible par l'auteur et le staff, mais personne n'y écrit tant qu'un membre du staff ne l'a pas pris en charge.
 * **Validation préalable du ticket** : la demande est transmise au staff, et le salon n'est créé qu'après acceptation. Le **Salon de validation** reçoit les cartes de décision (vide : le salon des journaux).
+* **Accords nécessaires** : de **1 (un seul)** à **3 accords**. Il faut autant de membres du staff différents qui valident la demande avant l'ouverture du ticket ; chacun ne vote qu'une fois, et un seul refus suffit à la rejeter.
 
 Chaque type de ticket peut suivre ces réglages ou décider autrement.
 
@@ -222,6 +232,7 @@ Chaque type de ticket peut suivre ces réglages ou décider autrement.
 ### Inactivité
 
 * **Activer les rappels** : un message automatique quand le créateur ne répond plus, après un **Délai (heures)**, avec le texte de votre choix.
+* **Fermer sans réponse** : ferme le ticket si le membre ne répond pas à la relance, après le **Délai après la relance**. Un message du membre remet les compteurs à zéro.
 * **Relancer le staff quand un membre attend** : si personne du staff n'a répondu au membre après le **Délai sans réponse (minutes)**, le bot mentionne la personne qui a pris le ticket, sinon le rôle staff. Une relance par attente, comptée dans les statistiques.
 
 ### Avertissement d'enregistrement
@@ -236,6 +247,8 @@ Deux délais à tenir, suivis dans la liste des tickets et dans la file **Hors d
 * **Résolution (heures)** : entre l'ouverture et la fermeture.
 
 Vide, un délai n'a **Aucun objectif**.
+
+Sous **Alertes**, **Prévenir avant et après l'échéance** envoie un message dans le ticket quand un objectif approche (au responsable du ticket), puis quand il est dépassé (aux superviseurs). **Monter la priorité au dépassement** fait passer le ticket d'un cran de priorité, jusqu'à **Urgente**, au premier dépassement.
 
 ### Quotas
 
@@ -256,6 +269,71 @@ La **Charge maximale par modérateur** compte les tickets pris en charge et enco
 * **Salon des avis** : chaque avis y est republié - note, auteur, staff concerné et commentaire. Vide, rien n'est republié.
 * **Masquer l'auteur de l'avis** : l'avis republié affiche *Membre anonyme*. Le dashboard, lui, continue d'afficher l'auteur.
 
+### Horaires du support
+
+La section **Horaires du support** indique quand l'équipe répond. Pour chaque jour, cochez **Support ouvert** et réglez l'ouverture et la fermeture, dans le fuseau du serveur ; une fermeture avant l'ouverture se termine le lendemain. Les horaires s'affichent sur le panneau, converties à l'heure de chaque membre. Des modèles prêts (**Support**, **Signalement**, **Recrutement**, **Boutique**) préremplissent le texte du panneau.
+
+**Quand le support est fermé** choisit ce qui se passe hors horaires :
+
+* **Prévenir et laisser ouvrir** : le membre est averti, son ticket s'ouvre quand même ;
+* **Refuser l'ouverture** : aucun ticket ne s'ouvre. Les administrateurs peuvent toujours en ouvrir un.
+
+Le **Message hors horaires** (1 000 caractères au plus) accepte `{next}` (prochaine ouverture) et `{relative}` (délai restant) ; vide, un message par défaut s'affiche.
+
+### Assistance IA
+
+:::note[Offre Plus]
+L'assistance IA, le stockage des archives et l'intégration GitHub demandent l'offre complète. Sur l'offre Gratuit, vous pouvez préparer les réglages mais pas les enregistrer.
+:::
+
+**Assistance IA** ajoute trois commandes réservées au staff (voir le [guide Discord](/discord/communaute/tickets/#les-commandes-ticket-et-kb)) : `/ticket summarize`, `/ticket draft` et `/ticket translate`. Activez **Activer /ticket summarize et /ticket draft** : les messages du ticket sont envoyés à Claude (Anthropic) sans les noms des participants, et la réponse n'est montrée qu'au membre du staff qui l'a demandée, jamais au membre.
+
+**Clé API d'IA du serveur** : sans clé, l'assistance utilise celle de Kotbo, limitée à 30 demandes par heure et par serveur. Avec votre **Clé API Anthropic**, les appels sont facturés sur votre compte et la limite monte. La clé est vérifiée et chiffrée, et ne s'affiche plus ensuite ; **Supprimer la clé** remet l'assistance sur celle de Kotbo et coupe la réponse automatique.
+
+**Répondre aux nouveaux tickets** (**Réponse automatique**, clé du serveur obligatoire) : si un article de la [base de connaissances](#base-de-connaissances) répond à la demande, le bot le résume dans le ticket, signalé comme généré par IA, avec un bouton **Parler à un humain**. Sinon, il ne dit rien ; il reste aussi muet pour une plainte, un litige, une sanction ou un paiement.
+
+### Base de connaissances
+
+Les **Articles** (onglet **Réponses**, vue **Articles**) sont les réponses que l'on vous pose souvent. Cliquez sur **Nouvel article** et renseignez le **Titre**, la **Catégorie**, le **Contenu** (Markdown de Discord, 3 500 caractères au plus), les **Mots-clés** séparés par des virgules et **Article actif**. Chaque article indique combien de fois il a été proposé, résolu et posté.
+
+* Le staff poste un article dans un ticket avec `/kb`.
+* **Proposer des articles avant l'ouverture** (section **Base de connaissances** de la configuration) : après le formulaire, si un article correspond à la demande (un de ses mots-clés apparaît dans le texte du membre), le membre le lit avant de confirmer. S'il lui suffit, aucun ticket n'est créé ; sinon il ouvre quand même.
+
+### Transcriptions : contenu, envoi et stockage
+
+Dans la section **Archivage** :
+
+* **La transcription s'arrête** : **À la suppression** (tout le salon) ou **À la fermeture** ;
+* **Écarter les messages d'une période close** : si un ticket est rouvert, les messages postés entre sa fermeture et sa réouverture ne sont pas transcrits ;
+* **Envoyer à l'auteur du ticket** et **Envoyer au staff concerné** : la transcription part aussi en message privé. Le lien reste toujours dans le salon des journaux.
+
+La section **Stockage des archives** (offre Plus) copie chaque nouvelle transcription dans votre propre bucket S3 (AWS, Cloudflare R2, Backblaze B2, MinIO). Renseignez **Adresse du stockage** (le domaine, en https), **Région**, **Bucket**, **Dossier** facultatif, puis l'**Identifiant de clé** et la **Clé secrète**, et activez **Copier les transcriptions**. **Tester la connexion** écrit puis supprime un fichier de test. Les transcriptions déjà existantes ne sont pas copiées, et une copie qui échoue n'est pas retentée : l'état affiche la **Dernière erreur**.
+
+### GitHub
+
+La section **GitHub** (offre Plus) permet au staff de créer une issue depuis un ticket avec `/ticket issue`. Indiquez le **Dépôt** (`propriétaire/dépôt`), un **Jeton d'accès** à portée fine limité à ce dépôt, avec le droit *Issues : lecture et écriture*, et des **Étiquettes** facultatives (elles doivent exister dans le dépôt), puis **Tester l'accès**. Une seule issue par ticket.
+
+:::caution[Aucune donnée du ticket n'est copiée]
+L'issue ne contient que le titre et le résumé écrits par le staff, avec le type et le numéro du ticket : jamais les messages ni le nom du membre. Si le dépôt est public, tout le monde les voit : demandez au staff de n'y mettre aucune donnée personnelle.
+:::
+
+### Web et e-mail
+
+La section **Web et e-mail** ouvre le support hors de Discord :
+
+* **Activer le formulaire web public** : toute personne peut ouvrir un ticket depuis une page web, sans compte Discord. Le **Lien du formulaire** est à copier. La personne suit et alimente son ticket depuis un lien de suivi.
+* **Activer le support par e-mail** : chaque e-mail reçu ouvre ou alimente un ticket. La section donne l'**Adresse e-mail de support**, l'**URL du webhook** et le **Secret du webhook** à brancher sur votre service de réception.
+
+La liste noire, les quotas, les rôles autorisés et la validation préalable s'appliquent comme sur Discord.
+
+### Importer depuis un autre bot
+
+Dans la configuration, la ligne **Importer depuis un autre bot** reprend les tickets ouverts par un autre outil, sans recréer de salon. Choisissez les **Catégories à analyser** (vide : détection automatique d'après le nom, la catégorie et le sujet), lancez **Analyser**, cochez les tickets à reprendre (ceux marqués *À vérifier : auteur deviné* méritent un coup d'œil), puis **Importer**. Vous pouvez poser les boutons Kotbo dans les salons importés et archiver une transcription des tickets déjà fermés.
+
+:::tip[Une fois l'import fait]
+Désactivez les tickets de l'ancien bot, pour que les deux n'agissent pas sur les mêmes salons.
+:::
+
 ### Types de tickets
 
 Plusieurs choix de support (« Signaler un bug », « Question boutique »…). **Ajouter un type** puis réglez :
@@ -272,6 +350,8 @@ Plusieurs choix de support (« Signaler un bug », « Question boutique »…). 
 | --- | --- |
 | **Ligne courte** et **Paragraphe long** | Dans la fenêtre d'ouverture (modal Discord). |
 | **Menu déroulant**, **Boutons radios** et **Fichier joint** | Dans le ticket, juste après sa création : le bot la pose lui-même. |
+
+Chaque question peut être **conditionnelle** : sous **Quand poser cette question**, choisissez *Si la réponse à « … » est…* puis la **Réponse attendue**. Elle n'est posée que si le membre a donné cette réponse à une question précédente de type menu ou boutons radios ; sans condition, elle est posée à tous (**Toujours**).
 
 Les types à choix demandent leurs **Choix / options**, séparés par des virgules ; Discord n'affiche que les 5 premiers en boutons. **Champ obligatoire** force la réponse.
 

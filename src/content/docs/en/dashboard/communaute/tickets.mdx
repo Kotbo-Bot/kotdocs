@@ -14,7 +14,7 @@ The **Team → Tickets** section: [Open tickets ↗](https://dash.kotbo.fr/ticke
 The management and configuration tabs are reserved for administrators and the configured access roles.
 :::
 
-The page has seven tabs: **Tickets**, **Performance**, **Transcripts**, **Satisfaction**, **Macros**, **Blocklist** and **Configuration**.
+The page has seven tabs: **Tickets**, **Performance**, **Transcripts**, **Satisfaction**, **Replies**, **Blocklist** and **Configuration**.
 
 ---
 
@@ -66,6 +66,7 @@ Below, the member card sums up their seniority, roles, **Record** (warns, timeou
 | **Archive** / **Unarchive** | An archived ticket **keeps its channel**, which becomes read-only. |
 | **Lock** / **Unlock** | Protects the ticket against deletion (see below). |
 | **Rename** | Changes the Discord channel's name. |
+| **Transfer** | Sends the ticket to another team: see [Transferring a ticket](#transferring-a-ticket). Not available for a ticket opened by direct message. |
 | **Restore** | Recreates the channel of a deleted ticket, with the whole message history, original names and avatars. Three restores at most per ticket; original attachments are not restored. |
 | **Delete** | Deletes the channel on Discord and generates a transcript. |
 | **Transfer to the follow-up unit** | For the [follow-up unit](/en/dashboard/staff/suivi-confidentiel/) only: creates a confidential case with the ticket's reason and description, then closes the ticket if it is still open. |
@@ -76,11 +77,15 @@ Below, the member card sums up their seniority, roles, **Record** (warns, timeou
 
 The ticket then shows **Protected against deletion**, with who set the lock and when it ends.
 
+### Transferring a ticket
+
+**Transfer** (open or claimed ticket) opens **Transfer the ticket**: pick the **Destination category** (another ticket type) and, if you like, a **Reason (optional)** shown to the new team. The channel moves to the new category, the destination team gets access and the original one loses it, and the claim is released: when automatic assignment is on, the ticket is handed to the least busy member of the new team. On Discord, the same thing is done with `/ticket move`.
+
 ### Approving a request
 
 With approval required, a request opens no channel until it is accepted. It shows up in the **To approve** queue:
 
-* **Approve request** creates the ticket;
+* **Approve request** creates the ticket once the number of **Approvals needed** is reached (see [Approval & locking](#approval--locking));
 * **Reject** asks for a **Reason given to the member**, who receives the rejection by DM.
 
 The same decision can be made from the card posted in the approval channel on Discord.
@@ -91,7 +96,7 @@ The same decision can be made from the card posted in the approval channel on Di
 
 The tab gives support times as **medians**, with the 90th percentile to spot forgotten tickets, over the chosen **Period**. **Compare with previous period** overlays the previous period.
 
-* The **Open now** block counts tickets without an owner and those waiting for a staff reply.
+* The **Needs attention now** block sums up the queue (unassigned, waiting for staff, overdue) with **View the queue**. The **Open now** block counts tickets without an owner and those waiting for a staff reply.
 * **Per staff member**: tickets handled, median times and satisfaction for each one.
 * **By type** and **By tag**: where requests pile up.
 * **Ratings received**: how satisfaction ratings are spread.
@@ -105,7 +110,7 @@ This tab replaces the former **Transcripts** page, whose `/transcripts-list` add
 * a ticket is transcribed when it is **deleted**, and again when it is **archived**, so the archive reflects its last state;
 * the `/transcript` command and importing messages as evidence into a [sanction report](/en/dashboard/moderation/sanctions/) produce channel transcripts.
 
-The **Type** column tells them apart: **Ticket** or `/transcript`. **View** opens the full transcript in a new tab.
+The **Type** column tells them apart: **Ticket** or `/transcript`. **Search a channel or a message** also searches the text of messages (3 characters at least, across the 300 most recent transcripts); clicking a result opens the transcript at that message. The type filter separates **Tickets** and `/transcript`. **View** opens the transcript in a built-in reader, with its own search, an **Open in a new tab** button and **Copy link**.
 
 Only people who manage the server settings can delete one. A confirmation comes first: the transcript disappears from the dashboard and its link stops working.
 
@@ -127,7 +132,9 @@ The comment question and reposting reviews on Discord are set in the [configurat
 
 ---
 
-## Macros (Macros tab)
+## Canned replies and articles (Replies tab)
+
+The **Replies** tab has two views, **Canned replies** and **Articles** (the [knowledge base](#knowledge-base)).
 
 A **macro** puts a reply the staff keeps rewriting one click away, and attaches what usually comes next.
 
@@ -194,6 +201,8 @@ The settings are grouped into collapsible sections.
 * **Direct message relay channel (DM mode)**: where messages from tickets opened by DM arrive.
 * **Allow overclaiming**: a staff member can take over an already claimed ticket; **Who can overclaim?** opens it to *All staff* or *Higher or equal grade*.
 * **Auto-claim on reply**: as soon as a staff member writes in an open ticket, it is claimed by them.
+* **Automatically assign new tickets**: the ticket goes to the staff member with the fewest open tickets. Members on leave (the [Absences](/en/dashboard/staff/planning/#declaring-an-absence) module), the ticket author and anyone at the maximum load (see [Quotas](#quotas)) are skipped; with no candidate, the ticket stays unassigned. The same choice replays after a [transfer](#transferring-a-ticket).
+* **Other base staff roles**, **Supervisor roles** (see and manage every ticket) and **Roles pinged on opening**, to share the work between several teams.
 
 A channel or role that cannot be found on the server is flagged: the module will not work while it points there.
 
@@ -209,6 +218,7 @@ The message sent when the ticket is created, with its variables (`{type_label}`,
 
 * **Lock until claimed**: the channel stays visible to the opener and staff, but nobody can write until a staff member claims it.
 * **Require approval before opening**: the request goes to staff first, and the channel is only created once approved. The **Approval channel** receives the decision cards (empty: the ticket log channel).
+* **Approvals needed**: from **1 (single)** to **3 approvals**. That many different staff members must approve the request before the ticket opens; each votes only once, and a single refusal is enough to reject it.
 
 Each ticket type can follow these settings or override them.
 
@@ -222,6 +232,7 @@ Each ticket type can follow these settings or override them.
 ### Inactivity
 
 * **Enable reminders**: an automatic message when the author stops answering, after a **Delay (hours)**, with the text of your choice.
+* **Close when unanswered**: closes the ticket if the member does not answer the reminder, after the **Delay after the reminder**. A message from the member resets the counters.
 * **Remind staff when a member is waiting**: if no staff member has answered the member after the **Delay without reply (minutes)**, the bot mentions whoever claimed the ticket, otherwise the staff role. One reminder per wait, counted in the statistics.
 
 ### Recording notice
@@ -236,6 +247,8 @@ Two times to keep, tracked in the ticket list and in the **Overdue** queue:
 * **Resolution (hours)**: time between opening and closing.
 
 Empty, a time has **No target**.
+
+Under **Alerts**, **Warn before and after the deadline** posts a message in the ticket when a target is close (to the ticket owner), then when it is missed (to supervisors). **Raise priority on breach** moves the ticket up one level, up to **Urgent**, the first time a target is missed.
 
 ### Quotas
 
@@ -256,6 +269,71 @@ The **Maximum load per moderator** counts tickets claimed and still open; beyond
 * **Reviews channel**: every review is reposted there - rating, author, assigned staff and comment. Empty, nothing is reposted.
 * **Hide the review author**: the reposted review shows *Anonymous member*. The dashboard still shows the author.
 
+### Support hours
+
+The **Support hours** section says when the team answers. For each day, tick **Support open** and set the opening and closing times, in the server's time zone; a closing time before the opening time ends the next day. The hours show on the panel, converted to each member's own time. Ready-made templates (**Support**, **Report**, **Recruitment**, **Shop**) prefill the panel text.
+
+**When support is closed** chooses what happens outside the hours:
+
+* **Warn and let them open**: the member is warned, and their ticket opens anyway;
+* **Refuse new tickets**: no ticket opens. Administrators can always open one.
+
+The **Out-of-hours message** (1,000 characters at most) accepts `{next}` (next opening) and `{relative}` (time left); empty, a default message is shown.
+
+### AI assistance
+
+:::note[Plus plan]
+AI assistance, archive storage and the GitHub integration need the full plan. On the Free plan, you can prepare the settings but not save them.
+:::
+
+**AI assistance** adds three staff-only commands (see the [Discord guide](/en/discord/communaute/tickets/#the-ticket-and-kb-commands)): `/ticket summarize`, `/ticket draft` and `/ticket translate`. Turn on **Turn on /ticket summarize and /ticket draft**: the ticket's messages are sent to Claude (Anthropic) without participant names, and the answer is shown only to the staff member who asked, never to the member.
+
+**Server AI API key**: without a key, assistance uses Kotbo's own, limited to 30 requests per hour per server. With your **Anthropic API key**, calls are billed to your account and the limit is raised. The key is checked and encrypted, and is never shown again; **Delete the key** puts assistance back on Kotbo's key and turns off automatic replies.
+
+**Reply to new tickets** (**Automatic reply**, the server's own key required): if a [knowledge base](#knowledge-base) article answers the request, the bot summarizes it in the ticket, marked as AI generated, with a **Talk to a human** button. Otherwise it says nothing; it also stays silent for a complaint, a dispute, a sanction or a payment.
+
+### Knowledge base
+
+**Articles** (**Replies** tab, **Articles** view) are the answers to questions you get often. Click **New article** and fill in the **Title**, **Category**, **Content** (Discord Markdown, 3,500 characters at most), the comma-separated **Keywords** and **Article enabled**. Each article shows how many times it was suggested, solved and posted.
+
+* Staff post an article in a ticket with `/kb`.
+* **Suggest articles before opening** (**Knowledge base** section of the configuration): after the form, if an article matches the request (one of its keywords appears in the member's text), the member reads it before confirming. If it is enough, no ticket is created; otherwise they open anyway.
+
+### Transcripts: content, delivery and storage
+
+In the **Archiving** section:
+
+* **The transcript stops**: **At deletion** (the whole channel) or **At closure**;
+* **Skip messages from a closed period**: when a ticket is reopened, messages posted between its closure and its reopening are left out;
+* **Send to the ticket opener** and **Send to the staff involved**: the transcript is also sent by direct message. The link always stays in the log channel.
+
+The **Archive storage** section (Plus plan) copies every new transcript into your own S3 bucket (AWS, Cloudflare R2, Backblaze B2, MinIO). Fill in **Storage address** (the domain, over https), **Region**, **Bucket**, an optional **Folder**, then the **Key ID** and **Secret key**, and turn on **Copy transcripts**. **Test the connection** writes then deletes a test file. Existing transcripts are not copied, and a failed copy is not retried: the status shows the **Last error**.
+
+### GitHub
+
+The **GitHub** section (Plus plan) lets staff create an issue from a ticket with `/ticket issue`. Enter the **Repository** (`owner/repo`), a fine-grained **Access token** limited to that repository with the *Issues: read and write* permission, and optional **Labels** (they must exist in the repository), then **Test access**. One issue per ticket.
+
+:::caution[No ticket data is copied]
+The issue only holds the title and summary written by staff, with the ticket's type and number: never the messages or the member's name. If the repository is public, everyone sees them: ask staff to put no personal data in them.
+:::
+
+### Web and email
+
+The **Web and email** section opens support outside Discord:
+
+* **Enable the public web form**: anyone can open a ticket from a web page, without a Discord account. Copy the **Form link**. The person follows and replies to their ticket from a tracking link.
+* **Enable email support**: every email received opens or feeds a ticket. The section gives the **Support email address**, the **Webhook URL** and the **Webhook secret** to plug into your email receiving service.
+
+The blocklist, quotas, allowed roles and prior approval apply as on Discord.
+
+### Import from another bot
+
+In the configuration, the **Import from another bot** row takes over tickets opened by another tool, without recreating channels. Pick the **Categories to scan** (empty: automatic detection from the name, category and topic), run **Scan**, tick the tickets to take over (those marked *Check: author guessed* deserve a look), then **Import**. You can post Kotbo's buttons in the imported channels and save a transcript of already closed tickets.
+
+:::tip[Once imported]
+Disable tickets on the old bot, so both do not act on the same channels.
+:::
+
 ### Ticket types
 
 Several support options ("Report a bug", "Shop question"…). **Add a type** then set:
@@ -272,6 +350,8 @@ Several support options ("Report a bug", "Shop question"…). **Add a type** the
 | --- | --- |
 | **Short line** and **Long paragraph** | In the opening window (Discord modal). |
 | **Dropdown menu**, **Radio buttons** and **File attachment** | In the ticket, right after it is created: the bot asks it itself. |
+
+Each question can be **conditional**: under **When to ask this question**, pick *If the answer to "…" is…* then the **Expected answer**. It is only asked when the member gave that answer to an earlier dropdown or radio-button question; with no condition, everyone gets it (**Always**).
 
 Choice types need their **Choices / options**, comma separated; Discord only renders the first 5 as buttons. **Required field** makes the answer mandatory.
 
