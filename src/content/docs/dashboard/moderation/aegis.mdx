@@ -3,12 +3,16 @@ title: AegisAI
 description: "Faire noter chaque message par l'IA d'AegisAI : retirer les insultes graves, soumettre les cas limites au staff, repérer les conflits, le harcèlement et la détresse."
 ---
 
+import DashboardScreenshot from '../../../../components/DashboardScreenshot.astro';
+
 <p class="doc-lead"><strong>Kotbo × AegisAI</strong> fait noter chaque message par l'IA d'AegisAI, développée par marvideo. Un score de toxicité de 0 à 100 décide de la suite : rien, une vérification par le staff, ou une action immédiate du bot. L'analyse des émotions alimente en plus des alertes de conflit et de détresse, et le climat du serveur dans les statistiques.</p>
 
 :::note[Où la trouver]
 Section **Protection → AegisAI** : [Ouvrir AegisAI ↗](https://dash.kotbo.fr/security/aegis). L'ancienne adresse `/security/filters/ai` y mène aussi.
 La page suit le droit des **Filtres** : qui peut configurer les filtres règle AegisAI, et les modérateurs peuvent trancher les messages à vérifier.
 :::
+
+<DashboardScreenshot file="dashboard-moderation-aegis.webp" alt="Écran AegisAI du dashboard Kotbo" caption="AegisAI dans le dashboard, sur le serveur de démonstration." />
 
 :::note[Offre complète]
 AutoMod est compris dans l'offre Gratuit, AegisAI non. Sur un serveur en Gratuit, la page se règle mais l'IA ne note aucun message tant que le serveur n'est pas abonné. Voir [Offres & facturation](/dashboard/configuration/facturation/).

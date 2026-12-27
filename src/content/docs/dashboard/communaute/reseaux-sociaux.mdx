@@ -3,12 +3,16 @@ title: Réseaux sociaux
 description: "Annoncer sur Discord les vidéos et lives YouTube, les streams Twitch, l'activité de dépôts GitHub et les publications Hugging Face."
 ---
 
+import DashboardScreenshot from '../../../../components/DashboardScreenshot.astro';
+
 <p class="doc-lead">Le module <strong>Réseaux sociaux</strong> surveille des comptes externes et publie une alerte dans un salon Discord à chaque nouveauté : vidéo, Short ou live YouTube, stream Twitch, activité d'un dépôt GitHub, publication sur Hugging Face.</p>
 
 :::note[Où la trouver]
 Section **Communication → Réseaux sociaux** : [Ouvrir les réseaux sociaux ↗](https://dash.kotbo.fr/social-networks). Le module est en **bêta**.
 Les annonces YouTube et Twitch dépendent en plus des modules **YouTube** et **Twitch**. Quand l'un d'eux est éteint, l'onglet l'indique (*Le module … est éteint*) : vos suivis sont gardés, mais rien n'est annoncé.
 :::
+
+<DashboardScreenshot file="dashboard-communaute-reseaux-sociaux.webp" alt="Écran Réseaux sociaux du dashboard Kotbo" caption="Réseaux sociaux dans le dashboard, sur le serveur de démonstration." />
 
 La page compte quatre onglets : **YouTube**, **Twitch**, **GitHub** et **Hugging Face**. Chacun liste ses suivis ; un bouton ouvre la fenêtre d'ajout, et **Modifier** rouvre la même fenêtre sur un suivi existant.
 

@@ -3,12 +3,16 @@ title: Réputation
 description: Laissez vos membres se remercier entre eux, avec des paliers de rôles, des gains et des garde-fous contre les abus.
 ---
 
+import DashboardScreenshot from '../../../../components/DashboardScreenshot.astro';
+
 <p class="doc-lead">Le module <strong>Réputation</strong> permet à vos membres de se remercier entre eux. Contrairement à l'XP, qui récompense la quantité d'activité, la réputation récompense l'utilité perçue par les autres.</p>
 
 :::note[Où la trouver]
 Section **Niveaux → Réputation** : [Ouvrir la réputation ↗](https://dash.kotbo.fr/reputation).
 Les remerciements se donnent depuis Discord, avec `/rep give`, depuis le menu d'un message (**Applications → Actions Kotbo → Donner de la réputation**) ou par réaction si vous l'activez. Les commandes `/rep` sont détaillées dans [Niveaux, classements et réputation](/discord/xp/progression/).
 :::
+
+<DashboardScreenshot file="dashboard-xp-reputation.webp" alt="Écran Réputation du dashboard Kotbo" caption="Réputation dans le dashboard, sur le serveur de démonstration." />
 
 :::note[Ce que le bot refuse]
 Chaque membre dispose d'un nombre de votes par jour, compté dans le fuseau du serveur. On ne peut ni se remercier soi-même, ni remercier un bot.

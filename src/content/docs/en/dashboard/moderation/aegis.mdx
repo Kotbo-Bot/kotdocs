@@ -3,12 +3,16 @@ title: AegisAI
 description: "Have every message scored by AegisAI: remove serious insults, send borderline cases to staff, spot conflicts, harassment and distress."
 ---
 
+import DashboardScreenshot from '../../../../../components/DashboardScreenshot.astro';
+
 <p class="doc-lead"><strong>Kotbo × AegisAI</strong> has every message scored by AegisAI, the AI built by marvideo. A toxicity score from 0 to 100 decides what happens next: nothing, a check by staff, or immediate action by the bot. Emotion analysis also feeds conflict and distress alerts, and the server's tone in the statistics.</p>
 
 :::note[Where to find it]
 The **Protection → AegisAI** section: [Open AegisAI ↗](https://dash.kotbo.fr/security/aegis). The old `/security/filters/ai` address leads there too.
 The page follows the **Filters** permission: whoever can configure filters sets up AegisAI, and moderators can rule on messages to review.
 :::
+
+<DashboardScreenshot file="dashboard-moderation-aegis.webp" alt="AegisAI screen in the Kotbo dashboard" caption="AegisAI in the dashboard, on the demo server." />
 
 :::note[Full plan]
 AutoMod is part of the Free plan, AegisAI is not. On a Free server, the page can be set up but the AI scores no message until the server subscribes. See [Plans & billing](/en/dashboard/configuration/facturation/).

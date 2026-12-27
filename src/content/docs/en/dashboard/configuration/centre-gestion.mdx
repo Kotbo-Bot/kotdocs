@@ -3,12 +3,16 @@ title: Server settings
 description: Set the server's cross-cutting channels and roles, and decide which staff role reaches which dashboard section.
 ---
 
+import DashboardScreenshot from '../../../../../components/DashboardScreenshot.astro';
+
 <p class="doc-lead">The <strong>Management center</strong> gathers the server's cross-cutting settings: the channels and roles several modules share, and each staff role's access rights to the dashboard.</p>
 
 :::note[Where to find it]
 The **Settings → Server settings** section: [Open the management center ↗](https://dash.kotbo.fr/management).
 The page is **restricted to administrators**: it hands out the rights of every other page, and the API enforces the same rule.
 :::
+
+<DashboardScreenshot file="dashboard-configuration-centre-gestion.webp" alt="Server settings screen in the Kotbo dashboard" caption="Server settings in the dashboard, on the demo server." />
 
 Three sections, each addressable by URL: **Overview**, **Channels & Roles** and **Role access**. A **Modules** link points to the [module catalogue](/en/dashboard/configuration/modules/), where enabling happens.
 

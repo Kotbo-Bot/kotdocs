@@ -12,7 +12,11 @@ interface Props {
 const { file, alt, caption, eager = false } = Astro.props;
 
 const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/screenshots/*.{jpeg,jpg,png,gif,webp}');
-const imagePath = `/src/assets/screenshots/${file}`;
+
+const isEnglish = Astro.currentLocale === 'en';
+// Une capture `nom.en.webp` remplace `nom.webp` sur les pages anglaises.
+const english = `/src/assets/screenshots/${file.replace(/\.(\w+)$/, '.en.$1')}`;
+const imagePath = isEnglish && images[english] ? english : `/src/assets/screenshots/${file}`;
 
 if (!images[imagePath]) {
   throw new Error(`"${imagePath}" does not exist in glob: "/src/assets/screenshots/*.{jpeg,jpg,png,gif,webp}"`);
@@ -21,7 +25,6 @@ if (!images[imagePath]) {
 const imageModule = await images[imagePath]();
 const resolvedImage = imageModule.default;
 
-const isEnglish = Astro.url.pathname === '/en' || Astro.url.pathname.startsWith('/en/');
 const t = isEnglish
   ? { openFullSize: 'open at full size', realUi: 'Real interface · demonstration data', zoom: 'Enlarge ↗' }
   : { openFullSize: 'ouvrir en taille réelle', realUi: 'Interface réelle · données de démonstration', zoom: 'Agrandir ↗' };
@@ -112,6 +115,20 @@ const t = isEnglish
   
   .dashboard-screenshot figcaption { margin-top: .7rem; text-align: center; color: var(--sl-color-gray-3); font-size: .74rem; }
   
+  .window-frame:hover { transform: translateY(-3px); }
+
+  /* Apparition au défilement, là où le navigateur sait la faire. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .dashboard-screenshot {
+        animation: screenshot-reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+      }
+    }
+  }
+  @keyframes screenshot-reveal { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+
   @media (max-width: 600px) {
     .dashboard-screenshot { margin-inline: -0.4rem; }
     .screen-label { top: .45rem; font-size: .46rem; }
