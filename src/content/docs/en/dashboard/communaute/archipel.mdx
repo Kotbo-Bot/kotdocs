@@ -1,0 +1,44 @@
+---
+title: The Archipelago
+description: A sea the whole server explores together from Discord, with /archipel.
+---
+
+import DiscordCommand from '../../../../../components/DiscordCommand.astro';
+
+<p class="doc-lead"><strong>The Archipelago</strong> is a sea your server explores together: every move reveals a bit of the chart, with its islands, storms, wrecks and treasures.</p>
+
+:::note[Where to find it]
+**Community → The Archipelago** section: [Open The Archipelago ↗](https://dash.kotbo.fr/archipelago). The module is off by default: turn it on from [Modules](/en/dashboard/configuration/modules/).
+:::
+
+---
+
+## Playing
+
+<DiscordCommand command="/archipel" />
+
+The command opens a panel: everything is played with buttons. The first sea opens as soon as a member runs it.
+
+* Everyone has their own ship, hold and **doubloons**, a currency that belongs to the game only, unrelated to the server economy or RPG. It buys upgrades, sails, decorations and ship companions.
+* The crew shares a bonus at 50% and at 100% explored, then a new sea opens.
+* **Krakens** block the way (up to three depending on sea size) and are driven off together.
+* The **town** near the start grows with cargo donations and pays more at each stage.
+* Each new sea has a mood (sunny, ice, mist, coral or fire) that changes one rule, a riddle treasure and a white whale to photograph.
+* A sailor out of supplies can call for help once a day.
+
+---
+
+## Settings in the dashboard
+
+The page shows the current sea: exploration, estimated time left, top explorers and chart. **Lift the fog** reveals it for you only.
+
+Under **Settings**:
+
+* **Size of upcoming seas**: **Small** (about 5 regular players), **Medium** (about 12) or **Large** (about 25). The current sea keeps its size.
+* **Announcement channel**: a message at 50%, then a picture souvenir when the sea ends.
+
+**A member's doubloons** lets you give or take them. **Move to a new sea** closes a sea that no longer advances.
+
+:::caution
+Closing a sea cannot be undone: the 100% bonus is not paid. Everyone keeps their ship, hold and doubloons.
+:::

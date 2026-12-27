@@ -30,6 +30,8 @@ The search field accepts a **name**, a **server nickname** or a **Discord ID**.
 * **Copy link to this view** copies an address that reopens the list with its filters: handy for sharing it with the staff.
 * **Reset the filters** clears everything.
 
+When a search finds nothing, Kotbo suggests which filters to lift to get results.
+
 ### Acting on several members
 
 **Select** switches the list to selection mode: click the cards to tick them, or **Select this page** (50 members at most at a time), then pick a role and click **Add role** or **Remove role**. Kotbo asks for confirmation, applies the change through Discord, records it in the dashboard log and reports the result (changed, unchanged, failed). **Done** leaves selection mode.
@@ -65,6 +67,10 @@ They open from a server tag, here or in [Statistics](/en/dashboard/general/analy
 * **Members**: who wears the tag on your server, and how their activity compares with the rest of the server.
 * **Moderation**: these holders' sanctions and toxic messages, compared with the rest of the server.
 * **Emojis & Stickers**: the server's own, and the ones used on yours.
+
+### Markers and comparison
+
+Each card flags active sanctions, warnings from the last 30 days and whether there is a staff note. In selection mode, tick **exactly two members** then **Compare**: both profiles show side by side (activity, progression, community, moderation).
 
 ---
 
@@ -103,3 +109,5 @@ When [AegisAI](/en/dashboard/moderation/aegis/) is on, a card also sums up the t
 :::tip[From other pages]
 A member's case file also opens by clicking their name on the [Sanctions](/en/dashboard/moderation/sanctions/), [Logs](/en/dashboard/moderation/logs/), [Suspicious accounts](/en/dashboard/moderation/double-comptes/) or [Tickets](/en/dashboard/communaute/tickets/) pages. The case file's **Full profile** link leads to this page.
 :::
+
+**Message search** finds this member's messages in the channels you can read, with or without a search text, and opens them on Discord. On a first search Discord may still be indexing the server.

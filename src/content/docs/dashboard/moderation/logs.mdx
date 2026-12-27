@@ -1,91 +1,94 @@
 ---
 title: Journaux
-description: Consultez le journal d'événements Discord en temps réel et choisissez un salon de logs pour chaque type d'événement.
+description: Consultez les actions de votre équipe et les événements Discord, figez des transcriptions et choisissez où chaque journal est publié.
 ---
 
-<p class="doc-lead">La page <strong>Logs Discord</strong> enregistre ce qui se passe sur votre serveur : messages supprimés, arrivées, sanctions, mouvements vocaux, changements de salons et de rôles. Elle sert autant à consulter l'historique qu'à décider où chaque événement est publié.</p>
+<p class="doc-lead">La page <strong>Journaux</strong> réunit tout ce qui s'est passé sur votre serveur : les actions de votre équipe, les événements Discord et les transcriptions.</p>
 
 :::note[Où la trouver]
-Section **Modération → Journaux** : [Ouvrir les logs ↗](https://dash.kotbo.fr/logs).
+Section **Modération → Journaux** : [Ouvrir les journaux ↗](https://dash.kotbo.fr/logs).
 Kotbo a besoin de la permission **Voir le journal d'audit** et d'un accès en écriture aux salons de logs.
+L'ancienne page **Actions du staff** est désormais la source **Actions staff** d'ici.
 :::
 
 ---
 
-## Onglet Journal
+## Choisir ce que vous regardez
 
-Quatre compteurs résument la période : **Total**, **Utilisateurs**, **Unique** et **Sources**.
+**Source des journaux**, dans l'en-tête, bascule entre :
 
-Le tableau **Événements** affiche les colonnes **Heure**, **Acteur**, **Action**, **Salon**, **Catégorie**, **Description des détails** et **Type**.
+* **Actions staff** : ce que l'équipe a fait avec le dashboard et le bot.
+* **Événements Discord** : messages, arrivées, vocal, sanctions.
+* **Modifications** : l'état **avant** et **après** des messages, membres, rôles et salons modifiés.
+* **AutoMod** : les déclenchements de l'AutoMod de Discord. Voir [Filtres](/dashboard/moderation/automod/#sanction-de-kotbo-et-automod-discord).
+* **Transcriptions** : les copies figées (voir plus bas).
 
-* Le champ **Recherche rapide** accepte une action, des détails, un module ou un utilisateur.
-* Un compteur indique le nombre d'événements affichés sur le total.
-* Le bouton **Ouvrir le casier** mène directement au dossier de modération du membre concerné.
-
-Si rien ne s'affiche, Kotbo suggère de modifier vos filtres de recherche.
-
----
-
-## Onglet Audit & diff
-
-Cet onglet conserve chaque modification de message, de membre, de rôle ou de salon avec son état **avant** et **après**.
-
-* Filtrez par **type** (Message édité, Membre modifié, Rôle modifié, Salon modifié, Permissions de salon), par **auteur** ou par plage de dates.
-* Le bouton **Voir les différences** affiche la comparaison avant/après, avec le nombre d'ajouts et de suppressions. Pour les permissions, Kotbo distingue **Autorisées**, **Refusées** et **Remises en héritage**.
-
-Dans la **Configuration de l'audit**, vous pouvez activer la capture des états avant/après, choisir ce qui est capturé (messages, membres, rôles, salons), exclure des salons et fixer une **conservation en jours** (`0` conserve indéfiniment).
+**Affichage** propose la **Chronologie**, jour par jour, ou la vue **Par membre**, qui montre l'activité de chaque personne.
 
 ---
 
-## Onglet Configuration
+## Filtrer
 
-:::note[Onglet réservé]
-Cet onglet n'apparaît que pour les membres autorisés à gérer les paramètres du serveur. Les modérateurs ne voient que **Journal** et **Modifications du serveur**.
-:::
+* La recherche accepte une personne, une action ou un salon.
+* Les filtres **Qui**, **Module** et **Salon** se cumulent ; **Tout effacer** les retire.
+* Les raccourcis (**Tout**, **Sensibles**, **Sanctions**, **Rôles et grades**, **Configuration**, **Messages**, **Membres**, **Vocal**, **Salons**) filtrent en un clic. **Sensible** marque ce qui touche à la sécurité, aux accès ou à un bannissement.
+* La période se choisit sur 7, 30 ou 90 jours, ou avec des dates **Personnalisées**. La bande d'activité permet de cliquer sur un pic.
+* **Vues enregistrées** garde un filtrage sous un nom, en **Privée**, **Équipe** ou par **Lien**.
 
-### Salon par défaut
-
-Définissez le **Salon par défaut** : Kotbo y publie tout ce qui n'a pas de salon à part.
-
-### Salons ignorés
-
-Le champ **Salons ignorés** retire des salons de la journalisation : aucun événement de message (suppression, édition, purge) ni de vocal (arrivée, départ, déplacement) venant de ces salons ne sera journalisé, l'enregistrement du contenu des messages compris. Les fils suivent l'exclusion de leur salon parent.
-
-:::note[La collecte continue]
-C'est la journalisation qui est coupée, pas la collecte : les statistiques et le casier des membres ne changent pas.
-:::
-
-### Affichage et mémoire
-
-* **Format des journaux** : la façon dont chaque journal s'affiche dans Discord. **Standard** (champs en colonnes), **Encadré** (champs en blocs cités, plus lisible sur téléphone) ou **Compact** (une ligne de texte).
-* **Copier les pièces jointes supprimées** : quand un message est supprimé, ses fichiers sont recopiés sous le journal (4 fichiers et 10 Mo au plus).
-* **Mémoire des messages** : combien de temps Kotbo garde le contenu des messages pour pouvoir le montrer quand ils sont supprimés ou modifiés (1, 2, 6, 12 ou 24 h ; 2 h par défaut). Les longs textes supprimés ou modifiés sont joints en fichier `.txt`.
-
-### Un salon par famille
-
-Sous **Un salon par famille**, choisissez un salon pour chaque famille de journaux : **Messages**, **Membres**, **Modération**, **Vocaux**, **Salons**, **Rôles**, **Serveur**, **Emojis et réactions**, **AutoMod et filtres**, **Sécurité** et **Doubles comptes et vérification**. Laissé vide, la famille utilise le salon par défaut.
-
-### Réglage par événement
-
-Chaque type de journal se publie ou se coupe **individuellement** et peut avoir son propre salon. Le compteur indique combien de types sont publiés sur le total et combien ont un salon à part.
-
-* La recherche (**Chercher un type de journal**) et le filtre **Afficher** (*Tous*, *Publiés*, *Coupés*, *Salon à part*) retrouvent un type en un geste.
-* Chaque famille a ses raccourcis **Tout publier** et **Tout couper**.
-* **Tester** envoie un message d'essai dans le salon prévu pour ce type. Enregistrez d'abord : le test utilise le réglage enregistré.
-* Un type marqué **Boutons d'action** porte des boutons sur lesquels le staff doit cliquer : le couper laisse ces demandes en attente sans que personne ne les voie.
-* Un type marqué **Posté par Discord** (les alertes natives de l'AutoMod) est posté par Discord lui-même ; le réglage s'applique aux règles AutoMod dès l'enregistrement.
-* Si un module a son propre salon, il passe avant le choix fait ici. Sans salon par défaut ni salon pour le type, rien ne part.
-
-Les types de journaux couvrent notamment les messages (supprimé, modifié, suppression en masse), les membres (arrivée, départ, rôles, pseudo, avatar, boost, **tag de serveur**), la modération (expulsion, bannissement, débannissement, exclusion), le vocal (connexion, déconnexion, déplacement, micro et sourdine serveur, panneau vocal), les salons et rôles, les emojis et réactions, ainsi que les blocages de Kotbo Vision. Les boutons **Salon**, **Rôle** et **Emoji** des journaux de création ou de modification ouvrent les fiches `/channel info`, `/role info` et `/emojis info` (voir [Outils de modération](/discord/moderation/outils/)).
-
-:::tip[Séparer les journaux]
-Envoyez les événements de modération dans un salon réservé au staff, et gardez le salon par défaut pour le reste. Vos modérateurs retrouveront plus vite les sanctions au milieu du bruit des connexions vocales.
-:::
-
-N'oubliez pas d'enregistrer : Kotbo confirme par le message *Réglages des événements enregistrés.*
+Les jours les plus anciens s'affichent avec **Afficher les jours précédents**. Cochez **Toujours tout déployer les journaux** pour tout voir sans cliquer.
 
 ---
 
-## Onglet AutoMod Discord
+## Lire une entrée
 
-Les déclenchements de l'AutoMod natif de Discord, sur 7, 30 ou 90 jours. Voir [Filtres](/dashboard/moderation/automod/#sanction-de-kotbo-et-automod-discord).
+Cliquez sur une ligne pour ouvrir son détail : qui, quand, le module, le salon et les modifications. De là vous pouvez :
+
+* ouvrir la fiche d'un membre ou d'un rôle ;
+* **Annuler l'action** quand elle est réversible, puis **Rétablir l'action** ;
+* **Transcrire autour** pour créer une transcription centrée sur cette action ;
+* **Copier le lien de cette action**.
+
+---
+
+## Exporter
+
+**Exporter** propose un **Export rapide en CSV** de la vue affichée, ou **Configurer l'export…** pour choisir le format, les colonnes, la vue filtrée ou toute la période, et **Pseudonymiser les membres**.
+
+---
+
+## Transcriptions
+
+Une transcription fige les logs d'une période, par exemple pour servir de preuve. **Créer une transcription** demande un titre, les sources (**Modération**, **Serveur**, **Tickets et staff**, **Logs personnalisés et workflows**), le début et la fin, et au besoin un salon, un membre, des types d'événements ou les messages supprimés. Le bouton existe aussi sur la fiche d'un membre et d'une sanction.
+
+L'original reste en lecture seule. **Créer une copie modifiable** permet de :
+
+* **Retirer** ou **Rétablir** des entrées, une par une ou par sélection (Ctrl pour ajouter, Maj pour une plage) ;
+* **Masquer un champ** ou **Pseudonymiser** les membres ;
+* ajouter une **Note du staff**, lue par quiconque ouvre la transcription ;
+* **Re-synchroniser** la copie avec les logs.
+
+Vous pouvez ensuite la **Partager** par lien public (expiration de 24 h, 7 jours, 30 jours ou jamais, avec **Connexion Discord requise** si vous voulez), l'**Exporter** en JSON ou HTML, ou l'**Envoyer dans un salon**.
+
+:::caution
+Un lien public donne accès au contenu de la transcription à quiconque le possède. **Révoquer** le coupe. Les données déjà purgées ne peuvent pas être récupérées.
+:::
+
+---
+
+## Réglages des journaux
+
+Le bouton **Réglages** ouvre [les réglages des journaux ↗](https://dash.kotbo.fr/logs/settings). Il faut le droit de modifier les réglages des journaux.
+
+### Rendu dans Discord
+
+Le format vaut pour tout le serveur : **Standard**, **Encadré** (plus lisible sur téléphone) ou **Compact**. Un aperçu montre le message tel qu'il arrivera. Vous y réglez aussi la copie des pièces jointes supprimées (4 fichiers et 10 Mo au plus) et la durée pendant laquelle Kotbo garde le contenu des messages (1, 2, 6, 12 ou 24 h ; 2 h par défaut).
+
+### Salons
+
+Le **salon par défaut** reçoit tout ce qui n'a pas de salon plus précis. Vous pouvez donner un salon à chaque famille de journaux, et ignorer des salons : rien n'y est journalisé, mais les statistiques et le casier ne changent pas.
+
+### Types de journaux
+
+Chaque type se publie ou se coupe séparément et peut avoir son **Salon dédié**. La recherche et les filtres **Tous**, **Activés**, **Désactivés** et **Salon dédié** le retrouvent ; **Envoyer un test** utilise le réglage enregistré. Sans salon par défaut ni salon pour le type, rien ne part.
+
+N'oubliez pas d'enregistrer.

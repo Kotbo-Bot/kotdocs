@@ -121,6 +121,8 @@ Kotbo must be able to **see the channel** and **write in it**. Without both perm
 Mentions written in a pinned message notify nobody: the bot neutralises them when sending. An `@everyone` will not ping your server on every repost.
 :::
 
+An optional **End date** removes the message when it expires and sets its configuration to inactive.
+
 ---
 
 ## 4. Counters
@@ -207,9 +209,15 @@ As soon as a channel is created, Kotbo posts a **management message** with butto
 
 **Panel presentation** sets how that message is shown: the **Panel mode** (V1, classic embed in columns; V2, what the bot sends today), its components, the layout and colours of the channel's state, and where the **Owner mention** goes. **Per-generator presentation** lets each generator have its own settings; turning it off erases nothing.
 
+The panel's **Status** button sets the voice channel status. Banned words are rejected in both the name and the status.
+
 ### Active channels
 
 **Active temporary channels** lists open channels, with their creator, members and reservation. Administrators can **Rename** them, change the reservation and **Close channel**.
+
+### Statistics
+
+The **Statistics** tab shows, over the period, channels created, creators, average lifetime, time spent in voice, creations per day, top creators and the split by category.
 
 ---
 

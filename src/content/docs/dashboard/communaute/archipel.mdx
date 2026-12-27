@@ -1,0 +1,44 @@
+---
+title: L'Archipel
+description: Une mer que tout le serveur explore ensemble depuis Discord, avec /archipel.
+---
+
+import DiscordCommand from '../../../../components/DiscordCommand.astro';
+
+<p class="doc-lead"><strong>L'Archipel</strong> est une mer que le serveur explore ensemble : chaque déplacement dévoile un bout de carte, avec ses îles, tempêtes, épaves et trésors.</p>
+
+:::note[Où la trouver]
+Section **Communauté → L'Archipel** : [Ouvrir L'Archipel ↗](https://dash.kotbo.fr/archipelago). Le module est désactivé par défaut : activez-le depuis [Modules](/dashboard/configuration/modules/).
+:::
+
+---
+
+## Jouer
+
+<DiscordCommand command="/archipel" />
+
+La commande ouvre un panneau : tout se joue aux boutons. La première mer s'ouvre dès qu'un membre la lance.
+
+* Chacun a son bateau, sa cale et ses **doublons**, une monnaie propre au jeu, sans lien avec l'économie ni le RPG du serveur. Ils paient les améliorations, les voiles, les décorations et les compagnons de bord.
+* L'équipage partage un bonus à 50 % puis à 100 % d'exploration, puis une nouvelle mer s'ouvre.
+* Des **krakens** barrent la route (jusqu'à trois selon la taille de la mer) et se repoussent à plusieurs.
+* La **ville** voisine du départ grandit avec les dons de cale et fait vendre plus cher à chaque étape.
+* Chaque nouvelle mer a une ambiance (soleil, glace, brume, corail ou feu) qui change une règle, un trésor à énigme et une baleine blanche à photographier.
+* Un marin sans vivres peut appeler à l'aide une fois par jour.
+
+---
+
+## Régler depuis le dashboard
+
+La page montre la mer en cours : exploration, temps restant estimé, meilleurs explorateurs et carte. **Lever le brouillard** ne la découvre que pour vous.
+
+Sous **Réglages** :
+
+* **Taille des prochaines mers** : **Petite** (environ 5 joueurs réguliers), **Moyenne** (environ 12) ou **Grande** (environ 25). La mer en cours garde sa taille.
+* **Salon des annonces** : un message à 50 %, puis le souvenir de la mer en image quand elle se termine.
+
+**Doublons d'un membre** permet d'en donner ou d'en retirer. **Passer à une nouvelle mer** referme une mer dont l'exploration n'avance plus.
+
+:::caution
+Refermer une mer est définitif : le bonus des 100 % n'est pas versé. Chacun garde son bateau, sa cale et ses doublons.
+:::

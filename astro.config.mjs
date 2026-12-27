@@ -27,6 +27,10 @@ export default defineConfig({
   site: 'https://kotbo.fr',
   base: '/docs',
   markdown: { remarkPlugins: [remarkBaseLinks] },
+  redirects: {
+    '/dashboard/moderation/journal-activite': '/docs/dashboard/moderation/logs/',
+    '/en/dashboard/moderation/journal-activite': '/docs/en/dashboard/moderation/logs/',
+  },
   integrations: [
     starlight({
       title: 'Kotbo Docs',
@@ -91,7 +95,6 @@ export default defineConfig({
             page('Invitations', 'Invites', 'dashboard/moderation/invitations'),
             page('Journaux', 'Logs', 'dashboard/moderation/logs'),
             page('Retrouver un message', 'Find a message', 'dashboard/moderation/recherche-messages'),
-            page('Actions du staff', 'Staff actions', 'dashboard/moderation/journal-activite'),
             page('Événements', 'Events', 'dashboard/communaute/evenements'),
             page('Formulaires', 'Forms', 'dashboard/communaute/formulaires'),
           ]),
@@ -131,6 +134,7 @@ export default defineConfig({
             page('Messages à la une', 'Highlighted messages', 'dashboard/communaute/starlight'),
             page('Salons fun', 'Fun channels', 'dashboard/communaute/salons-fun'),
             page('Déclencheurs', 'Triggers', 'dashboard/communaute/declencheurs'),
+            page('L\'Archipel', 'The Archipelago', 'dashboard/communaute/archipel'),
           ]),
           group('Communication', 'Communication', [
             page('Bienvenue et départs', 'Welcome & goodbye', 'dashboard/communaute/accueil-depart'),

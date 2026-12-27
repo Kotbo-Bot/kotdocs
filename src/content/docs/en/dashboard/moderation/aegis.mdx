@@ -87,6 +87,14 @@ Every message is scored, staff and administrators included. Three options extend
 
 The block recaps what goes to AegisAI (the text, without mentions, links or emojis) and what Kotbo keeps: counters per hour and per channel, and the excerpt of flagged messages, erased when the log retention period ends. This is where you change **Help train AegisAI**.
 
+### Models and topics
+
+Three independent models are switched on separately: **Toxicity (Kotoxi)** scores messages and drives moderation, **Emotions (Kotémote)** feeds the mood of conversations and distress alerts, **Topics (Kotopic)** sorts conversations by subject.
+
+Topics are computed on blocks of messages, three at most, **never per member**.
+
+Missed messages (first activation, restart, outage) are caught up automatically over 400 days at most, for statistics and topics only: nothing is deleted or sanctioned.
+
 ---
 
 ## To review
@@ -141,3 +149,5 @@ Detected emotions are only kept as aggregates, and only if the server's statisti
 :::tip[Use AegisAI in your own bot]
 AegisAI also offers a public API in free beta for external Discord bots and applications: see the [AegisAI API](/en/aide/aegisai-api/) guide.
 :::
+
+**Displayed model** switches between **Toxicity**, **Emotions** and **Topics**. The **Conversation topics** view gives each topic's messages, share and change.

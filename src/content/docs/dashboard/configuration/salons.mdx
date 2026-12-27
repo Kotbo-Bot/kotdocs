@@ -121,6 +121,8 @@ Kotbo doit pouvoir **voir le salon** et **y écrire**. Sans ces deux permissions
 Les mentions écrites dans un message épinglé ne notifient personne : le bot les neutralise à l'envoi. Un `@everyone` ne pingera donc pas votre serveur à chaque renvoi.
 :::
 
+Une **Date de fin** facultative retire le message à l'échéance et passe sa configuration en inactif.
+
 ---
 
 ## 4. Compteurs
@@ -207,9 +209,15 @@ Dès qu'un salon est créé, Kotbo poste dans son chat un **message de gestion**
 
 **Présentation du panneau** règle comment ce message est affiché : le **Mode du panneau** (V1, présentation classique en colonnes ; V2, la présentation actuelle), ses composants, la mise en page et la palette de l'état du salon, et l'endroit de la **Mention du propriétaire**. **Présentation par générateur** laisse chaque générateur avoir ses propres réglages ; le désactiver n'efface rien.
 
+Le bouton **Statut** du panneau change le statut du salon vocal. Les mots interdits sont refusés dans le nom comme dans le statut.
+
 ### Salons actifs
 
 **Salons temporaires actifs** liste les salons ouverts, avec leur créateur, leurs membres et leur réservation. Les administrateurs peuvent les **Renommer**, changer la réservation et **Fermer le salon**.
+
+### Statistiques
+
+L'onglet **Statistiques** donne, sur la période, les salons créés, les créateurs, la durée moyenne, le temps passé en vocal, les créations par jour, les meilleurs créateurs et la répartition par catégorie.
 
 ---
 

@@ -87,6 +87,14 @@ Tous les messages sont notés, staff et administrateurs compris. Trois options �
 
 Le bloc rappelle ce qui part chez AegisAI (le texte, sans mentions, liens ni emojis) et ce que Kotbo conserve : des compteurs par heure et par salon, et l'extrait des messages relevés, effacé à l'échéance de la rétention des logs. C'est ici que se change **Aider à entraîner AegisAI**.
 
+### Modèles et sujets
+
+Trois modèles indépendants s'activent séparément : **Toxicité (Kotoxi)** note les messages et déclenche la modération, **Émotions (Kotémote)** sert au climat des échanges et aux alertes de détresse, **Sujets (Kotopic)** classe les conversations par sujet.
+
+Les sujets sont calculés par blocs de messages, trois au plus, **jamais par membre**.
+
+Les messages manqués (première activation, redémarrage, panne) sont rattrapés automatiquement sur 400 jours au plus, pour les statistiques et les sujets seulement : aucune suppression ni sanction.
+
 ---
 
 ## À vérifier
@@ -141,3 +149,5 @@ Les émotions relevées sont conservées en agrégats seulement, et uniquement s
 :::tip[Utiliser AegisAI dans votre propre bot]
 AegisAI propose aussi une API publique en bêta gratuite pour les bots Discord et applications externes : voir la documentation [API AegisAI](/aide/aegisai-api/).
 :::
+
+**Modèle affiché** bascule entre **Toxicité**, **Émotions** et **Sujets**. La vue **Sujets de discussion** donne pour chaque sujet le nombre de messages, la part et l'évolution.
