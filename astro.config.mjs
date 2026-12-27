@@ -135,6 +135,7 @@ export default defineConfig({
             page('Salons fun', 'Fun channels', 'dashboard/communaute/salons-fun'),
             page('Déclencheurs', 'Triggers', 'dashboard/communaute/declencheurs'),
             page('L\'Archipel', 'The Archipelago', 'dashboard/communaute/archipel'),
+            page('Question du jour', 'Question of the day', 'dashboard/communaute/question-du-jour'),
           ]),
           group('Communication', 'Communication', [
             page('Bienvenue et départs', 'Welcome & goodbye', 'dashboard/communaute/accueil-depart'),
