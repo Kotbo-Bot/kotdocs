@@ -1,0 +1,68 @@
+---
+title: HelloAsso
+description: "Relier l’association HelloAsso au serveur : un paiement ou une adhésion déclenche une automatisation, par exemple pour donner un rôle."
+---
+
+import DiscordCommand from '../../../../components/DiscordCommand.astro';
+
+<p class="doc-lead">L’extension <strong>HelloAsso</strong> relie votre association à votre serveur : quand un membre adhère ou fait un don, une automatisation se déclenche, par exemple pour lui donner un rôle.</p>
+
+:::note[Où la trouver]
+Section **Intégrations → Extensions** : [Ouvrir les extensions ↗](https://dash.kotbo.fr/extensions). Cliquez sur **Installer**, puis sur **Configurer**.
+Réservé aux administrateurs du serveur, avec l’offre **Plus**.
+:::
+
+---
+
+## Client ID et Client Secret
+
+Kotbo a besoin des clés API de votre association. Il faut être administrateur de l’association sur HelloAsso.
+
+1. Connectez-vous à l’espace de votre association sur [HelloAsso](https://www.helloasso.com/).
+2. Dans le menu, ouvrez **Mon compte → Intégrations et API**.
+3. Si vous n’avez pas encore de clé, cliquez sur **Générer ma clé API**.
+4. Copiez le **Client ID** et le **Client Secret** dans le dashboard Kotbo.
+
+L’**identifiant de l’association** est la fin de l’adresse de votre page : dans `helloasso.com/associations/mon-association`, c’est `mon-association`.
+
+:::caution
+Le Client Secret est un mot de passe : ne le partagez pas et ne le publiez dans aucun salon. Kotbo ne le réaffiche jamais.
+:::
+
+---
+
+## Régler qui est concerné
+
+Dans **Connexion**, gardez au moins une règle :
+
+* **Seuil : à partir de (€)** : un paiement de ce montant ou plus compte. Vide, le montant ne compte pas.
+* **Limiter le seuil à une campagne** : facultatif, le seuil ne s’applique alors qu’à cette campagne.
+* **Accepter les adhésions HelloAsso, quel que soit leur montant**.
+
+Cliquez sur **Enregistrer**. Si les clés sont fausses, Kotbo affiche *HelloAsso a refusé ces clés*.
+
+## Coller l’URL de notification
+
+Après l’enregistrement, copiez l’**URL de notification** et collez-la dans HelloAsso, sur la même page **Intégrations et API**, rubrique des notifications. Cette URL est secrète. La date de la **dernière notification reçue** confirme que le lien fonctionne.
+
+## Créer l’automatisation
+
+Sans automatisation, rien ne se passe. Dans [Déclencheurs ↗](https://dash.kotbo.fr/triggers), créez-en une qui commence par **Quand un paiement HelloAsso est reçu**, puis ajoutez l’action voulue, par exemple donner un rôle. Elle dispose du membre, du montant, de la campagne, du numéro de commande et de l’information « adhésion ».
+
+---
+
+## Comment Kotbo reconnaît le membre
+
+* **Dans le formulaire HelloAsso** : ajoutez un champ dont le nom contient « Discord » et demandez le nom d’utilisateur Discord exact.
+* **Sinon**, le membre tape la commande avec le numéro de commande et l’email de son reçu :
+
+<DiscordCommand command="/adhesion order:numero email:adresse" />
+
+La réponse n’est visible que par le membre. Chaque commande HelloAsso ne se valide qu’une fois, avec 5 essais par heure.
+
+---
+
+## Arrêter
+
+* **Déconnecter** supprime la connexion et son URL.
+* **Désinstaller**, depuis **Extensions**, arrête l’extension sur le serveur et garde ses réglages.
