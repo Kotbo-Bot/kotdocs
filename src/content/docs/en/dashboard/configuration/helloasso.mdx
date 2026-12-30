@@ -32,9 +32,9 @@ The Client Secret is a password: do not share it or post it in a channel. Kotbo 
 
 ---
 
-## Choose which payments count
+## Choose what triggers an automation
 
-Under **Connection**, keep at least one rule:
+Every payment received shows up in the dashboard. Under **Settings**, keep at least one rule for the trigger:
 
 * **Threshold: from (€)**: a payment of this amount or more counts. Empty, the amount is ignored.
 * **Limit the threshold to one campaign**: optional, the threshold then applies to that campaign only.
@@ -46,9 +46,26 @@ Click **Save**. With wrong keys, Kotbo shows *HelloAsso rejected these keys*.
 
 After saving, copy the **Notification URL** and paste it into HelloAsso, on the same **Intégrations et API** page: under **Notifications**, in the **Mon URL de callback** field, then **Enregistrer**. Keep this URL secret. The **last notification received** date confirms the link works.
 
+## Choose the roles
+
+Under **Settings → Roles**:
+
+* **Member role**: given when a membership is linked to a Discord account.
+* **Donation tiers**: one role per amount. A donation grants every tier it reaches.
+
+Kotbo refuses administrator roles and roles above its own. The role is not removed when the membership expires.
+
+## Follow payments
+
+The **Payments** tab lists every payment received, **linked** or **unlinked** to a Discord account. Click a row to link a member by hand, or to unlink them: roles granted by that payment are then removed. The **Overview** tab sums up amounts over 7, 30 or 90 days.
+
+:::note[Stored data]
+Kotbo stores the payer’s **name** and **email**, visible to dashboard administrators. They are erased after 13 months, when a new payment arrives, and immediately if you disconnect HelloAsso. Tell your members.
+:::
+
 ## Create the automation
 
-Without an automation, nothing happens. In [Triggers ↗](https://dash.kotbo.fr/triggers), create one that starts with the HelloAsso payment trigger, then add the action you want, such as giving a role. It receives the member, amount, campaign, order number and whether it is a membership.
+To go beyond roles, in [Triggers ↗](https://dash.kotbo.fr/triggers), create one that starts with the HelloAsso payment trigger, then add the action you want, such as giving a role. It receives the member, amount, campaign, order number and whether it is a membership.
 
 ---
 

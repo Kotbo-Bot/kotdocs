@@ -32,9 +32,9 @@ Le Client Secret est un mot de passe : ne le partagez pas et ne le publiez dans 
 
 ---
 
-## Régler qui est concerné
+## Régler ce qui déclenche une automatisation
 
-Dans **Connexion**, gardez au moins une règle :
+Tous les paiements reçus apparaissent dans le dashboard. Dans **Réglages**, gardez au moins une règle pour le déclencheur :
 
 * **Seuil : à partir de (€)** : un paiement de ce montant ou plus compte. Vide, le montant ne compte pas.
 * **Limiter le seuil à une campagne** : facultatif, le seuil ne s’applique alors qu’à cette campagne.
@@ -46,9 +46,26 @@ Cliquez sur **Enregistrer**. Si les clés sont fausses, Kotbo affiche *HelloAsso
 
 Après l’enregistrement, copiez l’**URL de notification** et collez-la dans HelloAsso, sur la même page **Intégrations et API** : rubrique **Notifications**, champ **Mon URL de callback**, puis **Enregistrer**. Cette URL est secrète. La date de la **dernière notification reçue** confirme que le lien fonctionne.
 
+## Choisir les rôles
+
+Dans **Réglages → Rôles** :
+
+* **Rôle adhérent** : donné au membre quand son adhésion est reliée à son compte.
+* **Paliers de don** : un rôle par montant. Un don donne tous les paliers qu’il atteint.
+
+Kotbo refuse les rôles administrateur et ceux placés au-dessus du sien. Le rôle n’est pas retiré à l’expiration de l’adhésion.
+
+## Suivre les paiements
+
+L’onglet **Paiements** liste chaque paiement reçu, **lié** ou **non lié** à un compte Discord. Cliquez sur une ligne pour relier un membre à la main, ou le dissocier : les rôles donnés par ce paiement sont alors retirés. L’onglet **Aperçu** résume les montants sur 7, 30 ou 90 jours.
+
+:::note[Données conservées]
+Kotbo enregistre le **nom** et l’**e-mail** du payeur, visibles des administrateurs du dashboard. Ils sont effacés au bout de 13 mois, à l’arrivée d’un nouveau paiement, et immédiatement si vous déconnectez HelloAsso. Indiquez-le à vos adhérents.
+:::
+
 ## Créer l’automatisation
 
-Sans automatisation, rien ne se passe. Dans [Déclencheurs ↗](https://dash.kotbo.fr/triggers), créez-en une qui commence par **Quand un paiement HelloAsso est reçu**, puis ajoutez l’action voulue, par exemple donner un rôle. Elle dispose du membre, du montant, de la campagne, du numéro de commande et de l’information « adhésion ».
+Pour aller plus loin que les rôles, dans [Déclencheurs ↗](https://dash.kotbo.fr/triggers), créez-en une qui commence par **Quand un paiement HelloAsso est reçu**, puis ajoutez l’action voulue, par exemple donner un rôle. Elle dispose du membre, du montant, de la campagne, du numéro de commande et de l’information « adhésion ».
 
 ---
 
