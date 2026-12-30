@@ -32,12 +32,12 @@ Le Client Secret est un mot de passe : ne le partagez pas et ne le publiez dans 
 
 ---
 
-## Régler ce qui déclenche une automatisation
+## Connecter l’association
 
-Tous les paiements reçus apparaissent dans le dashboard. Dans **Réglages**, gardez au moins une règle pour le déclencheur :
+Dans l’onglet **Connexion**, renseignez l’identifiant et les clés, et gardez au moins une règle pour le déclencheur **Paiement HelloAsso** :
 
 * **Seuil : à partir de (€)** : un paiement de ce montant ou plus compte. Vide, le montant ne compte pas.
-* **Limiter le seuil à une campagne** : facultatif, le seuil ne s’applique alors qu’à cette campagne.
+* **Limiter le seuil à une campagne** : facultatif.
 * **Accepter les adhésions HelloAsso, quel que soit leur montant**.
 
 Cliquez sur **Enregistrer**. Si les clés sont fausses, Kotbo affiche *HelloAsso a refusé ces clés*.
@@ -46,26 +46,38 @@ Cliquez sur **Enregistrer**. Si les clés sont fausses, Kotbo affiche *HelloAsso
 
 Après l’enregistrement, copiez l’**URL de notification** et collez-la dans HelloAsso, sur la même page **Intégrations et API** : rubrique **Notifications**, champ **Mon URL de callback**, puis **Enregistrer**. Cette URL est secrète. La date de la **dernière notification reçue** confirme que le lien fonctionne.
 
-## Choisir les rôles
+## Choisir les fonctionnalités
 
-Dans **Réglages → Rôles** :
+L’onglet **Fonctionnalités** en propose six, chacune avec son interrupteur et jusqu’à 10 règles. Une **campagne** se désigne par son identifiant, la fin de l’adresse du formulaire HelloAsso.
 
-* **Rôle adhérent** : donné au membre quand son adhésion est reliée à son compte.
-* **Paliers de don** : un rôle par montant. Un don donne tous les paliers qu’il atteint.
+| Fonctionnalité | Ce qu’elle fait | Réglages |
+| --- | --- | --- |
+| Rôle adhérent | Donne un rôle quand l’adhésion est reliée à un compte | Campagne (ou toutes), rôle, durée en mois ou à vie |
+| Paliers de don | Donne tous les paliers qu’un don atteint | Montant, rôle |
+| Annonces de soutien | Poste un message à chaque adhésion ou don | Salon, message |
+| Jauges de collecte | Tient à jour un message avec la progression | Campagne, objectif, salon, message |
+| Billetterie d’événements | Donne un rôle aux acheteurs d’un billet | Campagne, rôle |
+| Rappels de renouvellement | Envoie un message privé avant la fin de l’adhésion | Nombre de jours, message |
 
-Kotbo refuse les rôles administrateur et ceux placés au-dessus du sien. Le rôle n’est pas retiré à l’expiration de l’adhésion.
+Les boutons `{membre}`, `{montant}`… insèrent les valeurs dans un message. Kotbo refuse les rôles administrateur et ceux placés au-dessus du sien.
+
+:::note[Expiration et montants]
+La fin d’une adhésion est calculée à partir de la durée que vous réglez (12 mois par défaut), pas lue sur HelloAsso. À cette date, les rôles qu’elle donnait sont retirés, sauf si un autre paiement les justifie encore. Les jauges ne comptent que les paiements reçus depuis la connexion.
+:::
 
 ## Suivre les paiements
 
-L’onglet **Paiements** liste chaque paiement reçu, **lié** ou **non lié** à un compte Discord. Cliquez sur une ligne pour relier un membre à la main, ou le dissocier : les rôles donnés par ce paiement sont alors retirés. L’onglet **Aperçu** résume les montants sur 7, 30 ou 90 jours.
+L’onglet **Paiements** liste chaque paiement reçu, **lié** ou **non lié** à un compte Discord. Cliquez sur une ligne pour relier un membre à la main, ou le dissocier : les rôles donnés par ce paiement sont alors retirés. **Exporter en CSV** reprend les lignes affichées. L’onglet **Aperçu** résume les montants sur 7, 30 ou 90 jours.
+
+Cinq blocs HelloAsso peuvent être ajoutés à la page d’accueil du dashboard : montant sur 30 jours, total, jauges, derniers soutiens et paiements à relier. Ils sont réservés aux administrateurs.
 
 :::note[Données conservées]
-Kotbo enregistre le **nom** et l’**e-mail** du payeur, visibles des administrateurs du dashboard. Ils sont effacés au bout de 13 mois, à l’arrivée d’un nouveau paiement, et immédiatement si vous déconnectez HelloAsso. Indiquez-le à vos adhérents.
+Kotbo enregistre le **nom** et l’**e-mail** du payeur, visibles des administrateurs du dashboard, y compris dans l’export CSV. Ils sont effacés au bout de 13 mois, à l’arrivée d’un nouveau paiement, et immédiatement si vous déconnectez HelloAsso. Indiquez-le à vos adhérents.
 :::
 
-## Créer l’automatisation
+## Créer une automatisation
 
-Pour aller plus loin que les rôles, dans [Déclencheurs ↗](https://dash.kotbo.fr/triggers), créez-en une qui commence par **Quand un paiement HelloAsso est reçu**, puis ajoutez l’action voulue, par exemple donner un rôle. Elle dispose du membre, du montant, de la campagne, du numéro de commande et de l’information « adhésion ».
+L’onglet **Déclencheurs** liste les sept départs possibles : paiement, nouvelle adhésion, nouveau don, billet acheté, objectif de collecte atteint, adhésion bientôt expirée et paiement non reconnu. Créez l’automatisation dans [Déclencheurs ↗](https://dash.kotbo.fr/triggers).
 
 ---
 
