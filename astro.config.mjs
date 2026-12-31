@@ -177,6 +177,7 @@ export default defineConfig({
             page('Reprise des autres bots', 'Taking over other bots', 'dashboard/configuration/reprise'),
           ]),
           group('Intégrations', 'Integrations', [
+            page('HelloAsso (extension)', 'HelloAsso (extension)', 'dashboard/configuration/helloasso'),
             page('Connecter une IA', 'Connect an AI', 'aide/mcp'),
             page('API AegisAI', 'AegisAI API', 'aide/aegisai-api'),
             page('Webhooks sortants', 'Outgoing webhooks', 'dashboard/configuration/webhooks'),

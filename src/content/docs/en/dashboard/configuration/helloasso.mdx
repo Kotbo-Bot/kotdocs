@@ -1,0 +1,98 @@
+---
+title: HelloAsso
+description: "Connect your HelloAsso association to your server: a payment or membership triggers an automation, for example to give a role."
+---
+
+import DiscordCommand from '../../../../../components/DiscordCommand.astro';
+
+<p class="doc-lead">The <strong>HelloAsso</strong> extension connects your association to your server: when a member joins or donates, an automation runs, for example to give them a role.</p>
+
+:::note[Where to find it]
+**Integrations → Extensions**: [Open extensions ↗](https://dash.kotbo.fr/extensions). Click **Install**, then **Configure**.
+Server administrators only, with the **Plus** plan.
+:::
+
+---
+
+## Client ID and Client Secret
+
+Kotbo needs your association’s API keys. You must be an administrator of the association on HelloAsso. HelloAsso’s interface is mostly in French, so its labels are quoted as shown there.
+
+1. Sign in to your association’s account on [HelloAsso](https://www.helloasso.com/).
+2. In the menu, open **Mon compte → Intégrations et API**.
+3. Under **Ma clé API**, click **Générer ma clé API**.
+4. HelloAsso asks you to confirm in its mobile app, on your trusted device: open the notification, tap **Valider mon opération** and enter your secret code. You have **5 minutes**.
+5. Copy the **Client ID** and **Client Secret** into the Kotbo dashboard.
+
+The **association slug** is the end of your page address: in `helloasso.com/associations/my-association`, it is `my-association`.
+
+:::caution
+The Client Secret is a password: do not share it or post it in a channel. Kotbo never shows it again.
+:::
+
+---
+
+## Connect the association
+
+In the **Connection** tab, fill in the slug and keys, and keep at least one rule for the **HelloAsso payment** trigger:
+
+* **Threshold: from (€)**: a payment of this amount or more counts. Empty, the amount is ignored.
+* **Limit the threshold to one campaign**: optional.
+* **Accept HelloAsso memberships, whatever their amount**.
+
+Click **Save**. With wrong keys, Kotbo shows *HelloAsso rejected these keys*.
+
+## Paste the notification URL
+
+After saving, copy the **Notification URL** and paste it into HelloAsso, on the same **Intégrations et API** page: under **Notifications**, in the **Mon URL de callback** field, then **Enregistrer**. Keep this URL secret. The **last notification received** date confirms the link works.
+
+## Choose the features
+
+The **Features** tab offers six, each with its own switch and up to 10 rules. A **campaign** is identified by its slug, the end of the HelloAsso form address.
+
+| Feature | What it does | Settings |
+| --- | --- | --- |
+| Member role | Gives a role when a membership is linked to an account | Campaign (or all), role, length in months or for life |
+| Donation tiers | Grants every tier a donation reaches | Amount, role |
+| Support announcements | Posts a message for each membership or donation | Channel, message |
+| Fundraising gauges | Keeps a progress message up to date | Campaign, target, channel, message |
+| Event ticketing | Gives a role to ticket buyers | Campaign, role |
+| Renewal reminders | Sends a direct message before a membership ends | Number of days, message |
+
+The `{membre}`, `{montant}`… buttons insert values into a message. Kotbo refuses administrator roles and roles above its own.
+
+:::note[Expiry and amounts]
+A membership end date is computed from the length you set (12 months by default), not read from HelloAsso. On that date, the roles it granted are removed, unless another payment still justifies them. Gauges only count payments received since you connected.
+:::
+
+## Follow payments
+
+The **Payments** tab lists every payment received, **linked** or **unlinked** to a Discord account. Click a row to link a member by hand, or to unlink them: roles granted by that payment are then removed. **Export as CSV** takes the rows shown. The **Overview** tab sums up amounts over 7, 30 or 90 days.
+
+Five HelloAsso blocks can be added to the dashboard home page: last 30 days, total, gauges, latest supporters and payments to link. Administrators only.
+
+:::note[Stored data]
+Kotbo stores the payer’s **name** and **email**, visible to dashboard administrators, including in the CSV export. They are erased after 13 months, and immediately if you disconnect HelloAsso. Tell your members.
+:::
+
+## Create an automation
+
+The **Triggers** tab lists seven starting points: payment, new membership, new donation, ticket bought, fundraising target reached, membership about to expire and unrecognised payment. Create the automation in [Triggers ↗](https://dash.kotbo.fr/triggers).
+
+---
+
+## How Kotbo recognises the member
+
+* **In the HelloAsso form**: add a field whose name contains “Discord” and ask for the exact Discord username.
+* **Otherwise**, the member runs the command with the order number and email from their receipt:
+
+<DiscordCommand command="/membership order:number email:address" />
+
+Only the member sees the reply. Each HelloAsso order can be claimed once, with 5 attempts per hour.
+
+---
+
+## Stop
+
+* **Disconnect** deletes the connection and its URL.
+* **Uninstall**, from **Extensions**, stops the extension on the server and keeps its settings.
